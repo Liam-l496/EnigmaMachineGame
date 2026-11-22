@@ -6039,9 +6039,11 @@ MonoBehaviour:
   maxYCoordinate: 0
   numberLocationArray: []
   divider: 100000
-  oneRotateSpeed: 500
+  oneRotateSpeed: 350
   rotorPlace: 1
   leftSideTransform: {fileID: 7460864222805161300}
+  deSpinRotor: 0
+  spinRotor: 0
 --- !u!114 &5017241186729268816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6107,6 +6109,7 @@ MonoBehaviour:
   stoppingDistance: 0.03
   smoothTime: 0.05
   open: 0
+  StoryModeLock: 0
   interactable: {fileID: 0}
 --- !u!114 &8151861736480092682
 MonoBehaviour:

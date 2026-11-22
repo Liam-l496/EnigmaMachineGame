@@ -69,6 +69,9 @@ using UnityEngine;
 
 public class ActuatorBarScript : MonoBehaviour
 {
+
+    public static ActuatorBarScript Instance;
+
     public enum AnimationState
     {
         OneRotate, OneRelease,
@@ -87,6 +90,21 @@ public class ActuatorBarScript : MonoBehaviour
     private readonly int oneTwoThreeRelease = Animator.StringToHash("OneTwoThreeRelease");
 
     private Coroutine pauseCoroutine;
+
+    public bool storyModeLock = false;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
 
     void Start()
     {
@@ -137,14 +155,16 @@ public void AnimateActuatorBarRotate(AnimationState startingState)
         {
             pauseCoroutine = StartCoroutine(PauseAtEnd(targetStateName));
         }
+        print("PRESSING ON ACTUATOR");
     }
 
 
     // Going from Rotate to Release
     public void AnimateActuatorBarRelease(AnimationState endingState)
     {
+        if (storyModeLock) return;
         SetAllFalse();
-        
+
         animator.speed = 1f;
 
         string targetStateName = "";
@@ -174,6 +194,8 @@ public void AnimateActuatorBarRotate(AnimationState startingState)
         {
             pauseCoroutine = StartCoroutine(PauseAtEnd(targetStateName));
         }
+        print("RELEASING ON ACTUATOR");
+
     }
 
     private IEnumerator PauseAtEnd(string stateName)

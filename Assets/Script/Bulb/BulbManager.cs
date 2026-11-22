@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Collections.Generic;
 
 public class BulbManager : MonoBehaviour
 {
@@ -9,6 +8,10 @@ public class BulbManager : MonoBehaviour
     public List<BulbScript> BulbScriptList = new List<BulbScript>();
     public List<BulbPositionIndicator> BulbsPositionIndicatorList = new List<BulbPositionIndicator>();
     
+
+    [Header("Story Mode Variable")]
+    public bool bulbFixed = false;
+
     // Start is called before the first frame update
     void Awake()
     {

@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442656808674119232}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.285, y: 11.586995, z: -5.52901}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.285, y: 11.587, z: -5.529004}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -501,8 +501,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8273485733561381876}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000028088027, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.000001700595, z: -0.0000047683716}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -594,6 +594,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7477079143633020055, guid: 78ee1be5a621f374e84447a4cad5555a,
+        type: 3}
+      propertyPath: m_Name
+      value: Key
       objectReference: {fileID: 0}
     - target: {fileID: -7477079143633020055, guid: 78ee1be5a621f374e84447a4cad5555a,
         type: 3}
@@ -691,13 +696,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   keyPress: A
+  mousePressingKey: 0
   keyText: {fileID: 329495106395149289}
   LightBulbText: {fileID: 4618868468283368931}
   blackMaterial: {fileID: 2100000, guid: d8dc023b98daa0542aeb7114b803b0bd, type: 2}
   lightMaterial: {fileID: 2100000, guid: fa0d35823d880184dacc9cb7911f5161, type: 2}
   lampBulbPlane: {fileID: 1442656808674119232}
-  lampBulbObject: {fileID: 0}
-  glassMaterial: {fileID: 0}
+  lightOnGameManager: 0
+  lightBulbScript: {fileID: 0}
 --- !u!1 &8666662065054346571 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7477079143633020055, guid: 78ee1be5a621f374e84447a4cad5555a,

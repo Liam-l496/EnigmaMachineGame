@@ -277,7 +277,6 @@ public class ElectricityController : MonoBehaviour
                 currentWire = null;
                 return true;
             }
-            print($"CURRENT WIRE IS THIS ONE: {currentWire}");
             return false;
         }
         else

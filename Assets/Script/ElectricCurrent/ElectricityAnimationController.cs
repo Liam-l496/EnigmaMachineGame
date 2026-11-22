@@ -50,14 +50,18 @@ public class ElectricityAnimationController : MonoBehaviour
     public bool stopCurrentFlow = false;
     public GameManagerScript gameManagerScript;
 
+    [Header("Story Mode Variables")]
+    public bool pauseWire = false;
+    public int allowCableRun = 0;
+
     void Start()
     {
-        Debug.Log($"[{gameObject.name}] Start() initialized.");
+        // Debug.Log($"[{gameObject.name}] Start() initialized.");
         gameManagerScript = GameManagerScript.Instance;
         electricityController = FindFirstObjectByType<ElectricityController>();
 
-        if (gameManagerScript == null) Debug.LogError($"[{gameObject.name}] GameManagerScript.Instance is NULL!");
-        if (electricityController == null) Debug.LogError($"[{gameObject.name}] ElectricityController not found in scene!");
+        // if (gameManagerScript == null) Debug.LogError($"[{gameObject.name}] GameManagerScript.Instance is NULL!");
+        // if (electricityController == null) Debug.LogError($"[{gameObject.name}] ElectricityController not found in scene!");
     }
 
 
@@ -65,22 +69,22 @@ public class ElectricityAnimationController : MonoBehaviour
     {
         if (killSwitch)
         {
-            Debug.Log($"[{gameObject.name}] Update skipped because killSwitch is TRUE.");
+            // Debug.Log($"[{gameObject.name}] Update skipped because killSwitch is TRUE.");
             killSwitch = false;
             return;
         }
         
         if (stopCurrentFlow)
         {
-            Debug.Log($"[{gameObject.name}] Update: stopCurrentFlow is TRUE. checking currentWireOff status...");
+            // Debug.Log($"[{gameObject.name}] Update: stopCurrentFlow is TRUE. checking currentWireOff status...");
             if (currentWireOff == null || currentWireOff.IsOff) {
-                Debug.Log($"[{gameObject.name}] Update: currentWireOff is null or IsOff. Calling RemoveFromList().");
+                // Debug.Log($"[{gameObject.name}] Update: currentWireOff is null or IsOff. Calling RemoveFromList().");
                 RemoveFromList();
             }
-            else
-            {
-                Debug.Log($"[{gameObject.name}] Update: Waiting for currentWireOff ({currentWireOff.name}) to finish turning off.");
-            }
+            // else
+            // {
+            //     Debug.Log($"[{gameObject.name}] Update: Waiting for currentWireOff ({currentWireOff.name}) to finish turning off.");
+            // }
             return;
         }
 
@@ -90,19 +94,22 @@ public class ElectricityAnimationController : MonoBehaviour
             return; 
         }
 
-        if ((currentWireOn != null && !currentWireOn.IsOn) || (currentRopeOn != null && !currentRopeOn.IsOn)) {
+        if ((pauseWire && allowCableRun <= 0) || (currentWireOn != null && !currentWireOn.IsOn) || (currentRopeOn != null && !currentRopeOn.IsOn)) {
+            // if (allowCableRun > 0 && !((currentWireOn != null && !currentWireOn.IsOn) || (currentRopeOn != null && !currentRopeOn.IsOn)) ) allowCableRun--;
             return;
         }
 
         // Debug.Log($"[{gameObject.name}] Update: Step {wireIndex}/{wireAnimationOrderList.Count} -> Running animation: {wireAnimationOrderList[wireIndex]} (Target Index: {wireIndexList[wireIndex]})");
         runAnimation(wireAnimationOrderList[wireIndex], wireIndexList[wireIndex]);
         wireIndex++;
+        allowCableRun--;
+        if (allowCableRun <= 0) allowCableRun = 0;
     }
 
 
     public void runAnimation(ElectricWireEnum nextAnimation, int wireAnimationIndex) 
     {
-        Debug.Log($"[{gameObject.name}] runAnimation() called: Enum={nextAnimation}, Index={wireAnimationIndex}");
+        // Debug.Log($"[{gameObject.name}] runAnimation() called: Enum={nextAnimation}, Index={wireAnimationIndex}");
 
 
         if (nextAnimation == ElectricWireEnum.Battery)
@@ -119,7 +126,6 @@ public class ElectricityAnimationController : MonoBehaviour
         }
         else if (nextAnimation == ElectricWireEnum.CablePluggedIn)
         {
-            print("RUNNING ROPE ELECTRICITY");
             currentRopeOn = gameManagerScript.PlugBoardObjectDictionary[wireAnimationIndex].StartElectricity(wireAnimationIndex);
             currentWireOn = null;
             return;
@@ -150,20 +156,20 @@ public class ElectricityAnimationController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"[{gameObject.name}] runAnimation() -> Unhandled enum step: {nextAnimation}");
+            // Debug.LogWarning($"[{gameObject.name}] runAnimation() -> Unhandled enum step: {nextAnimation}");
         }
         currentRopeOn = null;
 
-        Debug.Log($"[{gameObject.name}] runAnimation() complete. Assigned currentWireOn: {(currentWireOn != null ? currentWireOn.name : "NULL")}");
+        // Debug.Log($"[{gameObject.name}] runAnimation() complete. Assigned currentWireOn: {(currentWireOn != null ? currentWireOn.name : "NULL")}");
     }
 
     public void RemoveFromList()
     {
-        Debug.Log($"RemoveFromList() invoked. Delete index: {wireIndexDelete}, List Count: {wireAnimationOrderList.Count}");
+        // Debug.Log($"RemoveFromList() invoked. Delete index: {wireIndexDelete}, List Count: {wireAnimationOrderList.Count}");
 
         if (wireIndexDelete >= wireAnimationOrderList.Count)
         {
-            Debug.Log("All wires have been switched off.");
+            // Debug.Log("All wires have been switched off.");
 
             stopCurrentFlow = false;
             wireIndexDelete = 0;
@@ -184,7 +190,7 @@ public class ElectricityAnimationController : MonoBehaviour
 
     public void RemoveAnimation(ElectricWireEnum nextAnimation, int wireAnimationIndex)
     {
-        Debug.Log($"[{gameObject.name}] RemoveAnimation() called: Enum={nextAnimation}, WireIndex={wireAnimationIndex}");
+        // Debug.Log($"[{gameObject.name}] RemoveAnimation() called: Enum={nextAnimation}, WireIndex={wireAnimationIndex}");
 
         if (nextAnimation == ElectricWireEnum.Battery)
         {
@@ -200,7 +206,6 @@ public class ElectricityAnimationController : MonoBehaviour
         }
         else if (nextAnimation == ElectricWireEnum.CablePluggedIn)
         {
-            print("STOPPING ROPE ELECTRICITY");
             currentRopeOn = gameManagerScript.PlugBoardObjectDictionary[wireAnimationIndex].StopElectricity();
             currentWireOn = null;
             return;
@@ -231,10 +236,10 @@ public class ElectricityAnimationController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"[{gameObject.name}] RemoveAnimation() -> Unhandled enum step: {nextAnimation}");
+            // Debug.LogWarning($"[{gameObject.name}] RemoveAnimation() -> Unhandled enum step: {nextAnimation}");
         }
 
-        Debug.Log($"[{gameObject.name}] RemoveAnimation() complete. Assigned currentWireOff: {(currentWireOff != null ? currentWireOff.name : "NULL")}");
+        // Debug.Log($"[{gameObject.name}] RemoveAnimation() complete. Assigned currentWireOff: {(currentWireOff != null ? currentWireOff.name : "NULL")}");
     }
 
     public void RotorAnimation(ElectricWireEnum nextAnimation, int wireAnimationIndex)
@@ -251,7 +256,7 @@ public class ElectricityAnimationController : MonoBehaviour
         else if (nextAnimation == ElectricWireEnum.Rotor2Reverse) { rotorIndex = 2; reverse = true; }
         else if (nextAnimation == ElectricWireEnum.Rotor3Reverse) { rotorIndex = 3; reverse = true; }
 
-        Debug.Log($"[{gameObject.name}] RotorAnimation(): Enum={nextAnimation}, RotorIndex={rotorIndex}, Reverse={reverse}");
+        // Debug.Log($"[{gameObject.name}] RotorAnimation(): Enum={nextAnimation}, RotorIndex={rotorIndex}, Reverse={reverse}");
 
         rotor = gameManagerScript.ReturnRotor(rotorIndex).GetComponent<RotorCableAssignerScript>();
         electricityController.currentRope = rotor.LightUpRotor(wireAnimationIndex, reverse);
@@ -270,7 +275,7 @@ public class ElectricityAnimationController : MonoBehaviour
         else if (nextAnimation == ElectricWireEnum.Rotor2Reverse) rotorIndex = 2;
         else if (nextAnimation == ElectricWireEnum.Rotor3Reverse) rotorIndex = 3;
 
-        Debug.Log($"[{gameObject.name}] RotorAnimationOff(): Enum={nextAnimation}, RotorIndex={rotorIndex}");
+        // Debug.Log($"[{gameObject.name}] RotorAnimationOff(): Enum={nextAnimation}, RotorIndex={rotorIndex}");
 
         rotor = gameManagerScript.ReturnRotor(rotorIndex).GetComponent<RotorCableAssignerScript>();
         electricityController.currentRope = rotor.TurnOffRotor();
@@ -278,29 +283,29 @@ public class ElectricityAnimationController : MonoBehaviour
 
     public void KeyRelease()
     {
-        Debug.Log($"[{gameObject.name}] KeyRelease() triggered! Resetting wireIndexDelete = 0 and setting stopCurrentFlow = true.");
+        // Debug.Log($"[{gameObject.name}] KeyRelease() triggered! Resetting wireIndexDelete = 0 and setting stopCurrentFlow = true.");
         wireIndexDelete = 0;
         wireIndex = wireAnimationOrderList.Count;
         stopCurrentFlow = true;
 
-        Debug.Log(
-            $"KEY RELEASE: {gameObject.name} | " +
-            $"stopCurrentFlow: {stopCurrentFlow} | " +
-            $"wireIndex: {wireIndex} | " +
-            $"wireIndexDelete: {wireIndexDelete} | " +
-            $"List Count: {wireAnimationOrderList.Count}"
-        );
+        // Debug.Log(
+        //     $"KEY RELEASE: {gameObject.name} | " +
+        //     $"stopCurrentFlow: {stopCurrentFlow} | " +
+        //     $"wireIndex: {wireIndex} | " +
+        //     $"wireIndexDelete: {wireIndexDelete} | " +
+        //     $"List Count: {wireAnimationOrderList.Count}"
+        // );
     }
 
-    public void PrintElectricWires(List<ElectricWireEnum> wires)
-    {
-        if (wires == null)
-        {
-            Debug.LogWarning($"[{gameObject.name}] PrintElectricWires() -> Wire list is NULL!");
-            return;
-        }
-        Debug.Log($"[{gameObject.name}] WIRE LIST (Count: {wires.Count}): " + string.Join(", ", wires));
-    }
+    // public void PrintElectricWires(List<ElectricWireEnum> wires)
+    // {
+    //     if (wires == null)
+    //     {
+    //         Debug.LogWarning($"[{gameObject.name}] PrintElectricWires() -> Wire list is NULL!");
+    //         return;
+    //     }
+    //     Debug.Log($"[{gameObject.name}] WIRE LIST (Count: {wires.Count}): " + string.Join(", ", wires));
+    // }
 
     // public void KillAllWires()
     // {
@@ -322,7 +327,7 @@ public class ElectricityAnimationController : MonoBehaviour
 
     public void KillAllWires()
     {
-        Debug.Log($"[{gameObject.name}] KillAllWires() triggered!");
+        // Debug.Log($"[{gameObject.name}] KillAllWires() triggered!");
 
         killSwitch = true;
 
@@ -348,7 +353,7 @@ public class ElectricityAnimationController : MonoBehaviour
 
         stopCurrentFlow = false;
 
-        Debug.Log("KillAllWires() completed.");
+        // Debug.Log("KillAllWires() completed.");
     }
 
 }

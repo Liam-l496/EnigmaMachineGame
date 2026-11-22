@@ -20,6 +20,9 @@ public class RotorSwappingControllerScript : MonoBehaviour
     public bool currentlyHolding = false;
     public bool dropEverything = false;
 
+    [Header("Story Mode Variables")]
+    public bool rotorShuffled = false;
+
 
     void Awake()
     {
@@ -118,6 +121,8 @@ public class RotorSwappingControllerScript : MonoBehaviour
                 tempPoint.SwapPosition(tempRotor1, tempRotor2);
             }
         }
+
+        rotorShuffled = true;
 
 
 

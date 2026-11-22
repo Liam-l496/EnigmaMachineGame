@@ -1,0 +1,1017 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: fc1ab9820272edd4180db3c79719b21e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 255808663552
+    m_Localized: This is the Enigma Machine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128264695869440
+    m_Localized: Are you brain-dead, Rekrut?! How do you expect a circuit to fire
+      with the power switched to Aus?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128390818590720
+    m_Localized: Flip the switch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128955040559104
+    m_Localized: Finally. Kept me waiting. Test the keys.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248064
+    m_Localized: So, you're the replacement. Pray you last longer than the last idiot
+      who sat in that chair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248065
+    m_Localized: The dispatch isn't going to encrypt itself - hit a key.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248066
+    m_Localized: A little brighter than the last one. Not a high bar though.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248067
+    m_Localized: Now don't think you know everything. Stop wasting battery and start
+      typing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248068
+    m_Localized: Good. Current is live. Keep your fingers disciplined and eyes on
+      the lamps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498081382400
+    m_Localized: Type the word KLAPPE. Watch the lampboard and memorize every letter
+      that lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491264
+    m_Localized: Falsch! I didn't order you to press that. Pay attention, or I'll
+      have you digging trenches by morning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491265
+    m_Localized: Let go of the key! Do you think batteries grow on trees at the front?!
+      Read the lamp and release!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491266
+    m_Localized: This is a precision cipher machine, not a machine gun! One firm
+      press, full release, then the next!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491267
+    m_Localized: Why did you freeze? Think it jammed? Look at the board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491268
+    m_Localized: The same key never produces the same letter twice in a row. Finish
+      the word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516243582976
+    m_Localized: Now stop staring at the glass. Unlatch the top cover - you're going
+      to see what you're actually commanding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440576
+    m_Localized: Behold the finest engineering in the Reich. Those three brass wheels
+      are the heart of an uncrackable cipher. Pick one up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440577
+    m_Localized: One of five interchangeable rotors for the Enigma I. Crack the casing
+      open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440578
+    m_Localized: Look at that web of wire. Twenty-six contacts in, twenty-six scrambled
+      contacts out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440579
+    m_Localized: And that notch on the outer alphabet ring? That's your Ring Setting
+      - it controls when the next wheel turns over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440580
+    m_Localized: Now put the rotor back on the spindle. The secret's still not over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361163781206016
+    m_Localized: Good to know you can at least type.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363734935695360
+    m_Localized: ' '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819414700032
+    m_Localized: Wonder why these cogs are for? Look from behind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974720
+    m_Localized: Watch the steel pawl beside the wheel and press a key.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974721
+    m_Localized: See how that pawl kicks the wheel forward before the current even
+      flows?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974722
+    m_Localized: Every press forces the signal down a brand-new wire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974723
+    m_Localized: And notice the middle wheel stayed still? It only steps when that
+      ring notch aligns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974724
+    m_Localized: The middle wheel only rotates once after the right rotor makes a
+      complete turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538123902976
+    m_Localized: Follow the current to the end  and you'll find the reflector.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011840
+    m_Localized: It bounces the signal back through all three wheels on a completely
+      different path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011841
+    m_Localized: Do you grasp what that means?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011842
+    m_Localized: A letter can never encrypt into itself. You will never send a naked
+      letter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426159676485632
+    m_Localized: Now you know the world-class technology that we, the Germans, have
+      created.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426159701651456
+    m_Localized: Deckel zu! Shut the lid. No enemy on earth can break this machine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426987544014848
+    m_Localized: Unless an incompetent operator like you ruins it. Now move your
+      fingers and get to work.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299720531968
+    m_Localized: 'We start with routine traffic. Encrypt today''s weather report:
+      WETTER.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029440
+    m_Localized: Halt! Did my entire lecture go in one ear and out the other?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029441
+    m_Localized: Without setting today's key, you're transmitting useless gibberish!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029442
+    m_Localized: "Pick up the Schl\uFFFDsselzettel. This will tell you everything
+      you need to know."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029443
+    m_Localized: Drill this in your head. Guard that pink sheet with your life.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029444
+    m_Localized: If Allied troops get near it, drown it in the water bucket immediately.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029445
+    m_Localized: Now find today's date and read the settings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029446
+    m_Localized: In case you're not bright enough, let me tell you this.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029447
+    m_Localized: 'Those spare rotors aren''t there for decoration. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029448
+    m_Localized: 'Check the Walzenlage column and slot the right wheels in! '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029449
+    m_Localized: And make sure that the rotors are positioned correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223744
+    m_Localized: What are you waiting for? Open the lid and get on with it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223745
+    m_Localized: Making the same mistake again?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223746
+    m_Localized: Get the power on this immediate!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223747
+    m_Localized: Impressive. Not everyone knows how to read the key sheet on their
+      first try.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223748
+    m_Localized: You've only finished half the job. Onto encrypting this minute.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223749
+    m_Localized: Wrong key! There is no backspace on a war machine, Dummkopf!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223750
+    m_Localized: Roll the right rotor back one click and do it right!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223751
+    m_Localized: Roll the middle and right rotor back one click and do it right!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223752
+    m_Localized: Roll all the rotor back one click and do it again!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223753
+    m_Localized: Rotors all fixed. Back to encrypting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223754
+    m_Localized: Sloppy, but passable. One more layer of security remains before
+      you're fit for duty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 789696798158848
+    m_Localized: That was your final warning. There will be no next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123264
+    m_Localized: We'll talk about the plug board. Another invention from the German
+      engineers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123265
+    m_Localized: Hold A and note the lamp. Don't let go yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123266
+    m_Localized: Ok P lights up. Whilst holding A, hold B.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123267
+    m_Localized: Remember. A lights up P and B lights up R.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123268
+    m_Localized: Now reset move the rotors back. We need the set-up the same
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123269
+    m_Localized: Look down at the front panel - the Steckerbrett. Even a recruit
+      as thick as you can grasp this.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123270
+    m_Localized: Take the patch cable and connect A to B.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123271
+    m_Localized: A is wired to B,  and B is wired to A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123272
+    m_Localized: You expected P to light up? But no, R lit up. And what about B?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123273
+    m_Localized: Good. P lit up. The signal for A and B have swapped places.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123274
+    m_Localized: The plugboard scrambles pairs before the signal touches a single
+      rotor, and again on the return trip.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123275
+    m_Localized: Combinations are now in trillions. Absolutely uncrackable. The finest
+      of German inventions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081359319855104
+    m_Localized: Let me explain the final piece of the puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092344680181760
+    m_Localized: Time for the plugboard to get some action.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092344793427968
+    m_Localized: Now click A and see what happens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511041
+    m_Localized: Look at that blank stare. You're still confused after all my kind
+      explanations?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511042
+    m_Localized: It's tough teaching such a dumbass. Exactly the same like the last
+      idiot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511043
+    m_Localized: You'll be shipped to the Eastern Front in no time at this rate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511044
+    m_Localized: Unlatch the top cover again. You're going to see the entire circuit
+      with your own eyes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511045
+    m_Localized: We'll first focus on something very important.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511046
+    m_Localized: See these metals bars? They're called key switches.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511047
+    m_Localized: Bottom plate connects to the battery, middle connects to the plugboard
+      and top for the bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511048
+    m_Localized: Notice how the middle and top plates are touching each other?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511049
+    m_Localized: Pay attention. They'll be in action any minute now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511050
+    m_Localized: Hold A down. Just this once, I'll permit the battery drain so your
+      thick skull can follow the current.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511051
+    m_Localized: The middle plate is pushed down. Now quick. The battery's not going
+      to wait for us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511052
+    m_Localized: This is where it all starts and end. The powerhouse of the machine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511053
+    m_Localized: Open your eyes and follow the wire. You'll see that the battery's
+      only connected to the bottom plates.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511054
+    m_Localized: Since you only pressed A down, only the A key switch has the bottom
+      and middle plates connected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511055
+    m_Localized: Care to guess what happens next?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511056
+    m_Localized: This is the only contact point. So the current can only flow for
+      the A key switch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511057
+    m_Localized: Keep following the wire. We're still only at the start.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511058
+    m_Localized: The current goes straight to the plug board, specifically to A in
+      this case.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511059
+    m_Localized: You see the diamond shaped contact? Since the plugboard for A's
+      pushed in, the contact is pushed back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511060
+    m_Localized: So instead of current flowing through the contact, the current runs
+      through the cable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511061
+    m_Localized: The magic doesn't end there. The cable also swaps which hole the
+      current runs. The top hole ends up at the bottom hole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511062
+    m_Localized: You see? Top hole to the key switch, bottom hole to the rotor. Current's
+      flowing to the rotors next. Stay sharp.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511063
+    m_Localized: Input wheel's on the right. That's where the current comes in and
+      out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511064
+    m_Localized: The current is scrambled through the rotors and meet the reflector.
+      At each point, the letter is encrypted to a different letter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511065
+    m_Localized: Remember the reflector? Since the current cannot come out the same
+      hole that it entered, the outgoing letter must be different.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511066
+    m_Localized: The input wheel's always connected to the plugboard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511067
+    m_Localized: Back to the plugboard. We might see another encryption coming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511068
+    m_Localized: 'You see that the current now goes to P. But nothing is plugged
+      into P. The diamond shape still makes contact. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511069
+    m_Localized: If you were listening, you would know P comes out as P. So no encryption
+      happens here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511070
+    m_Localized: We're nearly there. Back to the key switch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511071
+    m_Localized: Current comes back to the middle plate. But notice something different?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705344
+    m_Localized: Nothing's pushing P. So the top and middle plates stay in contact.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705345
+    m_Localized: The current travels from the middle plate to the top plate. We're
+      heading to the final destination. The Bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705346
+    m_Localized: The bulb lights up. We've finished the encryption.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705347
+    m_Localized: How is the circuit completed you ask?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705348
+    m_Localized: The bulb is screwed into something called a lamp board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705349
+    m_Localized: I'm sure you can tell that it's made of metal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705350
+    m_Localized: So current flows through the lamp board, and onto this cable on
+      the end.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705351
+    m_Localized: 'The circuit is complete and the bulb lights up. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645039099904
+    m_Localized: Close the lid. That's enough explanation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985984
+    m_Localized: You'll be encrypting a message to Hitler now. No mistakes allowed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985985
+    m_Localized: Wait. Silence! Do not make a sound.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985986
+    m_Localized: Incoming priority broadcast on the radio. Listen closely.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514052489216
+    m_Localized: The radio operator caught the header, but interference cut off the
+      tail end.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180992
+    m_Localized: Transcribe the final Morse characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180993
+    m_Localized: Falsch! Clean out your ears and count the dits again!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180994
+    m_Localized: Stop guessing, Rekrut! Listen to the rhythm - don't invent letters
+      that aren't there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180995
+    m_Localized: Brilliant. Did they teach you to transcribe Morse code with your
+      elbows at basic training?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180996
+    m_Localized: You're deaf as a post! If you can't tell a dot from a dash, I'll
+      strip your headset and put you in a trench on the Eastern Front!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375296
+    m_Localized: "Take your time\uFFFDI'm sure the enemy will gladly pause their
+      offensive while you sound out the alphabet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375297
+    m_Localized: Wrong letter! One botched character turns the entire cipher into
+      useless scrap!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375298
+    m_Localized: Verdammt noch mal! Are you trying to get an entire company wiped
+      out because you're too stupid to listen?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375299
+    m_Localized: "Pathetic! Even the last idiot who sat in that chair wasn't this
+      incompetent\uFFFDand he's rotting in a penal battalion!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375300
+    m_Localized: Are you sabotaging this transmission on purpose, Dummkopf?! Get
+      it right before I drag you before a court-martial!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375301
+    m_Localized: "One more mistake like that and I won't wait for the Allies to kill
+      you\uFFFDI'll have you shot for treason myself! Transcribe it properly!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353084907520
+    m_Localized: We've got the whole message. Let's see what High Command wants.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651201
+    m_Localized: You see UOM? That's the sender's three letter message.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651202
+    m_Localized: Incoming messages include more than the message. It secretly encodes
+      the rotor position.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651203
+    m_Localized: You've already set up the rotor settings. Dial the sender's three
+      letter message key into the window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651204
+    m_Localized: I didn't ask you do decrypt. I commanded you to dial the keys. Get
+      a move on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651205
+    m_Localized: The next three digits you ask? That's the indicator. The actual
+      encrypted rotor positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651206
+    m_Localized: Only decipherable by knowing both the rotor combination and the
+      message.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651207
+    m_Localized: Type in YZV. The rotor positions will come to light. Remember what
+      lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651208
+    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651209
+    m_Localized: Are you wonder why we don't use the pink sheet rotor positions anymore?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651210
+    m_Localized: Use you're brain for once. What do you think happens when everyone
+      uses the same rotor positions?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651211
+    m_Localized: One compromise and all the messages are compromised.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651212
+    m_Localized: But with this, all encryptions are unique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651213
+    m_Localized: Allies can spend hours, days, if not weeks, only to decrypt some
+      dummy messages.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651214
+    m_Localized: All that time spent for a single message. They'll never be able
+      to read our plans.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651215
+    m_Localized: Enough chatting. Start decoding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651216
+    m_Localized: Another question? Are you now wondering why the same encrypting
+      machine decrypts the message?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651217
+    m_Localized: Burn this into your skull. The Enigma is completely symmetric.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651218
+    m_Localized: Think about the path. If pressing A goes to P, then the path for
+      P is just the reverse from A to P.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651219
+    m_Localized: When all the settings are identical, if A give P, then P must give
+      A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651220
+    m_Localized: That's your last question. Get on with decoding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1447388617273344
+    m_Localized: Before you type anything, finish the plugboard.You've only set a
+      pair. Set 2 more for today' settings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1447388705353728
+    m_Localized: 'Plug in these two pairs: GO and TW'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576721876938752
+    m_Localized: Wrong key! You just threw the wheels out of sync - wind that rotor
+      back!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767872
+    m_Localized: Eyes on the pad, Dummkopf! Wrong letter - rewind the rotor and fix
+      it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767873
+    m_Localized: Are your fingers too fat for the keys?! Roll the right wheel back
+      one notch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767874
+    m_Localized: Stop rushing and read the letters! Wrong key - click the right rotor
+      back!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767875
+    m_Localized: Brilliant. Just invent your own alphabet - I'm sure High Command
+      loves solving riddles. Roll the right rotor back one click.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767876
+    m_Localized: Do you even know your alphabet, Rekrut?! Rewind the wheel before
+      you scramble the whole message!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767877
+    m_Localized: What are you waiting for, a magic eraser? The brass wheels won't
+      fix your stupidity for you - wind that rotor back!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767878
+    m_Localized: Wake up! You hit the wrong key - reset that wheel one step back
+      and pay attention!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767879
+    m_Localized: Marvelous. Keep hitting random keys like that and the Allies won't
+      even need to crack our cipher - they'll think we've lost our minds. Rewind
+      the wheel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977546903552
+    m_Localized: Verdammt! Allies nearing our base? We've only transmitted our location
+      yesterday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977618206720
+    m_Localized: How did they find us so fast? Our Enigma is uncrackable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977618206721
+    m_Localized: Someone must have compromised the net!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595328
+    m_Localized: We're sending an emergency report. Any mistake and I'll send you
+      to the frontlines.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595330
+    m_Localized: 'Get the rotors ready. Set the rotors to the random letters: TOO'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595331
+    m_Localized: 'We''re not ready yet. You need to create the indicators. Type:
+      TIL'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595332
+    m_Localized: Final step. Set the rotors to TIL.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595333
+    m_Localized: 'Start typing. We''re transmitting this message: 3rd platoon retreating.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595334
+    m_Localized: There are only alphabets idiot! Translate the message first?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595335
+    m_Localized: 'Spell your numbers: THIRD! X are for spaces and punctuations. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595336
+    m_Localized: Roll the rotors back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595337
+    m_Localized: Then start the message.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595338
+    m_Localized: Why aren't you reading the lamp?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595339
+    m_Localized: Darkness? A bulb blew? Don't just sit there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595340
+    m_Localized: Lift the lid and start replacing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595341
+    m_Localized: If you're in doubt, shove the bulb in the right hole. It'll test
+      the bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595342
+    m_Localized: Spare bulbs are on the right. I have to alert the garrison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595343
+    m_Localized: Have the board working before I get back, or I'll leave you behind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595344
+    m_Localized: Pure blind luck to solve a problem?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595345
+    m_Localized: Hope you still have some left to escape this place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595346
+    m_Localized: You just finished?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595347
+    m_Localized: We'll be dead before we even have the chance to evacuate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595348
+    m_Localized: Were you asleep when I taught you symmetry?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595349
+    m_Localized: Enigma's symmetric. If T goes to darkness, then whatever lights
+      up T is the dead bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595350
+    m_Localized: Hold a random key and tap every other key until T lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595351
+    m_Localized: Shut the lid. You've wasted too much time. Now finish the dispatch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595352
+    m_Localized: Wunderbar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595353
+    m_Localized: You actually used your head! Shut the lid and finish that dispatch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595355
+    m_Localized: Another dead lamp? SYMMETRY. Don't waste a second!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595356
+    m_Localized: Are you deaf? Don't pull randomly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595357
+    m_Localized: Symmetry. Roll the rotor back one click.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595358
+    m_Localized: Hold Q. And check what lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595359
+    m_Localized: It's not Q. We're looking for {replace with value we want}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595360
+    m_Localized: Now press each key one at a time until {replace with value we wnat}
+      lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595361
+    m_Localized: Continue encrypting. You're nearly there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595362
+    m_Localized: Fast hands! Close the lid and finish the transmission.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595363
+    m_Localized: Allied vanguards are approaching us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595364
+    m_Localized: Transmission away! Grab your kit - we're abandoning the bunker!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045807403008
+    m_Localized: Wrong key - we don't have seconds to spare!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045908066304
+    m_Localized: Falsch, your shaking hands just hit the wrong letter!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045908066305
+    m_Localized: Wrong letter, Rekrut, and every wasted second brings enemy armor
+      closer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260608
+    m_Localized: Wonderful, send the Allies a typo - maybe they'll die laughing before
+      they breach the door!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260609
+    m_Localized: By all means, invent new spellings while artillery buries us alive!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260610
+    m_Localized: Brilliant - let's cancel the entire retreat so you can hit random
+      keys!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260611
+    m_Localized: Roll that rotor back one click before their tanks reach the perimeter!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260612
+    m_Localized: Rewind the right wheel immediately or we die in this bunker!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260613
+    m_Localized: Wind the wheel back and keep moving!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260614
+    m_Localized: "Reset that rotor back one notch\uFFFDmove!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260615
+    m_Localized: Wind the rotor back before we're surrounded!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395305811968
+    m_Localized: You found it. Replace Bulb {replace with value we want}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086656
+    m_Localized: Fix the rotors before encrypting. You're off by a few clicks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086657
+    m_Localized: Transmission away! Grab your kit - we're abandoning the bunker!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086659
+    m_Localized: 'Halt Rekrut! '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086660
+    m_Localized: One step closer to that door and I'll have you court-martialed for
+      treason!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086661
+    m_Localized: Scramble the rotors and slam the lid shut!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086662
+    m_Localized: Leave that sheet behind and you hand our entire sector.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086663
+    m_Localized: Submerge it in the water bucket.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086664
+    m_Localized: Look at the front panel. Leave zero traces of today's paring.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086665
+    m_Localized: Rip every single cable out of the plugboard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086666
+    m_Localized: Snap the power switch to Aus before you move.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086667
+    m_Localized: Thick-skulled and slow on the uptake, Rekrut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086668
+    m_Localized: Keep your head down and maybe you'll make a real Funker after all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086669
+    m_Localized: You've got nerve after all, Rekrut. Too valuable to die in a concrete
+      hole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086670
+    m_Localized: Los, raus!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

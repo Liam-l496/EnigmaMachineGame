@@ -1,5 +1,6 @@
 using UnityEngine;
 using Cinemachine;
+using UnityEditor.AssetImporters;
 
 public class VirtualCameraScript : MonoBehaviour
 {
@@ -8,12 +9,36 @@ public class VirtualCameraScript : MonoBehaviour
     public CinemachineVirtualCamera cameraOverall;
     public CinemachineVirtualCamera cameraRotorWindow;
     public CinemachineVirtualCamera cameraBlackCoverFlap;
+    public CinemachineVirtualCamera cameraBlackCoverFlapHigh;
     public CinemachineVirtualCamera cameraPlugBoard;
     public CinemachineVirtualCamera cameraKeyBoard;
     public CinemachineVirtualCamera cameraRotor;
     public CinemachineVirtualCamera cameraLampBoard;
+    public CinemachineVirtualCamera cameraPowerKnob;
+    
+    public CinemachineVirtualCamera cameraRatchetAndPawl;
+    public GameObject cameraRatchetAndPawlLight;
+
+    public CinemachineVirtualCamera cameraReflector;
+    public GameObject cameraReflectorLight;
+
+    public CinemachineVirtualCamera cameraPowerCableIn;
+    public CinemachineVirtualCamera cameraPowerToSwitchRight;
+    public CinemachineVirtualCamera cameraPowerToSwitchLeft;
+    public CinemachineVirtualCamera cameraSwitchToPlug;
+    public CinemachineVirtualCamera cameraRotorZoomIn;
+    
+    public CinemachineVirtualCamera cameraKeySwitchAFront;
+    public GameObject cameraKeySwitchAFrontLight;
+    public CinemachineVirtualCamera cameraKeySwitchABack;
+    public GameObject cameraKeySwitchABackLight;
+
+    public CinemachineVirtualCamera cameraPlugBoardA;
 
 
+
+
+    
 
 
     public const int CAMERA_ACTIVE = 20;
@@ -35,21 +60,32 @@ public class VirtualCameraScript : MonoBehaviour
         cameraOverall.Priority = CAMERA_DEACTIVE;
         cameraRotorWindow.Priority = CAMERA_DEACTIVE;
         cameraBlackCoverFlap.Priority = CAMERA_DEACTIVE;
+        cameraBlackCoverFlapHigh.Priority = CAMERA_DEACTIVE;
         cameraPlugBoard.Priority = CAMERA_DEACTIVE;
         cameraKeyBoard.Priority = CAMERA_DEACTIVE;
         cameraRotor.Priority = CAMERA_DEACTIVE;
         cameraLampBoard.Priority = CAMERA_DEACTIVE;
+        cameraPowerKnob.Priority = CAMERA_DEACTIVE;
+
+        cameraRatchetAndPawl.Priority = CAMERA_DEACTIVE;
+        cameraRatchetAndPawlLight.SetActive(false);
+        cameraReflector.Priority = CAMERA_DEACTIVE;
+        cameraReflectorLight.SetActive(false);
+
+        cameraPowerCableIn.Priority = CAMERA_DEACTIVE;
+        cameraPowerToSwitchRight.Priority = CAMERA_DEACTIVE;
+        cameraPowerToSwitchLeft.Priority = CAMERA_DEACTIVE;
+        cameraSwitchToPlug.Priority = CAMERA_DEACTIVE;
+        cameraRotorZoomIn.Priority = CAMERA_DEACTIVE;
+        cameraKeySwitchAFront.Priority = CAMERA_DEACTIVE;
+
+        cameraKeySwitchABackLight.SetActive(false);
+        cameraKeySwitchABack.Priority = CAMERA_DEACTIVE;
+        cameraKeySwitchABackLight.SetActive(false);
+
+        cameraPlugBoardA.Priority = CAMERA_DEACTIVE;
         // DeactivateAllActions();
     }
-
-    // private void DeactivateAllActions()
-    // {
-    //     if(BlackCoverFlapUpEnabled)
-    //     {
-    //         BlackCoverFlapUp?.Invoke();
-    //         BlackCoverFlapUpEnabled = false;
-    //     }
-    // }
 
     public void ActivateCameraStarting()
     {
@@ -73,9 +109,14 @@ public class VirtualCameraScript : MonoBehaviour
     {
         DeactiveAllCamera();
         cameraBlackCoverFlap.Priority = CAMERA_ACTIVE;
-        // BlackCoverFlapUp?.Invoke();
-        // BlackCoverFlapUpEnabled = true;
     }
+
+    public void ActivateCameraBlackCoverFlapHigh()
+    {
+        DeactiveAllCamera();
+        cameraBlackCoverFlapHigh.Priority = CAMERA_ACTIVE;
+    }
+
 
     public void ActivateCameraPlugBoard()
     {
@@ -99,4 +140,75 @@ public class VirtualCameraScript : MonoBehaviour
         DeactiveAllCamera();
         cameraLampBoard.Priority = CAMERA_ACTIVE;
     }
+
+    public void ActivateCameraPowerKnob()
+    {
+        DeactiveAllCamera();
+        cameraPowerKnob.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraRatchetAndPawl()
+    {
+        DeactiveAllCamera();
+        cameraRatchetAndPawl.Priority = CAMERA_ACTIVE;
+        cameraRatchetAndPawlLight.SetActive(true);
+    }
+
+    public void ActivateCameraReflector()
+    {
+        DeactiveAllCamera();
+        cameraReflector.Priority = CAMERA_ACTIVE;
+        cameraReflectorLight.SetActive(true);
+    }
+
+    public void ActivateCameraPowerCableIn()
+    {
+        DeactiveAllCamera();
+        cameraPowerCableIn.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraPowerToSwitchRight()
+    {
+        DeactiveAllCamera();
+        cameraPowerToSwitchRight.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraPowerToSwitchLeft()
+    {
+        DeactiveAllCamera();
+        cameraPowerToSwitchLeft.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraSwitchToPlug()
+    {
+        DeactiveAllCamera();
+        cameraSwitchToPlug.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraRotorZoomIn()
+    {
+        DeactiveAllCamera();
+        cameraRotorZoomIn.Priority = CAMERA_ACTIVE;
+    }
+
+    
+    public void ActivateCameraKeySwitchAFront()
+    {
+        DeactiveAllCamera();
+        cameraKeySwitchAFront.Priority = CAMERA_ACTIVE;
+        cameraKeySwitchAFrontLight.SetActive(true);
+    }
+
+    public void ActivateCameraKeySwitchABack()
+    {
+        DeactiveAllCamera();
+        cameraKeySwitchABack.Priority = CAMERA_ACTIVE;
+        cameraKeySwitchABackLight.SetActive(true);
+    }
+
+    public void ActivateCameraPlugBoardA()
+    {
+        DeactiveAllCamera();
+        cameraPlugBoardA.Priority = CAMERA_ACTIVE;
+    }    
 }

@@ -26,6 +26,8 @@ public class KeyScript : MonoBehaviour
     private bool blackFlapUp = false;
     [SerializeField] BulbScript lightBulbScript;
 
+    [Header("Story Mode Variable")]
+    public bool storyModeHeldDownLock= false;
 
 
     // Start is called before the first frame update
@@ -61,6 +63,7 @@ public class KeyScript : MonoBehaviour
         }
         else if (pressing)
         {
+            if (storyModeHeldDownLock) return;
             Releasing();
             KeyInputManagerScript.Instance.KeyRelease(keyPress);
             pressing = false;
@@ -85,6 +88,11 @@ public class KeyScript : MonoBehaviour
     public void MouseButtonUp()
     {
         mousePressingKey = false;
+    }
+
+    public void SetBulbBrokenState(bool newState)
+    {
+        lightBulbScript.broken = newState;
     }
 
     public void LampOn()

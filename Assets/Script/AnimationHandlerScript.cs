@@ -84,10 +84,10 @@ public class AnimationHandlerScript : MonoBehaviour
 
     void Update()
     {
-        UpdateColliderWoodenBox();
-        UpdateColliderBlackCoverFlap();
-        UpdateColliderReflector();
-        UpdateColliderBatteryBox();
+        // UpdateColliderWoodenBox();
+        // UpdateColliderBlackCoverFlap();
+        // UpdateColliderReflector();
+        // UpdateColliderBatteryBox();
 
         if (brain == null) return;
 
@@ -118,6 +118,11 @@ public class AnimationHandlerScript : MonoBehaviour
         }
     }
 
+    public bool ReturnWoodenLidState()
+    {
+        return animatorBoxWooden.GetBool(openWoodenBoxHash);
+    }
+
     public void UpdatePlugBoardState()
     {
         // plugBoardOpenState = !plugBoardOpenState;
@@ -129,6 +134,11 @@ public class AnimationHandlerScript : MonoBehaviour
         else{
             virtualCamera.ActivateCameraOverall();
         }
+    }
+
+    public bool ReturnPlugBoardState()
+    {
+        return animatorBoxWooden.GetBool(plugBoardLidOpenHash);
     }
 
     private void UpdateColliderWoodenBox()

@@ -59,6 +59,9 @@ public class RotorInteractScript: MonoBehaviour
     private float maxDragDistance = 5f;
     private bool clickPermitted = false;
 
+    [Header("Story mode variables")]
+    public bool StoryModeLock = false;
+
 
 
     public Interactable interactable;
@@ -93,7 +96,7 @@ public class RotorInteractScript: MonoBehaviour
             return;
         }
 
-        if (!interactable.isSelected) return;
+        if (!interactable.isSelected || StoryModeLock) return;
 
         if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
         {
@@ -157,7 +160,7 @@ public class RotorInteractScript: MonoBehaviour
             colliderRight.enabled = false;
             colliderInnerTube.enabled = false;
             colliderOriginal.enabled = true;
-            colliderSwapping.enabled = true;
+            // colliderSwapping.enabled = true;
             cables.SetActive(false);
         }
     }

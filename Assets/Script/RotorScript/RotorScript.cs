@@ -12,6 +12,7 @@ using System;
 public class RotorScript : MonoBehaviour
 {
     private RotorMasterScript rotorMasterScript;
+    private Interactable interactable;
 
     private float rotateSpeed;
     [SerializeField] float rotateSpeedModifier = 7;
@@ -45,6 +46,11 @@ public class RotorScript : MonoBehaviour
     [Header("Left Side")]
     [SerializeField] Transform leftSideTransform;
 
+    [Header("Story Mode Variables")]
+    public bool deSpinRotor = false;
+    public bool spinRotor = false;
+    public bool stopRotor = false;
+
 
     void Start()
     {
@@ -64,6 +70,7 @@ public class RotorScript : MonoBehaviour
         maxYCoordinate = 11.43f;
 
         rotorMasterScript = GetComponent<RotorMasterScript>();
+        interactable = GetComponent<Interactable>();
         print("rotorMasterScript + " + rotorMasterScript);
     }
 
@@ -71,9 +78,9 @@ public class RotorScript : MonoBehaviour
     {
         if (rotorValue != previousRotorValue)
         {
-            GameManagerScript.Instance.AnimateActuatorBarPressing(rotorPlace == 2, rotorPlace == 3);
+            // GameManagerScript.Instance.AnimateActuatorBarPressing(rotorPlace == 2, rotorPlace == 3);
             previousRotorValue = rotorValue;
-            actuatorAnimatorSet = true;
+            // actuatorAnimatorSet = true;
         }
     }
 
@@ -100,8 +107,9 @@ public class RotorScript : MonoBehaviour
             return;
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButtonUp(0) || !interactable.enabled || stopRotor)
         {
+            stopRotor = false;
             rotorMasterScript.IsSelected = false;
             isDragging = false;
             correctingAngle = true;
@@ -116,6 +124,21 @@ public class RotorScript : MonoBehaviour
 
         if (Input.GetMouseButton(0) && isDragging)
         {
+
+            if (deSpinRotor)
+            {
+                DeSpinRotorOnce();
+                deSpinRotor = false;
+                rotateSpeed = 0;
+                return;
+            }
+            else if (spinRotor)
+            {
+                SpinRotorOnce();
+                spinRotor = false;
+                rotateSpeed = 0;
+                return;
+            }
             rotateSpeed = (Input.mousePosition.y - startMousePosition.y) / rotateSpeedModifier;
 
             RotateRotor();
@@ -184,12 +207,32 @@ public class RotorScript : MonoBehaviour
         return rotorValue;
     }
 
+    public int DecrementRotorValue()
+    {
+        rotorValue = rotorValue - 1;
+
+        if (rotorValue <= 0)
+        {
+            rotorValue = 26;
+        }
+
+        return rotorValue;
+    }
+
 
     public void SpinRotorOnce()
     {
         IncrementRotorValue();
         correctingAngle = true;
     }
+
+    public void DeSpinRotorOnce()
+    {
+        DecrementRotorValue();
+        correctingAngle = true;
+    }
+
+
 
 
     public void CorrectAngle()

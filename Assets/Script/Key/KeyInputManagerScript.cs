@@ -23,6 +23,11 @@ public class KeyInputManagerScript : MonoBehaviour
     public List<int> keyHeldDownList = new List<int>();
     public Dictionary<int, int> keyToBulbDictionary = new Dictionary<int, int>(); 
     public bool noKeyPressed = true;
+
+    [Header("Story Mode Variables")]
+    public bool pauseWire = false;
+    public bool breakNextBulb = false;
+    public int brokenBulbIndex;
     
     
     private void Awake()
@@ -53,19 +58,35 @@ public class KeyInputManagerScript : MonoBehaviour
         // Create new list copies so the controller owns its own data
         controllers[index].wireAnimationOrderList = new List<ElectricWireEnum>(tempEnums);
         controllers[index].wireIndexList = new List<int>(tempInts);
+        controllers[index].pauseWire = pauseWire;
         // PrintList(tempInts);
         keyToBulbDictionary[index] = tempInts[tempInts.Count - 2];
+    }
+
+    public void AllowElectricPath(int index, int extraNumberOfRuns)
+    {
+        controllers[index].allowCableRun += extraNumberOfRuns;
     }
 
     public void CleanUpController(int index)
     {
         if (controllers[index] == null) return;
-        controllers[index].KillAllWires();
-        controllers[index].wireIndex = 0;
-        // Destroy(controllers[index].gameObject);
-        // controllers[index] = null;  
-    }
 
+        controllers[index].KillAllWires();
+
+        controllers[index].wireIndex = 0;
+        controllers[index].wireIndexDelete = 0;
+
+        controllers[index].allowCableRun = 0;
+        controllers[index].pauseWire = pauseWire;
+
+        controllers[index].stopCurrentFlow = false;
+
+        controllers[index].currentWireOn = null;
+        controllers[index].currentWireOff = null;
+        controllers[index].currentRopeOn = null;
+        controllers[index].currentRopeOff = null;
+    }
     public void KeyPress(string keyPressed)
     {
         if (PlayerPickUpScript.Instance.heldObject) return;
@@ -75,9 +96,11 @@ public class KeyInputManagerScript : MonoBehaviour
         GameManagerScript.Instance.EXTERNALAnimateActuatorBarPressing();
         
         int charInt = keyPressed[0] - 'A';
+        print($"ADDED CHARACTER  = {charInt}");
         keyHeldDownList.Add(charInt);
         noKeyPressed = false;
         if (!GameManagerScript.Instance.powerOn) {
+            print("POWER NOT ON");
             return;
         }
 
@@ -85,9 +108,17 @@ public class KeyInputManagerScript : MonoBehaviour
         {
             GameManagerScript.Instance.AddNewEncryptedLetter(keyPressed);
         }
+        print("CREATING ELECTRIC PATH");
         CreateElectricPath(charInt);
         // PrintDictionary(keyToBulbDictionary);
         // print($"FORWARD  {charInt}    {keyToBulbDictionary[charInt]}");
+        if (breakNextBulb)
+        {
+            print($"BROKEN BULB INDEX: {charInt}");
+            GameManagerScript.Instance.BreakBulb(keyToBulbDictionary[charInt]);
+            brokenBulbIndex = keyToBulbDictionary[charInt];
+            breakNextBulb = false;
+        }
         GameManagerScript.Instance.LampOn(keyToBulbDictionary[charInt]);
         // PrintControllerArray();
     }

@@ -70,6 +70,7 @@ public class RotorSwappingScript : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0) && rotorMasterScript.IsSelected)
             {
+                // print(rotorMasterScript.rotorName);
                 UpdateSelectedForSwapping(true);
 
                 draggingInitialised = false;
@@ -248,6 +249,7 @@ public class RotorSwappingScript : MonoBehaviour
 
     public void EnableRotorSwappingCollider()
     {
+        print(rotorMasterScript.rotorName);
         rotorSwappingCollider.enabled = true;
     }
 }

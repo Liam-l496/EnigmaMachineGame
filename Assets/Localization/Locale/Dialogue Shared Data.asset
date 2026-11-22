@@ -1,0 +1,953 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Dialogue
+  m_TableCollectionNameGuidString: fc1ab9820272edd4180db3c79719b21e
+  m_Entries:
+  - m_Id: 363734935695360
+    m_Key: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 255808663552
+    m_Key: P01_INTRO_001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248064
+    m_Key: P01_INTRO_FirstInteraction1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248065
+    m_Key: P01_INTRO_FirstInteraction2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248066
+    m_Key: P01_INTRO_PowerOn_RS1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248067
+    m_Key: P01_INTRO_PowerOn_RS2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128264695869440
+    m_Key: P01_INTRO_PowerOff_PS1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128390818590720
+    m_Key: P01_INTRO_PowerOff_PS2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128955040559104
+    m_Key: P01_INTRO_PowerOff_PS3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318597308248068
+    m_Key: P01_INTRO_KeyPress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498081382400
+    m_Key: P02_TYPING_WriteWord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491264
+    m_Key: P02_TYPING_WrongLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491265
+    m_Key: P02_TYPING_HoldingKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491266
+    m_Key: P02_TYPING_TypingFast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491267
+    m_Key: P02_TYPING_CompleteAction1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331498148491268
+    m_Key: P02_TYPING_CompleteAction2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361163781206016
+    m_Key: P02_TYPING_CompleteAction3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516243582976
+    m_Key: P03_MECHANISM_LiftLid1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440576
+    m_Key: P03_MECHANISM_LiftLid2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440577
+    m_Key: P03_MECHANISM_PickingRotorUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440578
+    m_Key: P03_MECHANISM_OpeningRotor1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440579
+    m_Key: P03_MECHANISM_OpeningRotor2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360516348440580
+    m_Key: P03_MECHANISM_OpeningRotor3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819414700032
+    m_Key: P03_MECHANISM_RatchetPrep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974720
+    m_Key: P03_MECHANISM_Ratchet1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974721
+    m_Key: P03_MECHANISM_Ratchet2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974722
+    m_Key: P03_MECHANISM_Ratchet3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974723
+    m_Key: P03_MECHANISM_Ratchet4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390819506974724
+    m_Key: P03_MECHANISM_Ratchet5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538123902976
+    m_Key: P03_MECHANISM_Reflector1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011840
+    m_Key: P03_MECHANISM_Reflector2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011841
+    m_Key: P03_MECHANISM_Reflector3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421538191011842
+    m_Key: P03_MECHANISM_Reflector4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426159676485632
+    m_Key: P03_MECHANISM_Closing1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426159701651456
+    m_Key: P03_MECHANISM_Closing2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426987544014848
+    m_Key: P03_MECHANISM_Closing3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299720531968
+    m_Key: P04_DEMO_Opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029440
+    m_Key: P04_DEMO_EverythingWrong1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029441
+    m_Key: P04_DEMO_EverythingWrong2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029442
+    m_Key: P04_DEMO_EverythingWrong3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029443
+    m_Key: P04_DEMO_EverythingWrong4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029444
+    m_Key: P04_DEMO_EverythingWrong5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029445
+    m_Key: P04_DEMO_EverythingWrong6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029446
+    m_Key: P04_DEMO_EverythingWrong7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029447
+    m_Key: P04_DEMO_EverythingWrong8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029448
+    m_Key: P04_DEMO_EverythingWrong9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029449
+    m_Key: P04_DEMO_EverythingWrong10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223744
+    m_Key: P04_DEMO_EverythingWrong11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223745
+    m_Key: P04_DEMO_BatteryOff1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223746
+    m_Key: P04_DEMO_BatteryOff2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 789696798158848
+    m_Key: P04_DEMO_BatteryOff3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223747
+    m_Key: P04_DEMO_CorrectRotorFirstTry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223748
+    m_Key: P04_DEMO_CorrectRotorAfterTold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223749
+    m_Key: P04_DEMO_IncorrectKeyPress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223750
+    m_Key: P04_DEMO_IncorrectKeyPressOneRotor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223751
+    m_Key: P04_DEMO_IncorrectKeyPressOneTwoRotor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223752
+    m_Key: P04_DEMO_IncorrectKeyPressOneTwoThreeRotor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223753
+    m_Key: P04_DEMO_IncorrectKeyPress2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299800223754
+    m_Key: P04_DEMO_Complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703656099840
+    m_Key: P05_PLUG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081359319855104
+    m_Key: P05_PLUG_Opening1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123264
+    m_Key: P05_PLUG_Opening2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123265
+    m_Key: P05_PLUG_ExplanationBefore1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123266
+    m_Key: P05_PLUG_ExplanationBefore2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123267
+    m_Key: P05_PLUG_ExplanationBefore3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123268
+    m_Key: P05_PLUG_ExplanationBefore4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092344680181760
+    m_Key: P05_PLUG_ExplanationBefore5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123269
+    m_Key: P05_PLUG_ExplanationMiddle1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123270
+    m_Key: P05_PLUG_ExplanationMiddle2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123271
+    m_Key: P05_PLUG_ExplanationMiddle3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092344793427968
+    m_Key: P05_PLUG_ExplanationMiddle4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123272
+    m_Key: P05_PLUG_ExplanationAfter1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123273
+    m_Key: P05_PLUG_ExplanationAfter2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123274
+    m_Key: P05_PLUG_ExplanationAfter3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079703786123275
+    m_Key: P05_PLUG_ExplanationAfter4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511040
+    m_Key: P06_ELECTRICITY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511041
+    m_Key: P06_ELECTRICITY_Opening1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511042
+    m_Key: P06_ELECTRICITY_Opening2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511043
+    m_Key: P06_ELECTRICITY_Opening3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511044
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511045
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511046
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511047
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511048
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511049
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511050
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511051
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchBefore8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511052
+    m_Key: P06_ELECTRICITY_ExplanationBattery1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511053
+    m_Key: P06_ELECTRICITY_ExplanationBattery2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511054
+    m_Key: P06_ELECTRICITY_ExplanationBattery3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511055
+    m_Key: P06_ELECTRICITY_ExplanationBattery4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511056
+    m_Key: P06_ELECTRICITY_ExplanationBattery5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511057
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511058
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511059
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511060
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511061
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511062
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardBefore6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511063
+    m_Key: P06_ELECTRICITY_ExplanationRotor1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511064
+    m_Key: P06_ELECTRICITY_ExplanationRotor2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511065
+    m_Key: P06_ELECTRICITY_ExplanationRotor3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511066
+    m_Key: P06_ELECTRICITY_ExplanationRotor4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511067
+    m_Key: P06_ELECTRICITY_ExplanationRotor5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511068
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardAfter1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511069
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardAfter2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511070
+    m_Key: P06_ELECTRICITY_ExplanationPlugBoardAfter3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511071
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchAfter1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705344
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchAfter2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705345
+    m_Key: P06_ELECTRICITY_ExplanationKeySwitchAfter3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705346
+    m_Key: P06_ELECTRICITY_ExplanationBulb1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705347
+    m_Key: P06_ELECTRICITY_ExplanationBulb2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705348
+    m_Key: P06_ELECTRICITY_ExplanationBulb3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705349
+    m_Key: P06_ELECTRICITY_ExplanationBulb4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705350
+    m_Key: P06_ELECTRICITY_ExplanationBulb5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929563705351
+    m_Key: P06_ELECTRICITY_ExplanationBulb6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645039099904
+    m_Key: P06_ELECTRICITY_Closing1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985984
+    m_Key: P06_ELECTRICITY_Closing2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985985
+    m_Key: P06_ELECTRICITY_Closing3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166645122985986
+    m_Key: P06_ELECTRICITY_Closing4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514052489216
+    m_Key: P07_MORSE_Opening1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180992
+    m_Key: P07_MORSE_Opening2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180993
+    m_Key: P07_MORSE_WrongInput1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180994
+    m_Key: P07_MORSE_WrongInput2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180995
+    m_Key: P07_MORSE_WrongInput3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514132180996
+    m_Key: P07_MORSE_WrongInput4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375296
+    m_Key: P07_MORSE_WrongInput5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375297
+    m_Key: P07_MORSE_WrongInput6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375298
+    m_Key: P07_MORSE_WrongInput7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375299
+    m_Key: P07_MORSE_WrongInput8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375300
+    m_Key: P07_MORSE_WrongInput9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231514136375301
+    m_Key: P07_MORSE_WrongInput10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353084907520
+    m_Key: P07_MORSE_Closing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651200
+    m_Key: P08_DECRYPT_
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651201
+    m_Key: P08_DECRYPT_Opening1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651202
+    m_Key: P08_DECRYPT_Opening2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651203
+    m_Key: P08_DECRYPT_Opening3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651204
+    m_Key: P08_DECRYPT_NotSettingRotor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1447388617273344
+    m_Key: P08_DECRYPT_SetPlugBoard1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1447388705353728
+    m_Key: P08_DECRYPT_SetPlugBoard2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651205
+    m_Key: P08_DECRYPT_DecipherRotorSettings1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651206
+    m_Key: P08_DECRYPT_DecipherRotorSettings2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651207
+    m_Key: P08_DECRYPT_DecipherRotorSettings3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651208
+    m_Key: P08_DECRYPT_DecipherRotorSettings4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651209
+    m_Key: P08_DECRYPT_ExplanationRotorSetting1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651210
+    m_Key: P08_DECRYPT_ExplanationRotorSetting2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651211
+    m_Key: P08_DECRYPT_ExplanationRotorSetting3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651212
+    m_Key: P08_DECRYPT_ExplanationRotorSetting4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651213
+    m_Key: P08_DECRYPT_ExplanationRotorSetting5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651214
+    m_Key: P08_DECRYPT_ExplanationRotorSetting6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651215
+    m_Key: P08_DECRYPT_DecryptText1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651216
+    m_Key: P08_DECRYPT_DecryptText2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651217
+    m_Key: P08_DECRYPT_DecryptText3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651218
+    m_Key: P08_DECRYPT_DecryptText4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651219
+    m_Key: P08_DECRYPT_DecryptText5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1429353273651220
+    m_Key: P08_DECRYPT_DecryptText6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576721876938752
+    m_Key: P08_DECRYPT_WrongTypingMistake1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767872
+    m_Key: P08_DECRYPT_WrongTypingMistake2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767873
+    m_Key: P08_DECRYPT_WrongTypingMistake3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767874
+    m_Key: P08_DECRYPT_WrongTypingMistake4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767875
+    m_Key: P08_DECRYPT_WrongTypingMistake5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767876
+    m_Key: P08_DECRYPT_WrongTypingMistake6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767877
+    m_Key: P08_DECRYPT_WrongTypingMistake7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767878
+    m_Key: P08_DECRYPT_WrongTypingMistake8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1576722002767879
+    m_Key: P08_DECRYPT_WrongTypingMistake9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977546903552
+    m_Key: P08_DECRYPT_Closing1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977618206720
+    m_Key: P08_DECRYPT_Closing2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977618206721
+    m_Key: P08_DECRYPT_Closing3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595328
+    m_Key: P08_DECRYPT_Closing4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595329
+    m_Key: P09_BROKEN_
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595330
+    m_Key: P09_BROKEN_RotorSetting1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595331
+    m_Key: P09_BROKEN_RotorSetting2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595332
+    m_Key: P09_BROKEN_RotorSetting3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595333
+    m_Key: P09_BROKEN_RotorSetting4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595334
+    m_Key: P09_BROKEN_Misspelling1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595335
+    m_Key: P09_BROKEN_Misspelling2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595336
+    m_Key: P09_BROKEN_Misspelling3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595337
+    m_Key: P09_BROKEN_Misspelling4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595338
+    m_Key: P09_BROKEN_BrokenBulb1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595339
+    m_Key: P09_BROKEN_BrokenBulb2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595340
+    m_Key: P09_BROKEN_BrokenBulb3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595341
+    m_Key: P09_BROKEN_BrokenBulb4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595342
+    m_Key: P09_BROKEN_BrokenBulb5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595343
+    m_Key: P09_BROKEN_BrokenBulb6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595344
+    m_Key: P09_BROKEN_FixedRandomly1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595345
+    m_Key: P09_BROKEN_FixedRandomly2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595346
+    m_Key: P09_BROKEN_FixedSlow1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595347
+    m_Key: P09_BROKEN_FixedSlow2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595348
+    m_Key: P09_BROKEN_FixedSlow3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595349
+    m_Key: P09_BROKEN_SymmetryExplain1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595350
+    m_Key: P09_BROKEN_SymmetryExplain2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595351
+    m_Key: P09_BROKEN_SymmetryExplain3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595352
+    m_Key: P09_BROKEN_FixedProperly1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595353
+    m_Key: P09_BROKEN_FixedProperly2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595354
+    m_Key: P10_ENCRYPT_
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595355
+    m_Key: P10_ENCRYPT_BrokenBulbOpening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595356
+    m_Key: P10_ENCRYPT_BrokenBulbExplain1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595357
+    m_Key: P10_ENCRYPT_BrokenBulbExplain2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595358
+    m_Key: P10_ENCRYPT_BrokenBulbExplain3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595359
+    m_Key: P10_ENCRYPT_BrokenBulbExplain4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595360
+    m_Key: P10_ENCRYPT_BrokenBulbExplain5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395305811968
+    m_Key: P10_ENCRYPT_BrokenBulbExplain6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595361
+    m_Key: P10_ENCRYPT_FixedBulbSlowly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595362
+    m_Key: P10_ENCRYPT_FixedProperly1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595363
+    m_Key: P10_ENCRYPT_FixedProperly2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086656
+    m_Key: P10_ENCRYPT_FixingRotor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943977626595364
+    m_Key: P10_ENCRYPT_FinishedEncrypting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045807403008
+    m_Key: P10_ENCRYPT_WrongKey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045908066304
+    m_Key: P10_ENCRYPT_WrongKey2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045908066305
+    m_Key: P10_ENCRYPT_WrongKey3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260608
+    m_Key: P10_ENCRYPT_WrongKey4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260609
+    m_Key: P10_ENCRYPT_WrongKey5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260610
+    m_Key: P10_ENCRYPT_WrongKey6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260611
+    m_Key: P10_ENCRYPT_FixRotor1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260612
+    m_Key: P10_ENCRYPT_FixRotor2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260613
+    m_Key: P10_ENCRYPT_FixRotor3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260614
+    m_Key: P10_ENCRYPT_FixRotor4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2335045912260615
+    m_Key: P10_ENCRYPT_FixRotor5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086657
+    m_Key: P10_ENCRYPT_TransmissionFinished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086658
+    m_Key: P11_EVACUATE_
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086659
+    m_Key: P11_EVACUATE_Overall1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086660
+    m_Key: P11_EVACUATE_Overall2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086661
+    m_Key: P11_EVACUATE_RotorShuffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086662
+    m_Key: P11_EVACUATE_PinkSheet1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086663
+    m_Key: P11_EVACUATE_PinkSheet2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086664
+    m_Key: P11_EVACUATE_PlugBoard1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086665
+    m_Key: P11_EVACUATE_PlugBoard2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086666
+    m_Key: P11_EVACUATE_Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086667
+    m_Key: P11_EVACUATE_BadEnd1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086668
+    m_Key: P11_EVACUATE_BadEnd2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086669
+    m_Key: P11_EVACUATE_Good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2551395398086670
+    m_Key: P11_EVACUATE_Final
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8052728954265272344
+  references:
+    version: 2
+    RefIds:
+    - rid: 8052728954265272344
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794741728863

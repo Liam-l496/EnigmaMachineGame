@@ -51,6 +51,10 @@ public class BulbPositionIndicator : MonoBehaviour
             bulb.SetActive(true);
             bulb.transform.position = bulbPosition;
             bulb.transform.rotation = bulbRotation;
+            print($"Bulb broken state: {bulb.GetComponent<BulbScript>().broken}");
+            if (bulb.GetComponent<BulbScript>().broken) {
+                BulbManager.Instance.bulbFixed = true;
+            }
             bulb.GetComponent<BulbScript>().broken = false;
 
             Destroy(spareBulb);

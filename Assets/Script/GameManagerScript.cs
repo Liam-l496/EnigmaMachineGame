@@ -29,8 +29,8 @@ public class GameManagerScript : MonoBehaviour
     [SerializeField] RotorMasterScript rotor4;
     [SerializeField] RotorMasterScript rotor5;
     [SerializeField] int notchRequired = 10;
-    bool spinRotor2 = false;
-    bool spinRotor3 = false;
+    public bool spinRotor2 = false;
+    public bool spinRotor3 = false;
 
     [Header("Key Objects")]
     public KeyScript[] allKeys; 
@@ -152,6 +152,11 @@ public class GameManagerScript : MonoBehaviour
     {     
     }
 
+    public void BreakBulb(int lampIndex)
+    {
+        allKeys[lampIndex].SetBulbBrokenState(true);
+    }
+
     public void LampOn(int lampIndex)
     {
         allKeys[lampIndex].LampOn();
@@ -206,12 +211,10 @@ public class GameManagerScript : MonoBehaviour
         }
         else if (rotorPosition == 3)
         {
-            print("3 returned");
             return rotor3;
         }
         else if (rotorPosition == 4)
         {
-            print("4 returned");
             return rotor4;
         }
         else if (rotorPosition == 5)
@@ -273,6 +276,8 @@ public class GameManagerScript : MonoBehaviour
     public int FindEncryptedText(string keyPressed)
     {
         int plainChar = keyPressed[0] - 'A';
+
+        print($"QWERTY {plainChar} KeyPressed {keyPressed}");
 
         int plugBoard1 = GetPlugBoardCipher(plainChar);
 
@@ -427,6 +432,15 @@ public class GameManagerScript : MonoBehaviour
         return (enumList, intList);
     }
 
+    public bool PlugBoardUnplugged()
+    {
+        foreach (var(key, value) in PlugBoard)
+        {
+            if (key != value) return false;
+        }
+        return true;
+    }
+
 
     public Dictionary<int, int> Reflector = new Dictionary<int, int>()
     {
@@ -448,35 +462,34 @@ public class GameManagerScript : MonoBehaviour
     };
 
     public Dictionary<int, int> PlugBoard = new Dictionary<int, int>()
-{
-    { 0, 0 },   // A <-> A
-    { 1, 1 },   // B <-> B
-    { 2, 2 },   // C <-> C
-    { 3, 3 },   // D <-> D
-    { 4, 4 },   // E <-> E
-    { 5, 5 },   // F <-> F
-    { 6, 6 },   // G <-> G
-    { 7, 7 },   // H <-> H
-    { 8, 8 },   // I <-> I
-    { 9, 9 },   // J <-> J
-    { 10, 10 }, // K <-> K
-    { 11, 11 }, // L <-> L
-    { 12, 12 }, // M <-> M
-    { 13, 13 }, // N <-> N
-    { 14, 14 }, // O <-> O
-    { 15, 15 }, // P <-> P
-    { 16, 16 }, // Q <-> Q
-    { 17, 17 }, // R <-> R
-    { 18, 18 }, // S <-> S
-    { 19, 19 }, // T <-> T
-    { 20, 20 }, // U <-> U
-    { 21, 21 }, // V <-> V
-    { 22, 22 }, // W <-> W
-    { 23, 23 }, // X <-> X
-    { 24, 24 }, // Y <-> Y
-    { 25, 25 }  // Z <-> Z
-};
+    {
+        { 0, 0 },   // A <-> A
+        { 1, 1 },   // B <-> B
+        { 2, 2 },   // C <-> C
+        { 3, 3 },   // D <-> D
+        { 4, 4 },   // E <-> E
+        { 5, 5 },   // F <-> F
+        { 6, 6 },   // G <-> G
+        { 7, 7 },   // H <-> H
+        { 8, 8 },   // I <-> I
+        { 9, 9 },   // J <-> J
+        { 10, 10 }, // K <-> K
+        { 11, 11 }, // L <-> L
+        { 12, 12 }, // M <-> M
+        { 13, 13 }, // N <-> N
+        { 14, 14 }, // O <-> O
+        { 15, 15 }, // P <-> P
+        { 16, 16 }, // Q <-> Q
+        { 17, 17 }, // R <-> R
+        { 18, 18 }, // S <-> S
+        { 19, 19 }, // T <-> T
+        { 20, 20 }, // U <-> U
+        { 21, 21 }, // V <-> V
+        { 22, 22 }, // W <-> W
+        { 23, 23 }, // X <-> X
+        { 24, 24 }, // Y <-> Y
+        { 25, 25 }  // Z <-> Z
+    };
 
 public Dictionary<int, PlugBoardPlugMasterScript> PlugBoardObjectDictionary = new Dictionary<int, PlugBoardPlugMasterScript>();
-
 }

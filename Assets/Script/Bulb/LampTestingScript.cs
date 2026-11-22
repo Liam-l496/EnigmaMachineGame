@@ -5,13 +5,27 @@ using UnityEngine;
 public class LampTestingScript : MonoBehaviour
 {
 
+    public static LampTestingScript Instance;
     public Interactable interactable;
     private BulbScript bulbEquipped;
     private bool bulbTurnedOn = false;
+
+    [Header("Story Mode Variable")]
+    public int numberOfTries = 0;
+
     // Start is called before the first frame update
+
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
         interactable = GetComponent<Interactable>();
+
     }
 
     void Start()
@@ -26,6 +40,7 @@ public class LampTestingScript : MonoBehaviour
 
     void LateUpdate()
     {
+        if (bulbEquipped) print($"{bulbEquipped} && {!PlayerPickUpScript.Instance.inAnimation} && {!bulbTurnedOn}");
         if (bulbEquipped && !PlayerPickUpScript.Instance.inAnimation && !bulbTurnedOn)
         {
             print("TESTING LIGHT ON");
@@ -38,8 +53,19 @@ public class LampTestingScript : MonoBehaviour
     public void ClickedWithBulb(BulbScript bulb)
     {
         // BulbScript bulb = PlayerPickUpScript.Instance.heldObject.GetComponent<BulbScript>();
+
+        print("BULB: " + bulb.name + "|" +
+        "HELD TRANSFORM: " + PlayerPickUpScript.Instance.heldObject?.transform.name + "|" +
+        "HELD OBJECT: " + PlayerPickUpScript.Instance.heldObject + "|" +
+        "HELD TRANSFORM: " + PlayerPickUpScript.Instance.transform.name + "|" +
+        "ANIMATION: " + PlayerPickUpScript.Instance.inAnimation);
+
+
+        if (bulbEquipped) return;
+        print("PUTTING BULB INTO POSITION");
         PlayerPickUpScript.Instance.UpdateEndPosition(transform);
         bulbEquipped = bulb;
+        numberOfTries++;
     }
 
     public void DeactivateLampTestingScript()

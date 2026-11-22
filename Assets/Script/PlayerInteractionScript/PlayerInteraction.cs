@@ -25,6 +25,10 @@ public class PlayerInteraction : MonoBehaviour
     [Header("Raycast Settings")]
     [SerializeField] private LayerMask raycastLayers;
     [SerializeField] private LayerMask interactableLayers;
+
+    [Header("Story Mode Variables")]
+    public bool storyModeLock = false;
+    public bool rotatingObject = false;
     
     private void Awake()
     {
@@ -71,6 +75,11 @@ public class PlayerInteraction : MonoBehaviour
         if (Input.GetMouseButton(0) && playerPickUpScript.heldObject != null)
         {
             playerPickUpScript.RotateObject();
+            rotatingObject = true;
+        }
+        else
+        {
+            rotatingObject = false;
         }
 
         // If mouse released after clicking on same object
@@ -81,12 +90,16 @@ public class PlayerInteraction : MonoBehaviour
             if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance)
             {
                 playerPickUpScript.ClickSameObject();
+                if (storyModeLock)
+                {
+                    rotatingObject = false;
+                }
             }
             mouseClickPosition = null;
         }
 
         // No mouse input, then return
-        if (!mouseClick) return;
+        if (!mouseClick || storyModeLock) return;
 
         // If nothing looked at, then put down object and return
         if (currentInteractable == null)

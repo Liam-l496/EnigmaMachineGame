@@ -25,8 +25,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2463812618558312927}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000028088027, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0000013271347, z: -0.0000047683716}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -89,8 +89,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2561047059855407164}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.32, y: 11.587993, z: -8.469024}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.32, y: 11.587999, z: -8.469018}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -607,6 +607,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1125611084233769530, guid: 4ec31a474d525d54d91cdfce4fdeeae7,
         type: 3}
+      propertyPath: m_Name
+      value: Key
+      objectReference: {fileID: 0}
+    - target: {fileID: 1125611084233769530, guid: 4ec31a474d525d54d91cdfce4fdeeae7,
+        type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -696,13 +701,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   keyPress: Q
+  mousePressingKey: 0
   keyText: {fileID: 2154298617936063428}
   LightBulbText: {fileID: 3943373220382052684}
   blackMaterial: {fileID: 2100000, guid: d8dc023b98daa0542aeb7114b803b0bd, type: 2}
   lightMaterial: {fileID: 2100000, guid: fa0d35823d880184dacc9cb7911f5161, type: 2}
   lampBulbPlane: {fileID: 2561047059855407164}
-  lampBulbObject: {fileID: 0}
-  glassMaterial: {fileID: 2100000, guid: cbeb4e849afc3d34e86e56dada1407ac, type: 2}
+  lightOnGameManager: 0
+  lightBulbScript: {fileID: 0}
 --- !u!1 &773728602687156297 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1125611084233769530, guid: 4ec31a474d525d54d91cdfce4fdeeae7,

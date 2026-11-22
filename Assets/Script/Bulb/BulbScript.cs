@@ -47,10 +47,15 @@ public class BulbScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!interactable.isSelected) return;
+        if (!interactable.isSelected) {
+            // lampTestingScript = null;
+            // binScript = null;
+            return;
+        }
 
         if (deleteBulb)
         {
+            print("DELETING BULB");
             if (PlayerPickUpScript.Instance.inAnimation) return;
             binScript.InstantiateLampBulb();
             PlayerPickUpScript.Instance.skipUpdate = false;
@@ -71,17 +76,20 @@ public class BulbScript : MonoBehaviour
             print("IN BULB CLICK + " + PlayerPickUpScript.Instance.skipUpdate);
             if (PlayerPickUpScript.Instance.skipUpdate && lampTestingScript)
             {
+                print("QWERTY CLICKING OFF FROM LAMP BOARD");
                 lampTestingScript.DeactivateLampTestingScript();
                 lampTestingScript = null;
                 PlayerPickUpScript.Instance.UpdateEndPosition(PlayerPickUpScript.Instance.holdPosition);
                 PlayerPickUpScript.Instance.skipUpdate = false;
                 PlayerPickUpScript.Instance.PutAnotherInteractableDown();
+                print("QWERTY JUST FINISHED PICKING FROM LAMP BOARD");
                 return;
             }
         }
 
         if (PlayerPickUpScript.Instance.sameObjectClicked)
         {
+            print("CLICKED SAME BULB. LIGHT CHANGE");
             lightOn = !lightOn;
             UpdateMaterial();
             PlayerPickUpScript.Instance.sameObjectClicked = false;
@@ -99,11 +107,13 @@ public class BulbScript : MonoBehaviour
                 return;
             }
             else if (lampTesting) {
+                print("CLICKED ON LAMP TESTING BULB");
                 lampTestingScript = lampTesting;
                 lampTestingScript.ClickedWithBulb(this);
             }
             else if (binTesting)
             {
+                print("CLICKED ON BIN BULB");
                 binTesting.MoveLightBulb();
                 binScript = binTesting;
                 BulbManager.Instance.AddBulb(this, bulbPositionIndicator);
@@ -111,6 +121,7 @@ public class BulbScript : MonoBehaviour
             }
             else if (bulbPositionTest) 
             {
+                print("CLICKED BULB POSITION");
                 bulbPositionTest.MoveLightBulb(gameObject);
                 
             }
