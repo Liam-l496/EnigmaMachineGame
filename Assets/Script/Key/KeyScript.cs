@@ -26,6 +26,10 @@ public class KeyScript : MonoBehaviour
     private bool blackFlapUp = false;
     [SerializeField] BulbScript lightBulbScript;
 
+    [Header("Sound")]
+    [SerializeField] AudioClip pressingSound;
+    [SerializeField] AudioClip releasingSound;
+
     [Header("Story Mode Variable")]
     public bool storyModeHeldDownLock= false;
 
@@ -56,9 +60,12 @@ public class KeyScript : MonoBehaviour
         bool keyInput = Input.GetKey(keyPress.ToLower());
         if (keyInput || mousePressingKey)
         {
-            // print("KEY  PRESS");
             Pressing();
-            if (!pressing) KeyInputManagerScript.Instance.KeyPress(keyPress);
+            if (!pressing)
+            {
+                KeyInputManagerScript.Instance.KeyPress(keyPress);
+                SoundEffectManagerScript.Instance.PlaySoundFXClip(pressingSound, transform, 1f);
+            }
             pressing = true;
         }
         else if (pressing)
@@ -66,6 +73,7 @@ public class KeyScript : MonoBehaviour
             if (storyModeHeldDownLock) return;
             Releasing();
             KeyInputManagerScript.Instance.KeyRelease(keyPress);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(releasingSound, transform, 1f);
             pressing = false;
         }
         

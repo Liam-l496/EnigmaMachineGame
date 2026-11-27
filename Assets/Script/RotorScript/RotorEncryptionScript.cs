@@ -105,5 +105,22 @@ public void PopulateWiring()
     }
 
 
+    public int GetPhysicalWireIndex(int signalValue, int rotorValue, bool reverse)
+    {
+        int shift = rotorValue - 1;
+
+        // Convert the logical letter into its physical rotor connector.
+        int physicalPin = Mod26(signalValue + shift);
+
+        if (reverse)
+        {
+            // Find the original wire connected to this output pin.
+            return reverseMap[physicalPin];
+        }
+
+        // Forward: the input connector identifies the wire.
+        return physicalPin;
+    }
+
 
 }

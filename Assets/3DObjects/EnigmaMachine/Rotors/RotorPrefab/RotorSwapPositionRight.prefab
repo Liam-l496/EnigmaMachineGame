@@ -95,3 +95,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   swappingIndex: 0
+  swappingSound: {fileID: 8300000, guid: 3a073271a84b1cc44ab319c46e4aae6c, type: 3}

@@ -388,6 +388,8 @@ MonoBehaviour:
   plugOutPosition: {x: 0, y: 0, z: 0}
   plugObject: {fileID: 0}
   socketCollider: {fileID: 0}
+  plugInSoundEffect: {fileID: 8300000, guid: 9d423f8da27aa924f8fc01c787753ed3, type: 3}
+  plugOutSoundEffect: {fileID: 8300000, guid: 1297bc41e8e5dd742b59a49c8b1455ba, type: 3}
 --- !u!65 &7636364980444376087
 BoxCollider:
   m_ObjectHideFlags: 0

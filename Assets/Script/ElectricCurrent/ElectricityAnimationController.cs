@@ -130,6 +130,12 @@ public class ElectricityAnimationController : MonoBehaviour
             currentWireOn = null;
             return;
         }
+        // else if (rotorAnimationArray.Contains(nextAnimation))
+        // {
+        //     currentRopeOn = RotorAnimation(nextAnimation, wireAnimationIndex);
+        //     currentWireOn = null;
+        //     return;
+        // }
         else if (nextAnimation == ElectricWireEnum.PlugOut)
         {
             currentWireOn = electricityController.PowerOnWirePlugBoardOut(wireAnimationIndex);
@@ -210,6 +216,12 @@ public class ElectricityAnimationController : MonoBehaviour
             currentWireOn = null;
             return;
         }
+        // else if (rotorAnimationArray.Contains(nextAnimation))
+        // {
+        //     RotorAnimationOff(nextAnimation);
+        //     currentWireOn = null;
+        //     return;
+        // }
         else if (nextAnimation == ElectricWireEnum.PlugOut)
         {
             currentWireOff = electricityController.PowerOffWirePlugBoardOut(wireAnimationIndex);
@@ -242,7 +254,7 @@ public class ElectricityAnimationController : MonoBehaviour
         // Debug.Log($"[{gameObject.name}] RemoveAnimation() complete. Assigned currentWireOff: {(currentWireOff != null ? currentWireOff.name : "NULL")}");
     }
 
-    public void RotorAnimation(ElectricWireEnum nextAnimation, int wireAnimationIndex)
+    public RopeElectricityWire RotorAnimation(ElectricWireEnum nextAnimation, int wireAnimationIndex)
     {
         int rotorIndex = 1;
         bool reverse = false;
@@ -260,9 +272,10 @@ public class ElectricityAnimationController : MonoBehaviour
 
         rotor = gameManagerScript.ReturnRotor(rotorIndex).GetComponent<RotorCableAssignerScript>();
         electricityController.currentRope = rotor.LightUpRotor(wireAnimationIndex, reverse);
+        return electricityController.currentRope;
     }
 
-    public void RotorAnimationOff(ElectricWireEnum nextAnimation)
+    public RopeElectricityWire RotorAnimationOff(ElectricWireEnum nextAnimation)
     {
         int rotorIndex = 1;
         RotorCableAssignerScript rotor;
@@ -279,6 +292,7 @@ public class ElectricityAnimationController : MonoBehaviour
 
         rotor = gameManagerScript.ReturnRotor(rotorIndex).GetComponent<RotorCableAssignerScript>();
         electricityController.currentRope = rotor.TurnOffRotor();
+        return electricityController.currentRope;
     }
 
     public void KeyRelease()

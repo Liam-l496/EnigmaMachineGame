@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using Cinemachine;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
@@ -242,18 +243,59 @@ public class GameManagerScript : MonoBehaviour
 
     public void SetPlugBoardObjectDictionary(char plug1, char plug2, PlugBoardPlugMasterScript plug)
     {
+        if (plug1 < 'A' || plug1 > 'Z' || plug2 < 'A' || plug2 > 'Z')
+        {
+            return;
+            // throw new ArgumentException("Plug characters must be uppercase letters A-Z.");
+        }
+
         int plug1Int = plug1 - 'A';
         int plug2Int = plug2 - 'A';
         PlugBoardObjectDictionary[plug1Int] = plug;
         PlugBoardObjectDictionary[plug2Int] = plug;
+
+        print($"Plug 1: '{plug1}' -> Index {plug1Int}");
+        print($"Plug 2: '{plug2}' -> Index {plug2Int}");
+        print($"Mapped [{plug1Int}] and [{plug2Int}] -> {plug}");
+
+        if (EnigmaMachineInteractableControllerScript.Instance) EnigmaMachineInteractableControllerScript.Instance.EnablePlugState(true, true, true);
+        print("PLUG ENABLED");
     }
 
     public void ResetPlugBoardObjectDictionary(char plug1, char plug2)
     {
+        if (plug1 < 'A' || plug1 > 'Z' || plug2 < 'A' || plug2 > 'Z')
+        {
+            return;
+            // throw new ArgumentException("Plug characters must be uppercase letters A-Z.");
+        }
         int plug1Int = plug1 - 'A';
         int plug2Int = plug2 - 'A';
+        PlugBoardObjectDictionary[plug1Int].storyModeLock = false;
+        PlugBoardObjectDictionary[plug2Int].storyModeLock = false;
         PlugBoardObjectDictionary.Remove(plug1Int);
         PlugBoardObjectDictionary.Remove(plug2Int);
+    }
+
+    public void LockPlugBoardObjectDictionary(char plug1, char plug2, bool state)
+    {
+        if (plug1 < 'A' || plug1 > 'Z' || plug2 < 'A' || plug2 > 'Z')
+        {
+            return;
+            // throw new ArgumentException("Plug characters must be uppercase letters A-Z.");
+        }
+        int plug1Int = plug1 - 'A';
+        int plug2Int = plug2 - 'A';
+        PlugBoardObjectDictionary[plug1Int].storyModeLock = state;
+        PlugBoardObjectDictionary[plug2Int].storyModeLock = state;
+    }
+
+    public void RemoveAllLockPlugBoardObjectDictionary()
+    {
+        foreach (var(character, plug) in PlugBoardObjectDictionary)
+        {
+            plug.storyModeLock = false;
+        }
     }
 
     public int GetPlugBoardCipher(char character)

@@ -511,10 +511,15 @@ MonoBehaviour:
   - {fileID: 601105145876259197}
   - {fileID: 8525854694959092595}
   - {fileID: 642355416167568268}
+  interactable: {fileID: 0}
+  boxCollider1: {fileID: 8949992769915376343}
+  boxCollider2: {fileID: 8069457054975694407}
   plugBoardChar: 92
-  plugSocket: {fileID: 0}
   plugBoardSet: 0
-  draggingSpeed: 2
+  plugSocket: {fileID: 0}
+  draggingSmoothTime: 0.04
+  inAnimation: 0
+  stoppingDistance: 0.01
   smoothTime: 0.1
 --- !u!114 &213866422601667465
 MonoBehaviour:

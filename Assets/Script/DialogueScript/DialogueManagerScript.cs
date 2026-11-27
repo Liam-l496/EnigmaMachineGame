@@ -87,6 +87,8 @@ public class DialogueManagerScript : MonoBehaviour
         yield return LocalizationSettings.InitializationOperation;
 
         // Ask the event manager which dialogue should play next.
+        if (dialogueQueue.Count <= 0 ) yield break;
+
         currentDialogueKey = dialogueQueue.Dequeue();
 
         // No next dialogue means the sequence has ended.
@@ -123,6 +125,9 @@ public class DialogueManagerScript : MonoBehaviour
         yield return LocalizationSettings.InitializationOperation;
 
         // Ask the event manager which dialogue should play next.
+
+        if (dialogueQueue.Count <= 0 ) yield break;
+
         currentDialogueKey = dialogueQueue.Dequeue();
 
         // No next dialogue means the sequence has ended.

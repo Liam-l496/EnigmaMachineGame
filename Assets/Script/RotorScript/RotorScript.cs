@@ -46,6 +46,9 @@ public class RotorScript : MonoBehaviour
     [Header("Left Side")]
     [SerializeField] Transform leftSideTransform;
 
+    [Header("Rotor Rotating Sound")]
+    public AudioClip rotatingSound;
+
     [Header("Story Mode Variables")]
     public bool deSpinRotor = false;
     public bool spinRotor = false;
@@ -80,6 +83,7 @@ public class RotorScript : MonoBehaviour
         {
             // GameManagerScript.Instance.AnimateActuatorBarPressing(rotorPlace == 2, rotorPlace == 3);
             previousRotorValue = rotorValue;
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(rotatingSound, transform, 1f);
             // actuatorAnimatorSet = true;
         }
     }
@@ -110,7 +114,7 @@ public class RotorScript : MonoBehaviour
         if (Input.GetMouseButtonUp(0) || !interactable.enabled || stopRotor)
         {
             stopRotor = false;
-            rotorMasterScript.IsSelected = false;
+            rotorMasterScript.DeselectRotor();
             isDragging = false;
             correctingAngle = true;
             return;
@@ -232,6 +236,11 @@ public class RotorScript : MonoBehaviour
         correctingAngle = true;
     }
 
+    public void SpinRotorToNotch()
+    {
+        rotorValue = rotorMasterScript.rotorEncryptionScript.notch;
+        correctingAngle = true;
+    }
 
 
 

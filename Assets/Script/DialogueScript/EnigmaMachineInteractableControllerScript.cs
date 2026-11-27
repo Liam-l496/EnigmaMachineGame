@@ -10,6 +10,8 @@ using System.Data.Common;
 public class EnigmaMachineInteractableControllerScript : MonoBehaviour
 {
 
+    public static EnigmaMachineInteractableControllerScript Instance;
+
     [Header("Wooden Box")]
     public GameObject WoodenBoxLid;
     public GameObject WoodenBoxFlap;
@@ -52,6 +54,23 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
     [Header("Bin")]
     public GameObject Bin;
 
+    [Header("Plug Board Plug")]
+    public PlugBoardPlugMasterScript plug1;
+    public PlugBoardPlugMasterScript plug2;
+    public PlugBoardPlugMasterScript plug3;
+
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
 
 
     public void DisableAllInteractable()
@@ -66,6 +85,7 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         EnableSpareBulb(false);
         EnableKeySheet(false);
         EnableBin(false);
+        EnablePlugState(false, false, false);
     }
 
     public void UpdateObjectState(GameObject objectSelected, bool state)
@@ -275,7 +295,19 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         Bin.GetComponent<CapsuleCollider>().enabled = bin;
         Bin.GetComponent<MeshCollider>().enabled = bin;
         Bin.GetComponent<Interactable>().enabled = bin;
+    }
 
+
+//////////////////
+/// 
+/// 
+
+
+    public void EnablePlugState(bool plug1state, bool plug2state, bool plug3state)
+    {
+        plug1.UpdatePlugInteractable(plug1state);
+        plug2.UpdatePlugInteractable(plug2state);
+        plug3.UpdatePlugInteractable(plug3state);
     }
 
 }

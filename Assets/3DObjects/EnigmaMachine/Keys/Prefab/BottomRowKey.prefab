@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1156979679883880053}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.450999, y: 11.606995, z: -2.463002}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.451, y: 11.607, z: -2.463}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -159,8 +159,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2879297441080479430}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000028088027, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0000038985163, z: -0.000009536743}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0000019911677, z: -0.000005722046}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -819,13 +819,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   keyPress: Z
+  mousePressingKey: 0
   keyText: {fileID: 1206303336856764714}
   LightBulbText: {fileID: 7973900674778115300}
   blackMaterial: {fileID: 2100000, guid: d8dc023b98daa0542aeb7114b803b0bd, type: 2}
   lightMaterial: {fileID: 2100000, guid: fa0d35823d880184dacc9cb7911f5161, type: 2}
   lampBulbPlane: {fileID: 1156979679883880053}
-  lampBulbObject: {fileID: 0}
-  glassMaterial: {fileID: 0}
+  lightOnGameManager: 0
+  lightBulbScript: {fileID: 0}
+  pressingSound: {fileID: 8300000, guid: 2202eba8d6d3b9f428e092d4b85a7639, type: 3}
+  releasingSound: {fileID: 8300000, guid: f0832c5a75fb56349845bc073e3cdfe0, type: 3}
+  storyModeHeldDownLock: 0
 --- !u!4 &5373118704314925138 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8007082331605425040, guid: f0791025708c6094096db42ea5c1a47e,

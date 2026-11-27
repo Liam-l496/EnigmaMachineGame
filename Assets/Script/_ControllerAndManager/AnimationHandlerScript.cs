@@ -22,6 +22,9 @@ public class AnimationHandlerScript : MonoBehaviour
     [SerializeField] Animator animatorBoxWooden;
     [SerializeField] BoxCollider colliderBoxWoodenLid;
     [SerializeField] BoxCollider colliderPlugBoardFlap;
+
+    [SerializeField] AudioClip WoodenLidOpeningAudio;
+    [SerializeField] AudioClip WoodenLidClosingAudio;
     private int openWoodenBoxHash;
     private int plugBoardLidOpenHash;
 
@@ -30,6 +33,12 @@ public class AnimationHandlerScript : MonoBehaviour
     [SerializeField] BoxCollider colliderBlackFlapCover;
     [SerializeField] BoxCollider colliderPowerLever;
     [SerializeField] BoxCollider colliderWindowFlap;
+    public AudioClip blackFlapOpeningSound;
+    public AudioClip blackFlapOpeningSound2;
+    public AudioClip blackFlapClosingSound;
+    public AudioClip windowFlapSound;
+    public AudioClip windowFlapSqueakSound;
+    public AudioClip powerKnobSound;
     private int hashBlackFlapCover;
     private int hashPowerLever;
     private int hashWindowFlap;
@@ -40,6 +49,8 @@ public class AnimationHandlerScript : MonoBehaviour
     [Header("Reflector")]
     [SerializeField] Animator animatorReflector;
     [SerializeField] BoxCollider colliderReflector;
+    public AudioClip reflectorOpeningSound;
+    public AudioClip reflectorClosingSound;
     private int hashReflectorHolding;
     public static event Action<bool> ReflectorHolding;
 
@@ -104,6 +115,8 @@ public class AnimationHandlerScript : MonoBehaviour
     /// <summary>
     ///  Wooden Box Functions
     /// </summary>
+    /// 
+    public GameObject woodenLid;
     public void UpdateWoodenLidState()
     {
         animatorBoxWooden.speed = 1f;
@@ -111,10 +124,12 @@ public class AnimationHandlerScript : MonoBehaviour
         if (animatorBoxWooden.GetBool(openWoodenBoxHash))
         {
             virtualCamera.ActivateCameraOverall();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(WoodenLidClosingAudio, transform, 1f);
         }
         else
         {
             virtualCamera.ActivateCameraStarting();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(WoodenLidOpeningAudio, transform, 1f);
         }
     }
 
@@ -130,9 +145,12 @@ public class AnimationHandlerScript : MonoBehaviour
         if (animatorBoxWooden.GetBool(plugBoardLidOpenHash))
         {
             virtualCamera.ActivateCameraPlugBoard();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(WoodenLidOpeningAudio, transform, 1f);
         }
-        else{
+        else
+        {
             virtualCamera.ActivateCameraOverall();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(WoodenLidClosingAudio, transform, 1f);
         }
     }
 
@@ -157,11 +175,16 @@ public class AnimationHandlerScript : MonoBehaviour
         {
             BlackCoverFlapUp?.Invoke(true);
             virtualCamera.ActivateCameraBlackCoverFlap();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound, transform, 1f);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound2, transform, 1f);
+
         }
         else
         {
             BlackCoverFlapUp?.Invoke(false);
             virtualCamera.ActivateCameraOverall();
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapClosingSound, transform, 1f);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound2, transform, 1f);
         }
     }
 
@@ -174,6 +197,7 @@ public class AnimationHandlerScript : MonoBehaviour
     {
         animatorBlackFlapCover.SetBool(hashPowerLever, !animatorBlackFlapCover.GetBool(hashPowerLever));
         GameManagerScript.Instance.powerOn = animatorBlackFlapCover.GetBool(hashPowerLever);
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(powerKnobSound, transform, 1f);
     }
 
     public void UpdateWindowFlapState()
@@ -186,9 +210,11 @@ public class AnimationHandlerScript : MonoBehaviour
         }
         else
         {
-            virtualCamera.ActivateCameraOverall();
+            virtualCamera.ActivateCameraKeyBoard();
             WindowFlapUp?.Invoke(false);
         }
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(windowFlapSound, transform, 1f);
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(windowFlapSqueakSound, transform, 1f);
     }
     private void UpdateColliderBlackCoverFlap()
     {
@@ -210,17 +236,23 @@ public class AnimationHandlerScript : MonoBehaviour
         {
             virtualCamera.ActivateCameraRotor();
             ReflectorHolding?.Invoke(false);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(reflectorOpeningSound, transform, 1f);
         }
         else
         {
             virtualCamera.ActivateCameraBlackCoverFlap();
             ReflectorHolding?.Invoke(true);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(reflectorClosingSound, transform, 1f);
         }
         GameManagerScript.Instance.ClearRotorSelected();
     }
     public void UpdateColliderReflector()
     {
         colliderReflector.enabled = animatorBlackFlapCover.GetBool(hashBlackFlapCover);
+    }
+    public bool ReturnReflectorState()
+    {
+        return animatorReflector.GetBool(hashReflectorHolding);
     }
 
     /// <summary>

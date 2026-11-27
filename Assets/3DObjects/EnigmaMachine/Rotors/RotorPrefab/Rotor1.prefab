@@ -1652,6 +1652,132 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5438104096024465210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1844209911592418973
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2331098214050202667}
+  - component: {fileID: 4587561617756690178}
+  - component: {fileID: 3343215160273372738}
+  - component: {fileID: 5646323631289956643}
+  - component: {fileID: 1458665423805201661}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2331098214050202667
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844209911592418973}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.9796443, y: -0, z: -0, w: 0.20074132}
+  m_LocalPosition: {x: 7.2780185, y: 3.191807, z: -10.76094}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4897014461501241254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &4587561617756690178
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844209911592418973}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &3343215160273372738
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844209911592418973}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 085f659133a88ce42bb78b9d9eda00c9, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!135 &5646323631289956643
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844209911592418973}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &1458665423805201661
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844209911592418973}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 7.08, y: 3.14, z: -10.76}
+  m_TranslationOffset: {x: 1.278019, y: -3.8441927, z: -0.70793915}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 7460864222805161300}
+    weight: 1
 --- !u!1 &2131286145091986669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1801,6 +1927,7 @@ Transform:
   - {fileID: 7773389687867388229}
   - {fileID: 9178973464391067273}
   - {fileID: 5122319484925555819}
+  - {fileID: 2331098214050202667}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2312534897107624633
@@ -2522,6 +2649,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3560586053976874036}
+  - component: {fileID: 6146780941162724837}
   m_Layer: 0
   m_Name: Cable
   m_TagString: Untagged
@@ -2570,6 +2698,19 @@ Transform:
   - {fileID: 6240930229468392312}
   m_Father: {fileID: 5445971237786595695}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6146780941162724837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2990317705230622046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e55b5132898db443be79b2927f31e0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  includeChildren: 1
 --- !u!1 &3089089293075413093
 GameObject:
   m_ObjectHideFlags: 0
@@ -2831,6 +2972,7 @@ GameObject:
   - component: {fileID: 3634473745300304936}
   - component: {fileID: 3956346956173532310}
   - component: {fileID: 7051656803101038183}
+  - component: {fileID: 4240964212864386269}
   m_Layer: 0
   m_Name: OuterWheelPinHole.004
   m_TagString: Untagged
@@ -2903,6 +3045,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4240964212864386269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3345552410794346036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e55b5132898db443be79b2927f31e0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  includeChildren: 1
 --- !u!1 &3350453694690926409
 GameObject:
   m_ObjectHideFlags: 0
@@ -3060,6 +3215,7 @@ GameObject:
   - component: {fileID: 3987435052214086927}
   - component: {fileID: 1105319077274440420}
   - component: {fileID: 3643241926657390449}
+  - component: {fileID: 257653737881431882}
   m_Layer: 0
   m_Name: RightWheelPinHole.002
   m_TagString: Untagged
@@ -3132,6 +3288,19 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &257653737881431882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3796815436617177214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e55b5132898db443be79b2927f31e0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  includeChildren: 1
 --- !u!1 &3815771537106382682
 GameObject:
   m_ObjectHideFlags: 0
@@ -3278,8 +3447,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4340501890643604000}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.12532966, y: -0, z: -0, w: 0.99211514}
+  m_LocalPosition: {x: -0.0000000047683715, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3310,7 +3479,7 @@ Transform:
   - {fileID: 2843446814705593253}
   - {fileID: 5795582057063932295}
   m_Father: {fileID: 7693688193524691357}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 14.4, y: 0, z: 0}
 --- !u!1 &4417506966411424167
 GameObject:
   m_ObjectHideFlags: 0
@@ -6042,8 +6211,10 @@ MonoBehaviour:
   oneRotateSpeed: 350
   rotorPlace: 1
   leftSideTransform: {fileID: 7460864222805161300}
+  rotatingSound: {fileID: 8300000, guid: 6a5cfbdf510372a4b9916265185183db, type: 3}
   deSpinRotor: 0
   spinRotor: 0
+  stopRotor: 0
 --- !u!114 &5017241186729268816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6106,9 +6277,12 @@ MonoBehaviour:
   cables: {fileID: 0}
   inAnimationLeft: 0
   inAnimationRight: 0
+  justFinishedAnimation: 0
   stoppingDistance: 0.03
   smoothTime: 0.05
   open: 0
+  rotorOpeningSound: {fileID: 8300000, guid: 0ea91b20f5b228a4381390e240a944e5, type: 3}
+  rotorClosingSound: {fileID: 8300000, guid: bac460b1aac93c5458da2a4a605a1eda, type: 3}
   StoryModeLock: 0
   interactable: {fileID: 0}
 --- !u!114 &8151861736480092682
@@ -6127,6 +6301,7 @@ MonoBehaviour:
   endHoldersContainer: {fileID: 5438104096024465210}
   ropesContainer: {fileID: 3560586053976874036}
   cipherKey: EKMFLGDQVZNTOWYHXUSPAIBRCJ
+  physicalOffset: 0
   ropeElectricityWires: []
   ropeTurningOff: {fileID: 0}
 --- !u!1 &8315151340302581558

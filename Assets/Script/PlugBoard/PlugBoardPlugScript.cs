@@ -8,6 +8,9 @@ public class PlugBoardPlugScript : MonoBehaviour
 
     [Header("Plug Board Plug Interact")]
     public Interactable interactable;
+    public BoxCollider boxCollider1;
+    public BoxCollider boxCollider2;
+
 
     [Header("Plug Board Information")]
     public char plugBoardChar;

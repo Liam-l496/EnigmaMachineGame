@@ -709,6 +709,9 @@ MonoBehaviour:
   lampBulbPlane: {fileID: 2561047059855407164}
   lightOnGameManager: 0
   lightBulbScript: {fileID: 0}
+  pressingSound: {fileID: 8300000, guid: 2202eba8d6d3b9f428e092d4b85a7639, type: 3}
+  releasingSound: {fileID: 8300000, guid: f0832c5a75fb56349845bc073e3cdfe0, type: 3}
+  storyModeHeldDownLock: 0
 --- !u!1 &773728602687156297 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1125611084233769530, guid: 4ec31a474d525d54d91cdfce4fdeeae7,

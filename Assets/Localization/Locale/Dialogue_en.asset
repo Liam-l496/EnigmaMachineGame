@@ -129,26 +129,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974720
-    m_Localized: Watch the steel pawl beside the wheel and press a key.
+    m_Localized: You see the metal rod?
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974721
-    m_Localized: See how that pawl kicks the wheel forward before the current even
-      flows?
+    m_Localized: You don't. Seems like your brain isn't the only problem.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974722
-    m_Localized: Every press forces the signal down a brand-new wire.
+    m_Localized: I'm feeling generous. Let me highlight it for you.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974723
-    m_Localized: And notice the middle wheel stayed still? It only steps when that
-      ring notch aligns.
+    m_Localized: That's what's called the steel pawl.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974724
-    m_Localized: The middle wheel only rotates once after the right rotor makes a
-      complete turn
+    m_Localized: And the bigger rod at the top?
     m_Metadata:
       m_Items: []
   - m_Id: 421538123902976
@@ -197,8 +194,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029442
-    m_Localized: "Pick up the Schl\uFFFDsselzettel. This will tell you everything
-      you need to know."
+    m_Localized: Pick up the Schlusselzettel. This will tell you everything you need
+      to know.
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029443
@@ -289,11 +286,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123266
-    m_Localized: Ok P lights up. Whilst holding A, hold B.
+    m_Localized: Ok U lights up. Whilst holding A, hold B.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123267
-    m_Localized: Remember. A lights up P and B lights up R.
+    m_Localized: Remember. A lights up U and B lights up L.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123268
@@ -314,11 +311,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123272
-    m_Localized: You expected P to light up? But no, R lit up. And what about B?
+    m_Localized: You expected U to light up? But no, L lit up. And what about B?
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123273
-    m_Localized: Good. P lit up. The signal for A and B have swapped places.
+    m_Localized: Good. U lit up. The signal for A and B have swapped places.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123274
@@ -469,12 +466,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511068
-    m_Localized: 'You see that the current now goes to P. But nothing is plugged
-      into P. The diamond shape still makes contact. '
+    m_Localized: 'You see that the current now goes to L. But nothing is plugged
+      into L. The diamond shape still makes contact. '
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511069
-    m_Localized: If you were listening, you would know P comes out as P. So no encryption
+    m_Localized: If you were listening, you would know L comes out as L. So no encryption
       happens here.
     m_Metadata:
       m_Items: []
@@ -487,7 +484,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705344
-    m_Localized: Nothing's pushing P. So the top and middle plates stay in contact.
+    m_Localized: Nothing's pushing L. So the top and middle plates stay in contact.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705345
@@ -633,7 +630,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651208
-    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
+    m_Localized: The three letters that just appeared are the real rotor positions.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651209
@@ -879,12 +876,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595359
-    m_Localized: It's not Q. We're looking for {replace with value we want}.
+    m_Localized: It's not Q. Remember. You just pressed H and nothing lit up.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595360
-    m_Localized: Now press each key one at a time until {replace with value we wnat}
-      lights up.
+    m_Localized: Now press each key one at a time until H lights up. That's the broken
+      bulb
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595361
@@ -951,7 +948,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2551395305811968
-    m_Localized: You found it. Replace Bulb {replace with value we want}.
+    m_Localized: You found it. Replace Bulb N.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086656
@@ -1010,6 +1007,238 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2551395398086670
     m_Localized: Los, raus!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2702921944952832
+    m_Localized: 'Move the rotor back. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3374136796635136
+    m_Localized: TRAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3379809810898944
+    m_Localized: TRAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3379809810898945
+    m_Localized: Type the word KLAPPE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3382754468159488
+    m_Localized: Type a letter. \nSee what comes up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3382754468159489
+    m_Localized: Turn the Enigma Machine on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3398232603353088
+    m_Localized: TRAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3398931718332416
+    m_Localized: 'Rotor Order: \n  III   I   V \nRotor Position:\n  17   08   21'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3398931718332417
+    m_Localized: You mistyped. \nPut the rotors back into position.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409725706240
+    m_Localized: TASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409746677760
+    m_Localized: Encrypt WETTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409746677761
+    m_Localized: TRAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409746677762
+    m_Localized: Hold A\nSee What Comes Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409746677763
+    m_Localized: Hold B\nSee What Comes Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409746677764
+    m_Localized: Roll The Rotor Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409759260672
+    m_Localized: Plug In A and B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843584
+    m_Localized: TASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843585
+    m_Localized: 'Set Rotors To: \nU   O   M \n21  15  13'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843586
+    m_Localized: Type The Letters:\nY\nZ\nV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843587
+    m_Localized: 'Set Rotors To: \nM   A   N \n13  01  14'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843588
+    m_Localized: Decrypt The Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409771843589
+    m_Localized: Wrong Key Pressed.\nRoll The Rotor Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232192
+    m_Localized: TASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232193
+    m_Localized: 'Set The Rotors: \nT   O   O\n20 15  15'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232194
+    m_Localized: Type The Letters:\nT\nI\nL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232195
+    m_Localized: 'Set The Rotors: \nT   I   L\n20 09  12'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232196
+    m_Localized: Encrypt The Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232197
+    m_Localized: Wrong Key Pressed.\nRoll The Rotor Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232198
+    m_Localized: Find The Broken Bulb\nReplace The Broken Bulb With A New Bulb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409780232199
+    m_Localized: TASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409788620800
+    m_Localized: Find The Broken Bulb\nReplace The Broken Bulb With A New Bulb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409788620801
+    m_Localized: Encrypt The Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409788620802
+    m_Localized: Wrong Key Pressed.\nRoll The Rotor Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409792815104
+    m_Localized: TASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409792815105
+    m_Localized: Shuffle The Rotor Order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409792815106
+    m_Localized: Destory The Pink Sheet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409792815107
+    m_Localized: Unplug All Plugs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3420409792815108
+    m_Localized: Switch Power Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3432427690123264
+    m_Localized: Complete Plug Board:\n G - O\n T - W
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3630482414624768
+    m_Localized: That's the index wheel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3630482519482368
+    m_Localized: Enough talking. Watch the steel pawl beside the wheel and press
+      a key.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873673424897
+    m_Localized: See how that pawl kicks the wheel forward before the current even
+      flows?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619200
+    m_Localized: Every press forces the signal down a brand-new wire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619201
+    m_Localized: And see the index wheel? It helps align the rotors so electric current
+      will always have a path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619202
+    m_Localized: Did you notice anything wrong with the middle rotor?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619204
+    m_Localized: It doesn't move. It only steps when that ring notch aligns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619205
+    m_Localized: Still don't understand?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619206
+    m_Localized: Zoom into the notch. Logic seems too hard for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619209
+    m_Localized: Step aside. Let me align the notch correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619210
+    m_Localized: Now keep an eye on the middle rotor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3638873677619211
+    m_Localized: The middle wheel only rotates once after the right rotor makes a
+      complete turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4005948942180352
+    m_Localized: Feeling tired from all the training?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4005948946374656
+    m_Localized: The Allies won't give us a break. Get back to encrypting!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4141025184608256
+    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4141025201385472
+    m_Localized: Roll The Rotor Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4141025205579776
+    m_Localized: Allies Are Closing By\nEvacuate The Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4141025205579777
+    m_Localized: 'Do Not Leave Evidence:'
     m_Metadata:
       m_Items: []
   references:

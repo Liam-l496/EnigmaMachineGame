@@ -7,10 +7,19 @@ public class RotorSwappingPointScript : MonoBehaviour
 
     private GameManagerScript gameManagerScript;
     public int swappingIndex;
+    public AudioClip swappingSound;
 
     void Start()
     {
         gameManagerScript = GameManagerScript.Instance;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("RotorSwappingPoint"))
+        {
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(swappingSound, transform, 1f);
+        }
     }
 
     private void OnTriggerStay(Collider other)

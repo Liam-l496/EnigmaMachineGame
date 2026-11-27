@@ -7,6 +7,9 @@ using UnityEngine.AI;
 
 public class ElectricityController : MonoBehaviour
 {
+
+    public static ElectricityController Instance;
+    
     [Header("Test wires")]
     public SplineElectricityWire test1;
     public SplineElectricityWire test2;
@@ -58,6 +61,19 @@ public class ElectricityController : MonoBehaviour
     //     electricityWire.TurnElectricityOffImmediately();
     //     electricityRope.TurnElectricityOffImmediately();
     // }
+
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
 
     void Start()
     {

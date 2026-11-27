@@ -26,6 +26,9 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     [SerializeField] VirtualCameraScript virtualCamera;
 
+    [Header("Highlight Colour")]
+    public Color highlightColour = Color.green;
+
     void Awake()
     {
     }
@@ -41,7 +44,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         // TEMP
         AddToQueue("Pause");
         currentFunction = P01_INTRO_001SETTING;
-        // currentFunction = P10_ENCRYPT_EncryptingWordSetUp;
+        // currentFunction = P05_PLUG_ExplanationAfter;
         // currentFunction = P08_DECRYPT_Closing;
         // comment
         nextFunction = currentFunction;
@@ -106,6 +109,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P01_INTRO_FirstInteraction;
             dialogueManagerScript.newDialogue = true;
             print("MOVING TO INTERACTION");
+            // MeldeblockUIScript.Instance.ShowMessage("STARTING HEADER AAAAAAAAAAAA AAAAAAAAAA AAAAAAAAAAA VVVVVVVVVVVVVVVVV BBBBBBBBBBB", "Some body here");
+            MeldeblockUIScript.Instance.ShowMessageCSV("P01_INTRO_HEADER_TypeInstruction", "P01_INTRO_BODY_TypeInstruction1");
         }
     }
 
@@ -126,6 +131,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         {
             AddToQueue("P01_INTRO_PowerOff_PS1");
             AddToQueue("P01_INTRO_PowerOff_PS2");
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P01_INTRO_HEADER_TypeInstruction", "P01_INTRO_BODY_TypeInstruction2");
             enigmaMachine.EnableKey(false, false, false, false);
             nextFunction = P01_INTRO_PowerOff_PS;
             dialogueManagerScript.newDialogue = true;
@@ -141,6 +147,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P01_INTRO_KeyPressing;
             dialogueManagerScript.clicked = false;
             dialogueManagerScript.newDialogue = true;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P01_INTRO_HEADER_TypeInstruction", "P01_INTRO_BODY_TypeInstruction1");
         }
     }
 
@@ -161,14 +168,26 @@ public class DialogueEventManagerScript : MonoBehaviour
 
 /// Phase 2
 
+
     private bool MultipleLetterDown = false;
     private bool WrongLetterDown = false;
     private bool LetterClicked = false;
 
     private Queue<char> KLAPPEarray = new Queue<char> (new[] {'K', 'L', 'A', 'P', 'P', 'E'});
     public char lastLetter = ' ';
+
+    private bool P02typeSetup = false;
     private void P02_TYPING_WriteWord()
     {
+
+        if (!P02typeSetup)
+        {
+            TextBoxManagerScript.Instance.UpdateEncryptionTextBox(true);
+            TextBoxManagerScript.Instance.SetPlainText("KLAPPE");
+            P02typeSetup = true;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P02_TYPING_HEADER_TypingKLAPPE", "P02_TYPING_BODY_TypingKLAPPE");
+        }
+
         enigmaMachine.EnableKey(true, true, true, false);
         if (KeyInputManagerScript.Instance.keyHeldDownList.Count > 1 && !MultipleLetterDown)
         {
@@ -190,6 +209,10 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (KeyInputManagerScript.Instance.keyHeldDownList.Count == 1 && (char)(KeyInputManagerScript.Instance.keyHeldDownList[0] + 'A')  == KLAPPEarray.Peek() && !LetterClicked)
         {
+            print("HELLO");
+
+            TextBoxManagerScript.Instance.AddColourCipherText(((char)(GameManagerScript.Instance.FindEncryptedText(KLAPPEarray.Peek().ToString())+'A')).ToString());
+            TextBoxManagerScript.Instance.IncrementColourPlainText(1);
             if (lastLetter == KLAPPEarray.Peek())
             {
                 enigmaMachine.EnableSingleKey(lastLetter, true, true);
@@ -216,21 +239,32 @@ public class DialogueEventManagerScript : MonoBehaviour
 
         if (KeyInputManagerScript.Instance.keyHeldDownList.Count == 1 && (char)(KeyInputManagerScript.Instance.keyHeldDownList[0] + 'A') == KLAPPEarray.Peek())
         {
+            TextBoxManagerScript.Instance.AddColourCipherText(((char)(GameManagerScript.Instance.FindEncryptedText(KLAPPEarray.Peek().ToString())+'A')).ToString());
+            TextBoxManagerScript.Instance.IncrementColourPlainText(1);
             print("MOVING TO LIFT LID");
             AddToQueue("P02_TYPING_CompleteAction3");
             AddToQueue("P03_MECHANISM_LiftLid1");
             AddToQueue("Pause");
             dialogueManagerScript.newDialogue = true;
             nextFunction = P03_MECHANISM_OpenBlackCover;
-            
+            MeldeblockUIScript.Instance.Hide();
         }
     }
 
 /// Phase 3 Looking Inside BlackCover
 ///      private void P03_MECHANISM_
 
+    private bool P03openCoverSetUP = false;
+
     private void P03_MECHANISM_OpenBlackCover()
     {
+        if (!P03openCoverSetUP)
+        {
+            TextBoxManagerScript.Instance.UpdateEncryptionTextBox(false);
+            P03openCoverSetUP = true;
+            AnimationHandlerScript.Instance.UpdatePowerOnState();
+        }
+
         print("IN LIFT LID");
         enigmaMachine.EnableBlackCover(true, false, false, false);
         virtualCamera.ActivateCameraBlackCoverFlapHigh();
@@ -239,7 +273,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             virtualCamera.ActivateCameraBlackCoverFlap();
             AddToQueue("P03_MECHANISM_LiftLid2");
             dialogueManagerScript.newDialogue = true;
-            nextFunction = P03_MECHANISM_PickRotorUp;
+            nextFunction = P03_MECHANISM_OpeningRotor;
         }
     }
 
@@ -249,7 +283,6 @@ public class DialogueEventManagerScript : MonoBehaviour
         if (PlayerPickUpScript.Instance.heldObject != null)
         {
             AddToQueue("P03_MECHANISM_PickingRotorUp");
-            AddToQueue("Pause");
             dialogueManagerScript.newDialogue = true;
             nextFunction = P03_MECHANISM_OpeningRotor;
         }
@@ -257,12 +290,24 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     private RotorInteractScript rotorPickedUp;
     private bool openedRotor = false;
+    private bool P03rotorPickedUpFlag = false;
+    public GameObject notchGameObject;
     private void P03_MECHANISM_OpeningRotor()
     {
         enigmaMachine.EnableRotors(true, true, true, false, false, false);
+
+        if (PlayerPickUpScript.Instance.heldObject != null && !P03rotorPickedUpFlag)
+        {
+            AddToQueue("P03_MECHANISM_PickingRotorUp");
+            dialogueManagerScript.cutInDialogue = true;
+            dialogueManagerScript.clicked = false;
+            P03rotorPickedUpFlag = true;
+        }
+
         if (PlayerInteraction.Instance.currentInteractable != null && !openedRotor)
         {
             rotorPickedUp = PlayerInteraction.Instance.currentInteractable.gameObject.GetComponent<RotorInteractScript>();
+            if (rotorPickedUp) print("CURRENTLY HOLDING ROTOR");
             if (rotorPickedUp && rotorPickedUp.open)
             {
                 rotorPickedUp.StoryModeLock = true;
@@ -273,10 +318,81 @@ public class DialogueEventManagerScript : MonoBehaviour
                 AddToQueue("P03_MECHANISM_OpeningRotor3");
                 nextFunction = P03_MECHANISM_RatchetPrep;
                 dialogueManagerScript.newDialogue = true;
-
+                // TEMP highlighting the notch
+                // OutlineHelper.SetOutline(notchGameObject, Color.green);
+                // ObjectFadeManager.FadeObject(notchGameObject, 2f);
             }
         }
     }
+
+
+    private bool P03actuatorSetup = false;
+    private int P03actuatorInt = 1;
+    public GameObject ActuatorBar;
+
+    private void P03_MECHANSIM_ActuatorBar()
+    {
+        if (!P03actuatorSetup)
+        {
+            AddToQueue("P03_MECHANISM_ActuatorBar1");
+            AddToQueue("P03_MECHANISM_ActuatorBar2");
+            dialogueManagerScript.cutInDialogue = true;
+            dialogueManagerScript.clicked = false;
+            P03actuatorSetup = true;
+            return;
+        }
+
+        if (P03actuatorInt == 1)
+        {
+            virtualCamera.ActivateCameraLeftSide();
+            AddToQueue("P03_MECHANISM_ActuatorBar3");
+            AddToQueue("P03_MECHANISM_ActuatorBar4");
+        }
+        else if (P03actuatorInt == 2)
+        {
+            // do the everything moving up animation here
+            AddToQueue("P03_MECHANISM_ActuatorBar5");
+            enigmaMachine.EnableSingleKey('A', true, true);
+        }
+        else if (P03actuatorInt == 3)
+        {
+            if (KeyInputManagerScript.Instance.noKeyPressed) return;
+            AddToQueue("P03_MECHANISM_ActuatorBar6");
+            AddToQueue("P03_MECHANISM_ActuatorBar7");
+        }
+        else if (P03actuatorInt == 4)
+        {
+            AddToQueue("P03_MECHANISM_ActuatorBar8");
+            OutlineManager.SetOutline(ActuatorBar, highlightColour);
+        }
+        else if (P03actuatorInt == 5)
+        {
+            AddToQueue("P03_MECHANISM_ActuatorBar9");
+            enigmaMachine.EnableSingleKey('Q', true, true);
+        }
+        else if (P03actuatorInt == 6)
+        {
+            if (KeyInputManagerScript.Instance.keyHeldDownList.Count <= 1) return;
+            AddToQueue("P03_MECHANISM_ActuatorBar10");
+        }
+        else if (P03actuatorInt == 7) 
+        {
+            AddToQueue("P03_MECHANISM_ActuatorBar11");
+            AddToQueue("P03_MECHANISM_ActuatorBar12");
+            nextFunction = P03_MECHANISM_RatchetPrep;
+            dialogueManagerScript.newDialogue = true;
+            dialogueManagerScript.clicked = false;
+            return;
+        }
+
+        dialogueManagerScript.cutInDialogue = true;
+        dialogueManagerScript.clicked = false;
+        P03actuatorInt++;
+    }
+
+
+
+
 
     private void P03_MECHANISM_RatchetPrep()
     {
@@ -298,65 +414,153 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     [SerializeField] GameObject woodenBoxBack;
     [SerializeField] GameObject blackBoxBack;
+    [SerializeField] float fadeDuration = 3f;
 
 
     private int rachetMechanismIndex = 1;
     private bool keyPress2 = false;
+    public GameObject pawlRight;
+    public GameObject indexWheelRight;
+    public GameObject middleRotor;
+    public GameObject pawlMiddle;
+    public GameObject indexWheelMiddle;
+    public GameObject sphereForNotch;
+    public bool P03RatchetSetup = false;
     private void P03_MECHANISM_Ratchet()
     {
         // ObjectFader.FadeIn(woodenBoxBack);
         // ObjectFader.FadeIn(blackBoxBack);
-        woodenBoxBack.SetActive(false);
-        blackBoxBack.SetActive(false);
-        virtualCamera.ActivateCameraRatchetAndPawl();
-        if (KeyInputManagerScript.Instance.keyHeldDownList.Count > 0 && rachetMechanismIndex == 2)
+        ObjectFadeManager.FadeObject(woodenBoxBack, fadeDuration);
+        ObjectFadeManager.FadeObject(blackBoxBack, fadeDuration);
+        // woodenBoxBack.SetActive(false);
+        // blackBoxBack.SetActive(false);
+        if (!P03RatchetSetup)
+        {
+            // OutlineManager.SetOutline(pawlRight, highlightColour);
+            // OutlineManager.SetOutline(indexWheelRight, highlightColour);
+            virtualCamera.ActivateCameraRatchetAndPawl();
+            P03RatchetSetup = true;
+        }
+        if (KeyInputManagerScript.Instance.keyHeldDownList.Count > 0 && rachetMechanismIndex == 4)
         {
             keyPress2 = true;
             print("PRESSED WHEN TOLD TO PRESS");
         }
-        if (dialogueManagerScript.clicked || (keyPress2 && rachetMechanismIndex == 2))
+        if (dialogueManagerScript.clicked || (keyPress2 && rachetMechanismIndex == 4))
         {
             // ActuatorBarScript.Instance.storyModeLock = true;
             if (rachetMechanismIndex == 1)
             {
                 AddToQueue("P03_MECHANISM_Ratchet1");
-                print("1");
+                AddToQueue("P03_MECHANISM_Ratchet2");
                 dialogueManagerScript.cutInDialogue = true;
             }
+
+            // rachetMechanismIndex == 
             else if (rachetMechanismIndex == 2)
             {
-                AddToQueue("P03_MECHANISM_Ratchet2");
+                AddToQueue("P03_MECHANISM_Ratchet3");
+                AddToQueue("P03_MECHANISM_Ratchet4");
+                AddToQueue("P03_MECHANISM_Ratchet5");
+                OutlineManager.SetOutline(pawlRight, highlightColour);
+                dialogueManagerScript.cutInDialogue = true;
+
+            }
+            else if (rachetMechanismIndex == 3)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet6");
+                AddToQueue("P03_MECHANISM_Ratchet7");
+                OutlineManager.SetOutline(indexWheelRight, highlightColour);
+                dialogueManagerScript.cutInDialogue = true;
+
+            }
+            else if (rachetMechanismIndex == 4)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet8");
+                print("QWERTY running electric current");
+                // ShowRotorElectricityScript.Instance.StartElectricCurrent('A');
                 ActuatorBarScript.Instance.storyModeLock = true;
                 if (!keyPress2) 
                 {
                     KeyInputManagerScript.Instance.KeyPress("A");
                 }
-                else
-                {
-                    dialogueManagerScript.cutInDialogue = true;
-                }
-                print("2");
-            }
-            else if (rachetMechanismIndex == 3)
-            {
-                AddToQueue("P03_MECHANISM_Ratchet3");
-                print("3");
                 dialogueManagerScript.cutInDialogue = true;
-            }
-            else if (rachetMechanismIndex == 4)
-            {
-                AddToQueue("P03_MECHANISM_Ratchet4");
-                ActuatorBarScript.Instance.storyModeLock = false;
-                KeyInputManagerScript.Instance.KeyRelease("A");
-                dialogueManagerScript.cutInDialogue = true;
-                print("4");
             }
             else if (rachetMechanismIndex == 5)
             {
-                AddToQueue("P03_MECHANISM_Ratchet5");
+                AddToQueue("P03_MECHANISM_Ratchet9");
+                AddToQueue("P03_MECHANISM_Ratchet10");
+                print("3");
+                dialogueManagerScript.cutInDialogue = true;
+            }
+            else if (rachetMechanismIndex == 6)
+            {
+                OutlineManager.RemoveOutline(pawlRight);
+                OutlineManager.RemoveOutline(indexWheelRight);
+                OutlineManager.SetOutline(middleRotor, highlightColour);
+                AddToQueue("P03_MECHANISM_Ratchet11");
+                AddToQueue("P03_MECHANISM_Ratchet12");
+                AddToQueue("P03_MECHANISM_Ratchet13");
+                // GameManagerScript.Instance.ReturnRotor(1).rotorScript.SpinRotorToNotch();
+                ActuatorBarScript.Instance.storyModeLock = false;
+                dialogueManagerScript.cutInDialogue = true;
+                print("4");
+            }
+
+            else if (rachetMechanismIndex == 7)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet14");
+                dialogueManagerScript.cutInDialogue = true;
+            }
+            else if (rachetMechanismIndex == 8)
+            {
+                virtualCamera.ActivateCameraMiddleRotor();
+                OutlineManager.RemoveOutline(middleRotor);
+                OutlineManager.SetOutline(sphereForNotch, highlightColour);
+                // ShowRotorElectricityScript.Instance.StopElectricCurrent();
+            }
+            else if (rachetMechanismIndex == 9)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet15");
+                dialogueManagerScript.cutInDialogue = true;
+            }
+            else if (rachetMechanismIndex == 10)
+            {
+                GameManagerScript.Instance.ReturnRotor(1).rotorScript.SpinRotorToNotch();
+                // AddToQueue("P03_MECHANISM_Ratchet6");
+                // dialogueManagerScript.cutInDialogue = true;
+                OutlineManager.SetOutline(pawlMiddle, highlightColour);
+                OutlineManager.SetOutline(indexWheelMiddle, highlightColour);
+            }
+
+            else if (rachetMechanismIndex == 11)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet16");
+                dialogueManagerScript.cutInDialogue = true;
+                KeyInputManagerScript.Instance.KeyRelease("A");
+            }
+            
+            // Change here
+
+            else if (rachetMechanismIndex == 12)
+            {
+                
+            }
+            else if (rachetMechanismIndex == 13)
+            {
+                KeyInputManagerScript.Instance.KeyPress("A");
+            }
+            else if (rachetMechanismIndex == 14)
+            {
+                AddToQueue("P03_MECHANISM_Ratchet17");
                 AddToQueue("P03_MECHANISM_Reflector1");
+                // ShowRotorElectricityScript.Instance.StopElectricCurrent();
+                OutlineManager.RemoveOutline(sphereForNotch);
+                OutlineManager.RemoveOutline(pawlMiddle);
+                OutlineManager.RemoveOutline(indexWheelMiddle);
                 nextFunction = P03_MECHANISM_Reflector;
                 dialogueManagerScript.newDialogue = true;
+                KeyInputManagerScript.Instance.KeyRelease("A");
                 return;
             }
             rachetMechanismIndex++;
@@ -366,7 +570,7 @@ public class DialogueEventManagerScript : MonoBehaviour
     }
 
     private int reflectorMechanismIndex = 1;
-
+    public GameObject reflector;
     private void P03_MECHANISM_Reflector()
     {
         if (dialogueManagerScript.clicked)
@@ -375,6 +579,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             {
                 print("MOVING TO ROTOR CAMERA");
                 virtualCamera.ActivateCameraReflector();
+                OutlineManager.SetOutline(reflector, highlightColour);
             }
 
             else if (reflectorMechanismIndex == 2)
@@ -392,6 +597,7 @@ public class DialogueEventManagerScript : MonoBehaviour
                 nextFunction = P03_MECHANISM_Closing;
                 dialogueManagerScript.newDialogue = true;
                 dialogueManagerScript.clicked = false;
+                OutlineManager.RemoveOutline(reflector);
                 return;
             }
             dialogueManagerScript.clicked = false;
@@ -404,8 +610,10 @@ public class DialogueEventManagerScript : MonoBehaviour
     private void P03_MECHANISM_Closing()
     {
         virtualCamera.ActivateCameraBlackCoverFlap();
-        woodenBoxBack.SetActive(true);
-        blackBoxBack.SetActive(true);
+        // woodenBoxBack.SetActive(true);
+        // blackBoxBack.SetActive(true);
+        ObjectFadeManager.FadeInObject(woodenBoxBack, fadeDuration);
+        ObjectFadeManager.FadeInObject(blackBoxBack, fadeDuration);
         if (dialogueManagerScript.clicked && mechanismClosingIndex == 1)
         {
             AddToQueue("P03_MECHANISM_Closing2");
@@ -452,13 +660,16 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     private void P04_DEMO_TypingWETTERSetUp()
     {
-        enigmaMachine.EnableWoodenBox(true, false);
+        // enigmaMachine.EnableWoodenBox(true, false);
         enigmaMachine.EnableBlackCover(true, true, true, false);
         enigmaMachine.EnableKey(true, true, true, true);
         enigmaMachine.EnableRotors(true, true, true, true, true, true);
         rotorLPositionMOVING = rotorLPosition;
         rotorMPositionMOVING = rotorMPosition;
         rotorRPositionMOVING = rotorRPosition;
+
+        TextBoxManagerScript.Instance.UpdateEncryptionTextBox(true);
+        TextBoxManagerScript.Instance.SetPlainText("WETTER");
 
         currentFunction = P04_DEMO_TypingWETTERMistakes;
         P04_DEMO_TypingWETTERMistakes();
@@ -472,8 +683,10 @@ public class DialogueEventManagerScript : MonoBehaviour
     private void P04_DEMO_TypingWETTERMistakes()
     {
         // Power state
-        if (virtualCamera.cameraRotorWindow.Priority > virtualCamera.cameraBlackCoverFlap.Priority) enigmaMachine.EnableBlackCover(false, true, !GameManagerScript.Instance.powerOn, false);
-        else enigmaMachine.EnableBlackCover(true, true, !GameManagerScript.Instance.powerOn, false);
+        if (virtualCamera.cameraRotorWindow.Priority > virtualCamera.cameraBlackCoverFlap.Priority) 
+            enigmaMachine.EnableBlackCover(false, true, !GameManagerScript.Instance.powerOn, false);
+        else 
+            enigmaMachine.EnableBlackCover(true, true, !GameManagerScript.Instance.powerOn, false);
         // if (GameManagerScript.Instance.powerOn)
         // {
         //     enigmaMachine.EnableBlackCover(true, true, false, false);
@@ -530,7 +743,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             print("Rotor correct");
         }
         dialogueManagerScript.newDialogue = true;
-        // dialogueManagerScript.clicked = false;
+        dialogueManagerScript.clicked = false;
     }
 
     private bool CorrectRotorPosition(string rotorL, string rotorM, string rotorR, int rotorLPosition, int rotorMPosition, int rotorRPosition)
@@ -618,7 +831,6 @@ public class DialogueEventManagerScript : MonoBehaviour
         else if (correctingRotorIndex == 8)
         {
             AddToQueue("P04_DEMO_EverythingWrong8");
-            enigmaMachine.EnableRotors(true, true, true, true, true, true);
         }
         else if (correctingRotorIndex == 9)
         {
@@ -630,9 +842,13 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (correctingRotorIndex == 11)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P04_DEMO_HEADER_RotorSettings", "P04_DEMO_BODY_RotorSettings1");
             AddToQueue("P04_DEMO_EverythingWrong11");
             nextFunction = P04_DEMO_CorrectingRotor;
+            dialogueManagerScript.cutInDialogue = false; 
             dialogueManagerScript.newDialogue = true;
+            dialogueManagerScript.clicked = false;
+            return;
         }
         correctingRotorIndex++;
         dialogueManagerScript.cutInDialogue = true;
@@ -648,17 +864,21 @@ public class DialogueEventManagerScript : MonoBehaviour
 
         else 
         {  
-            enigmaMachine.EnableBlackCover(true, true, false, false);
-            enigmaMachine.EnableRotors(true, true, true, true, true, true);
+            if (!AnimationHandlerScript.Instance.ReturnReflectorState()) enigmaMachine.EnableBlackCover(false, false, false, false);
+            else enigmaMachine.EnableBlackCover(true, true, false, false);
+            if (AnimationHandlerScript.Instance.ReturnBlackCoverFlapState()) enigmaMachine.EnableRotors(true, true, true, true, true, true);
         }
         enigmaMachine.EnableKeySheet(true);
         
         if (CorrectRotorPosition(rotorL, rotorM, rotorR, rotorLPosition, rotorMPosition, rotorRPosition))
         {
+            enigmaMachine.EnableRotors(false, false, false, false, false, false);
             AddToQueue("P04_DEMO_CorrectRotorAfterTold");
             nextFunction = P04_DEMO_EncryptingWETTER;
             dialogueManagerScript.newDialogue = true;
             dialogueManagerScript.clicked = false;
+            // MeldeblockUIScript.Instance.Hide();
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P04_DEMO_HEADER_EncryptWETTER", "P04_DEMO_BODY_EncryptWETTER");
         }
     }
 
@@ -678,14 +898,37 @@ public class DialogueEventManagerScript : MonoBehaviour
     private Queue<char> WETTERarray = new Queue<char> (new[] {'W', 'E', 'T', 'T', 'E', 'R'});
     // private Queue<char> WETTERarray = new Queue<char>();
     public char P04lastLetter = ' ';
+    private bool RotorRewindTaskShown = false;
 
     // If wrong input pressed, then do not allow any key input
     public void P04_DEMO_EncryptingWETTER()
     {
         enigmaMachine.EnableBlackCover(false, true, false, false);
-        enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false);
+        // enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false);
         if (P004WrongLetterDown) enigmaMachine.EnableKey(false, false, false, true);
         else enigmaMachine.EnableKey(true, true, true, true);
+
+        if (KeyInputManagerScript.Instance.noKeyPressed)
+        {
+            if (P004WrongLetterDown)
+            {
+                if (!RotorRewindTaskShown) 
+                {
+                    MeldeblockUIScript.Instance.HideAndShowNewMessage("P04_DEMO_HEADER_EncryptWETTER", "P04_DEMO_BODY_RotorSettings2");
+                    RotorRewindTaskShown = true;
+                }
+                enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false); 
+                // if (!CorrectRotorPosition("III", "II", "I", rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
+                if (!CorrectRotorPosition(rotorL, rotorM, rotorR, rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
+                print("EXITED ROTOR FIXING");
+                enigmaMachine.EnableRotors(false, false, false, false, false, false);
+                P004WrongLetterDown = false;
+                AddToQueue("P04_DEMO_IncorrectKeyPress2");
+                dialogueManagerScript.cutInDialogue = true;
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P04_DEMO_HEADER_EncryptWETTER", "P04_DEMO_BODY_EncryptWETTER");
+                RotorRewindTaskShown = false;
+            }
+        }
 
         // More than 1 letter pressed at once
         if (KeyInputManagerScript.Instance.keyHeldDownList.Count > 1 && !MultipleLetterDown)
@@ -717,6 +960,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             }
             WrongLetterDown = true;
             dialogueManagerScript.cutInDialogue = true;
+            // TEMP may spring the wrong letter immediately
+            enigmaMachine.EnableKey(false, false, false, true);
         }
 
         // Correct Key Pressed
@@ -725,15 +970,19 @@ public class DialogueEventManagerScript : MonoBehaviour
             rotorLPositionMOVING = GameManagerScript.Instance.ReturnRotor(3).GetComponent<RotorScript>().rotorValue;
             rotorMPositionMOVING = GameManagerScript.Instance.ReturnRotor(2).GetComponent<RotorScript>().rotorValue;
             rotorRPositionMOVING = GameManagerScript.Instance.ReturnRotor(1).GetComponent<RotorScript>().rotorValue;
+            print($"{((char)(KeyInputManagerScript.Instance.keyHeldDownList[0] + 'A')).ToString()}");
+            print($"{(char)GameManagerScript.Instance.FindEncryptedText(((char)(KeyInputManagerScript.Instance.keyHeldDownList[0] + 'A')).ToString())}");
+            TextBoxManagerScript.Instance.AddColourCipherText(((char)(GameManagerScript.Instance.FindEncryptedText(WETTERarray.Peek().ToString()) + 'A')).ToString());
+            TextBoxManagerScript.Instance.IncrementColourPlainText(1);
             WETTERarray.Dequeue();
         }
         // Check that the rotor is back to the correct position
-        else if (P004WrongLetterDown && CorrectRotorPosition(rotorL, rotorM, rotorR, rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING))
-        {
-            AddToQueue("P04_DEMO_IncorrectKeyPress2");
-            dialogueManagerScript.cutInDialogue = true;
-            P004WrongLetterDown = false;
-        }
+        // else if (P004WrongLetterDown && CorrectRotorPosition(rotorL, rotorM, rotorR, rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING))
+        // {
+        //     AddToQueue("P04_DEMO_IncorrectKeyPress2");
+        //     dialogueManagerScript.cutInDialogue = true;
+        //     P004WrongLetterDown = false;
+        // }
 
         if (WETTERarray.Count == 0)
         {
@@ -743,16 +992,24 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P05_PLUGBOARD_Intro;
             dialogueManagerScript.newDialogue = true;
             dialogueManagerScript.clicked = false;
+            MeldeblockUIScript.Instance.Hide();
             return;
         }
 
         LetterClicked = KeyInputManagerScript.Instance.keyHeldDownList.Count > 0;
     }
 
+    private bool P05IntroSetUP = false;
+
     private void P05_PLUGBOARD_Intro()
     {
+        if (!P05IntroSetUP)
+        {
+            TextBoxManagerScript.Instance.UpdateEncryptionTextBox(false);
+            P05IntroSetUP = true;
+        }
         // print("IN PLUGBOARD INTRO");
-        enigmaMachine.EnableWoodenBox(true, true);
+        enigmaMachine.EnableWoodenBox(false, true);
         if (dialogueManagerScript.clicked)
         {
             AddToQueue("P05_PLUG_Opening2");
@@ -765,6 +1022,7 @@ public class DialogueEventManagerScript : MonoBehaviour
     private int P05ExplanationBeforeInt = 1;
     private void P05_PLUGBOARD_ExplanationBefore()
     {
+        // enigmaMachine.EnableKey(false, false, false, true);
         enigmaMachine.EnableBlackCover(false, true, true, false);
         // enigmaMachine.EnableRotors(true, true, true, false, false, false);
         enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false);
@@ -787,6 +1045,8 @@ public class DialogueEventManagerScript : MonoBehaviour
         if (!dialogueManagerScript.clicked || P05ExplanationBeforeInt > 4) return;
         if (P05ExplanationBeforeInt == 1)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_PressA");
+            enigmaMachine.EnableKey(false, false, false, true);
             enigmaMachine.EnableSingleKey('A', true, true);
             AddToQueue("P05_PLUG_ExplanationBefore1");
         }
@@ -795,6 +1055,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             if (KeyInputManagerScript.Instance.keyHeldDownList.Count < 1) return;
             enigmaMachine.EnableSingleKey('B', true, true);
             AddToQueue("P05_PLUG_ExplanationBefore2");
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_PressB");
+
         }
         else if (P05ExplanationBeforeInt == 3)
         {
@@ -803,6 +1065,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (P05ExplanationBeforeInt == 4)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_MoveRotorBack");
             AddToQueue("P05_PLUG_ExplanationBefore4");
             enigmaMachine.EnableSingleKey('A', false, false);
             enigmaMachine.EnableSingleKey('B', false, false);
@@ -818,25 +1081,36 @@ public class DialogueEventManagerScript : MonoBehaviour
     private int P05ExplanationMiddleInt = 1;
     private void P05_PLUG_ExplanationMiddle()
     {
-        enigmaMachine.EnableWoodenBox(false, true);
         if (!dialogueManagerScript.clicked) return;
         if (P05ExplanationMiddleInt == 1)
         {
+            enigmaMachine.EnableWoodenBox(false, true);
+            enigmaMachine.EnableBlackCover(false, true, false, false);
+            if (virtualCamera.cameraRotorWindow.Priority > virtualCamera.cameraOverall.Priority)
+            {
+                return;
+            }
             // if (!AnimationHandlerScript.Instance.ReturnPlugBoardState()) return;
-            virtualCamera.ActivateCameraOverall();
+            // virtualCamera.ActivateCameraOverall();
             AddToQueue("P05_PLUG_ExplanationMiddle1");
+            virtualCamera.ActivateCameraPlugBoard();
         }
         else if (P05ExplanationMiddleInt == 2)
         {
             if (!AnimationHandlerScript.Instance.ReturnPlugBoardState()) return;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_PlugAB");
+            enigmaMachine.EnableWoodenBox(false, false);
             virtualCamera.ActivateCameraPlugBoard();
+            enigmaMachine.EnablePlugState(true, true, true);
             AddToQueue("P05_PLUG_ExplanationMiddle2");
         }
         else if (P05ExplanationMiddleInt == 3)
         {
             if (!PlugboardSetProperly('A', 'B')) return;
+            MeldeblockUIScript.Instance.Hide();
             print("SET PLUGBOARD CORRECTLY");
             AddToQueue("P05_PLUG_ExplanationMiddle3");
+            enigmaMachine.EnablePlugState(false, false, false);
         }
         else if (P05ExplanationMiddleInt == 4)
         {
@@ -858,8 +1132,14 @@ public class DialogueEventManagerScript : MonoBehaviour
         int charInt1 = character1 - 'A';
         int charInt2 = character2 - 'A';
 
+        Debug.Log($"charInt1: {charInt1} | PlugBoard[charInt1]: {GameManagerScript.Instance.PlugBoard[charInt1]} | " +
+          $"charInt2: {charInt2} | PlugBoard[charInt2]: {GameManagerScript.Instance.PlugBoard[charInt2]} | " +
+          $"Condition Result: {GameManagerScript.Instance.PlugBoard[charInt1] == charInt2 && GameManagerScript.Instance.PlugBoard[charInt2] == charInt1}");
+
         if (GameManagerScript.Instance.PlugBoard[charInt1] == charInt2 && GameManagerScript.Instance.PlugBoard[charInt2] == charInt1)
         {
+            GameManagerScript.Instance.LockPlugBoardObjectDictionary(character1, character2, true);
+            enigmaMachine.EnablePlugState(false, false, false);
             return true;
         }
         return false;
@@ -868,27 +1148,31 @@ public class DialogueEventManagerScript : MonoBehaviour
     private int P05ExplanationAfterInt = 0;
     private void P05_PLUG_ExplanationAfter()
     {
-        enigmaMachine.EnableWoodenBox(true, true);
+        // enigmaMachine.EnableWoodenBox(true, true);
         // TEMP adding in extra enables 
         // enigmaMachine.EnableSingleKey('A', true, true);
-        enigmaMachine.EnableBlackCover(true, false, true, false);
+        // enigmaMachine.EnableBlackCover(true, false, true, false);
 
         print($"IN AFTER STORY {P05ExplanationAfterInt}");
+        
+        if (!dialogueManagerScript.clicked) return;
         if (P05ExplanationAfterInt == 0)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_PressA");
             enigmaMachine.EnableSingleKey('A', true, true);
             P05ExplanationAfterInt++;
         }
-        if (!dialogueManagerScript.clicked) return;
         if (P05ExplanationAfterInt == 1)
         {
             if (KeyInputManagerScript.Instance.keyHeldDownList.Count < 1) return;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P05_PLUG_HEADER_PressAB", "P05_PLUG_BODY_PressB");
             AddToQueue("P05_PLUG_ExplanationAfter1");
             enigmaMachine.EnableSingleKey('B', true, true);
         }
         else if (P05ExplanationAfterInt == 2)
         {
             if (KeyInputManagerScript.Instance.keyHeldDownList.Count < 2) return;
+            MeldeblockUIScript.Instance.Hide();
             AddToQueue("P05_PLUG_ExplanationAfter2");
         }
         else if (P05ExplanationAfterInt == 3)
@@ -917,8 +1201,23 @@ public class DialogueEventManagerScript : MonoBehaviour
 /// Phase 6 Electricity Animation
 /// 
 
-    private int electricInt = 1;
+    private int electricInt = 0;
     private char electricChar = 'A';
+
+    public GameObject A_PlateTop;
+    public GameObject A_PlateMid;
+    public GameObject A_PlateBot;
+
+    public GameObject L_PlateTop;
+    public GameObject L_PlateMid;
+    public GameObject L_PlateBot;
+
+    public GameObject RightWoodenWall;
+    public GameObject RightBlackWall;
+    public GameObject PlugBoardWall;
+
+
+
     private void P06_ELECTRIC_Opening()
     {
         // TEMP
@@ -926,20 +1225,33 @@ public class DialogueEventManagerScript : MonoBehaviour
         // enigmaMachine.EnableBlackCover(true, false, true, true);
         // print("IN ELECTRIC SCRIPT");
         if (!dialogueManagerScript.clicked) return;
-        if (electricInt == 1)
+        if (electricInt == 0)
         {
             AddToQueue("P06_ELECTRICITY_Opening2");
             AddToQueue("P06_ELECTRICITY_Opening3");
-            AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore1");
+            AddToQueue("P06_ELECTRICITY_RollingRotor");
+            ObjectFadeManager.FadeObject(RightWoodenWall, fadeDuration);
+            ObjectFadeManager.FadeObject(RightBlackWall, fadeDuration);
             KeyInputManagerScript.Instance.pauseWire = true;
+        }
+        else if (electricInt == 1)
+        {
+            enigmaMachine.EnableBlackCover(false, true, false, false);
+            enigmaMachine.EnableKey(false, false, false, true);
+            enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false); 
+            // if (!CorrectRotorPosition("III", "II", "I", rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
+            if (!CorrectRotorPosition(rotorL, rotorM, rotorR, rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
+            enigmaMachine.EnableRotors(false, false, false, false, false, false);
+            AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore1");
+            
         }
         else if (electricInt == 2)
         {
             enigmaMachine.EnableBlackCover(true, false, false, false);
-            if (AnimationHandlerScript.Instance.ReturnBlackCoverFlapState())
-            {
-                AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore2");
-            }
+            if (!AnimationHandlerScript.Instance.ReturnBlackCoverFlapState()) return;
+            enigmaMachine.EnableKey(false, false, false, false);
+            enigmaMachine.DisableAllInteractable();
+            AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore2");
         }
 
         else if (electricInt == 3)
@@ -947,6 +1259,9 @@ public class DialogueEventManagerScript : MonoBehaviour
             virtualCamera.ActivateCameraKeySwitchABack();
             AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore3");
             AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchBefore4");
+            OutlineManager.SetOutline(A_PlateTop, highlightColour);
+            OutlineManager.SetOutline(A_PlateMid, highlightColour);
+            OutlineManager.SetOutline(A_PlateBot, highlightColour);
         }
 
         else if (electricInt == 4)
@@ -994,6 +1309,9 @@ public class DialogueEventManagerScript : MonoBehaviour
         {
             virtualCamera.ActivateCameraPowerToSwitchRight();
             AddToQueue("P06_ELECTRICITY_ExplanationPlugBoardBefore1");
+            OutlineManager.RemoveOutline(A_PlateTop);
+            OutlineManager.RemoveOutline(A_PlateMid);
+            OutlineManager.RemoveOutline(A_PlateBot);
         }
         else if (electricInt == 11)
         {
@@ -1014,6 +1332,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         else if (electricInt == 14)
         {
             virtualCamera.ActivateCameraPlugBoard();
+            ObjectFadeManager.FadeObject(PlugBoardWall, fadeDuration);
             AddToQueue("P06_ELECTRICITY_ExplanationPlugBoardBefore4");
         }
         else if (electricInt == 15) {
@@ -1022,14 +1341,15 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (electricInt == 16)
         {
-            virtualCamera.ActivateCameraSwitchToPlug();
+            virtualCamera.ActivateCameraPlugBoardB();
             AddToQueue("P06_ELECTRICITY_ExplanationPlugBoardBefore6");
+            KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
             // AddToQueue("P06_ELECTRICITY_ExplanationPlugBoardBefore5");
             // KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
         }
         else if (electricInt == 17)
         {
-            KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
+            virtualCamera.ActivateCameraSwitchToPlug();
         }
         else if (electricInt == 18)
         {
@@ -1049,6 +1369,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (electricInt == 20)
         {
+            virtualCamera.ActivateCameraPlugBoardL();
             AddToQueue("P06_ELECTRICITY_ExplanationPlugBoardAfter2");
             KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
         }
@@ -1059,40 +1380,51 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (electricInt == 22)
         {
-            virtualCamera.ActivateCameraPowerToSwitchRight();
+            virtualCamera.ActivateCameraKeySwitchLBack();
             AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchAfter1");
             KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
+            OutlineManager.SetOutline(L_PlateTop, highlightColour);
+            OutlineManager.SetOutline(L_PlateMid, highlightColour);
+            OutlineManager.SetOutline(L_PlateBot, highlightColour);
         }
         else if (electricInt == 23)
         {
-            virtualCamera.ActivateCameraKeySwitchABack();
+            virtualCamera.ActivateCameraKeySwitchLFront();
             AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchAfter2");
         }
         else if (electricInt == 24)
         {
-            virtualCamera.ActivateCameraPowerToSwitchLeft();
+            virtualCamera.ActivateCameraKeySwitchLBack();
             AddToQueue("P06_ELECTRICITY_ExplanationKeySwitchAfter3");
-            KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 2);
+            KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
         }
         else if (electricInt == 25)
+        {
+            OutlineManager.RemoveOutline(L_PlateTop);
+            OutlineManager.RemoveOutline(L_PlateMid);
+            OutlineManager.RemoveOutline(L_PlateBot);
+            virtualCamera.ActivateCameraPowerToSwitchLeft();
+            KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 1);
+        }
+        else if (electricInt == 26)
         {
             virtualCamera.ActivateCameraBlackCoverFlap();
             AddToQueue("P06_ELECTRICITY_ExplanationBulb1");
             AddToQueue("P06_ELECTRICITY_ExplanationBulb2");
             AddToQueue("P06_ELECTRICITY_ExplanationBulb3");
         }
-        else if (electricInt == 26)
+        else if (electricInt == 27)
         {
             virtualCamera.ActivateCameraPowerCableIn();
             AddToQueue("P06_ELECTRICITY_ExplanationBulb4");
         }
-        else if (electricInt == 27)
+        else if (electricInt == 28)
         {
             AddToQueue("P06_ELECTRICITY_ExplanationBulb5");
             AddToQueue("P06_ELECTRICITY_ExplanationBulb6");
             KeyInputManagerScript.Instance.AllowElectricPath(electricChar-'A', 10);
         }
-        else if (electricInt == 28)
+        else if (electricInt == 29)
         {
             virtualCamera.ActivateCameraBlackCoverFlap();
             AddToQueue("P06_ELECTRICITY_Closing1");
@@ -1101,6 +1433,9 @@ public class DialogueEventManagerScript : MonoBehaviour
             dialogueManagerScript.newDialogue = true;
             KeyInputManagerScript.Instance.pauseWire = false;
             enigmaMachine.EnableSingleKey('A', false, false);
+            ObjectFadeManager.FadeInObject(RightWoodenWall, fadeDuration);
+            ObjectFadeManager.FadeInObject(RightBlackWall, fadeDuration);
+            ObjectFadeManager.FadeInObject(PlugBoardWall, fadeDuration);
             return;
         }
 
@@ -1118,7 +1453,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         // enigmaMachine.EnableWoodenBox(true, true);
         enigmaMachine.EnableBlackCover(true, false, false, false);
         if (!dialogueManagerScript.clicked) return;
-        if (P06ClosingIndex == 2)
+        if (P06ClosingIndex == 2 && !AnimationHandlerScript.Instance.ReturnBlackCoverFlapState())
         {
             AddToQueue("P06_ELECTRICITY_Closing2");
             print("STORY morse code not starting 2");
@@ -1126,10 +1461,20 @@ public class DialogueEventManagerScript : MonoBehaviour
             P06ClosingIndex++;
             dialogueManagerScript.cutInDialogue = true;
         }
-        else if (P06ClosingIndex == 3 && !AnimationHandlerScript.Instance.ReturnBlackCoverFlapState())
+        else if (P06ClosingIndex == 3 && dialogueManagerScript.clicked)
+        {
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(OpeningStaticNoise, transform, 0.6f);
+            P06ClosingIndex++;
+        }
+        else if (P06ClosingIndex == 4 && !AnimationHandlerScript.Instance.ReturnBlackCoverFlapState())
         {
             AddToQueue("P06_ELECTRICITY_Closing3");
             AddToQueue("P06_ELECTRICITY_Closing4");
+            // SoundEffectManagerScript.Instance.PlaySoundFXClip(OpeningStaticNoise, transform, 0.6f);
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(ContinuedStaticNoise, transform, 0.7f);
+            P06ClosingIndex++;
+        }
+        else if (P06ClosingIndex == 5) {
             AddToQueue("P07_MORSE_Opening1");
             AddToQueue("P07_MORSE_Opening2");
             print("STORY morse code starting");
@@ -1138,11 +1483,16 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P07_MORSE_Opening;
             dialogueManagerScript.clicked = false;
             dialogueManagerScript.newDialogue = true;
+            // SoundEffectManagerScript.Instance.PlaySoundFXClip(ContinuedStaticNoise, transform, 0.7f);
             return;
         }
         dialogueManagerScript.clicked = false;
     }
 
+    public AudioClip OpeningStaticNoise;
+    public AudioClip ContinuedStaticNoise;
+    public AudioClip SXDBKnoise;
+    private bool P07morseSetUpBool = false;
 
     public GameObject morseCodeCanvas; 
     public MorseCodeScript morseCode = MorseCodeScript.Instance;
@@ -1151,6 +1501,11 @@ public class DialogueEventManagerScript : MonoBehaviour
     private void P07_MORSE_Opening()
     {
         print($"IN MORSE CODE {morseCode.finished}");
+        if (!P07morseSetUpBool)
+        {
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(SXDBKnoise, transform, 0.7f);
+            P07morseSetUpBool = true;
+        }
         if (dialogueManagerScript.clicked) morseCodeCanvas.SetActive(true);
         // TEMP
         if (morseCode.finished)
@@ -1160,8 +1515,12 @@ public class DialogueEventManagerScript : MonoBehaviour
             morseCodeCanvas.SetActive(false);
             AddToQueue("P07_MORSE_Closing");
             encryptionText.SetActive(true);
-            plainTextBox.text = "UOM ";
-            cipherTextBox.text = P08cipherText;
+            TextBoxManagerScript.Instance.SetCipherText(P08cipherText);
+            TextBoxManagerScript.Instance.AddColourPlainText("UOM ");
+            TextBoxManagerScript.Instance.CentreText();
+            TextBoxManagerScript.Instance.IncrementColourCipherText(4);
+            // plainTextBox.text = "UOM ";
+            // cipherTextBox.text = P08cipherText;
             nextFunction = P08_DECRYPT_Opening;
             dialogueManagerScript.clicked = false;
             dialogueManagerScript.newDialogue = true;
@@ -1209,6 +1568,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             AddToQueue("P08_DECRYPT_Opening1");
             AddToQueue("P08_DECRYPT_Opening2");
             AddToQueue("P08_DECRYPT_Opening3");
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_SetRotorUOM");
             P08DecryptOpeningInt++;
             dialogueManagerScript.clicked = false;
             dialogueManagerScript.cutInDialogue = true;
@@ -1229,24 +1589,42 @@ public class DialogueEventManagerScript : MonoBehaviour
 
         else if (P08DecryptOpeningInt == 3)
         {
+
             enigmaMachine.EnableRotors(false, false, false, false, false, false);
             enigmaMachine.EnableBlackCover(false, true, true, false);
             enigmaMachine.EnableWoodenBox(false, true);
+            enigmaMachine.EnablePlugState(true, true, true);
+            if (virtualCamera.cameraRotorWindow.Priority > virtualCamera.cameraOverall.Priority) return;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_PlugBoard");
             AddToQueue("P08_DECRYPT_SetPlugBoard1");
             AddToQueue("P08_DECRYPT_SetPlugBoard2");
+            virtualCamera.ActivateCameraPlugBoard();
             P08DecryptOpeningInt++;
         }
 
         else if (P08DecryptOpeningInt == 4)
         {
+            if (PlugboardSetProperly('G', 'O'))
+            {
+                GameManagerScript.Instance.LockPlugBoardObjectDictionary('G', 'O', true);
+                enigmaMachine.EnablePlugState(true, true, true);
+            }
+            if (PlugboardSetProperly('T', 'W'))
+            {
+                GameManagerScript.Instance.LockPlugBoardObjectDictionary('T', 'W', true);
+                enigmaMachine.EnablePlugState(true, true, true);    
+            }
+
             if (PlugboardSetProperly('G', 'O') && PlugboardSetProperly('T', 'W'))
             {
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_TypeLetterYZV");
                 AddToQueue("P08_DECRYPT_DecipherRotorSettings1");
                 AddToQueue("P08_DECRYPT_DecipherRotorSettings2");
                 AddToQueue("P08_DECRYPT_DecipherRotorSettings3");
                 P08DecryptOpeningInt++;
                 dialogueManagerScript.clicked = false;
                 dialogueManagerScript.cutInDialogue = true;
+                enigmaMachine.EnablePlugState(false, false, false);    
             }
         }
         
@@ -1256,7 +1634,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             if(!KeyInputManagerScript.Instance.noKeyPressed)
             {
                 P08DecryptOpeningInt++;
-                plainTextBox.text += "M";
+                // plainTextBox.text += "M";
+                AddToPlainText('M', false);
             }
         }
         else if (P08DecryptOpeningInt == 6)
@@ -1273,7 +1652,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             if(!KeyInputManagerScript.Instance.noKeyPressed)
             {
                 P08DecryptOpeningInt++;
-                plainTextBox.text += "A";
+                // plainTextBox.text += "A";
+                AddToPlainText('A', false);
             }
         }
         else if (P08DecryptOpeningInt == 8)
@@ -1290,7 +1670,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             if(!KeyInputManagerScript.Instance.noKeyPressed)
             {
                 P08DecryptOpeningInt++;
-                plainTextBox.text += "N";
+                // plainTextBox.text += "N";
+                AddToPlainText('N', false);
             }
         }
         else if (P08DecryptOpeningInt == 10)
@@ -1303,6 +1684,7 @@ public class DialogueEventManagerScript : MonoBehaviour
         }
         else if (P08DecryptOpeningInt == 11)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_SetRotorMAN");
             AddToQueue("P08_DECRYPT_DecipherRotorSettings4");
             P08DecryptOpeningInt++;
             dialogueManagerScript.clicked = false;
@@ -1338,6 +1720,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             dialogueManagerScript.newDialogue = true;
             dialogueManagerScript.cutInDialogue = false;
             P08currentCipherLetter = P08ShortenedCipherText[P08cipherTextIndex];
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_TypeMessage");
             nextFunction = P08_DECRYPT_DecryptText;
             return;
         }
@@ -1354,6 +1737,7 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     private string P08wrongLetterSentence = "P08_DECRYPT_WrongTypingMistake";
     private int P08wrongLetterSentenceCounter = 1;
+    private string FinishedMessage = "UOM MAN Allied Near Base";
 
 
     private void P08_DECRYPT_DecryptText()
@@ -1374,6 +1758,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             if (!CorrectRotorPosition("III", "I", "V", rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
             enigmaMachine.EnableRotors(false, false, false, false, false, false);
             P08wrongKeyPress = false;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_TypeMessage");
             return;
         }
 
@@ -1383,6 +1768,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P08_DECRYPT_Closing;
             dialogueManagerScript.newDialogue = true;
             dialogueManagerScript.clicked = false;
+            MeldeblockUIScript.Instance.Hide();
             return;
         } 
 
@@ -1391,11 +1777,15 @@ public class DialogueEventManagerScript : MonoBehaviour
         {
             if (P08correct)
             {
+                // Need to change here to get plain text
+                // char newPlainChar = (char)(GameManagerScript.Instance.FindEncryptedText(P08currentCipherLetter.ToString())+'A');
                 AddToPlainText(P08currentCipherLetter);
                 P08cipherTextIndex++;
                 if (P08cipherTextIndex >= P08ShortenedCipherText.Length)
                 {
                     P08finished = true;
+                    TextBoxManagerScript.Instance.SetPlainText("");
+                    TextBoxManagerScript.Instance.AddColourPlainText(FinishedMessage);
                 }
                 rotorLPositionMOVING = GameManagerScript.Instance.ReturnRotor(3).GetComponent<RotorScript>().rotorValue;
                 rotorMPositionMOVING = GameManagerScript.Instance.ReturnRotor(2).GetComponent<RotorScript>().rotorValue;
@@ -1413,6 +1803,7 @@ public class DialogueEventManagerScript : MonoBehaviour
                     P08wrongLetterSentenceCounter = 0;
                 }
                 dialogueManagerScript.cutInDialogue = true;
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P08_DECRYPT_HEADER_SetRotor", "P08_DECRYPT_BODY_WrongLetter");
             }
             P08keyHeldDown = false;
             return;
@@ -1435,22 +1826,32 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     }
 
-    private void AddToPlainText(Char newCipherChar)
+    private void AddToPlainText(Char newCipherChar, bool decode=true)
     {
-        if ((plainTextBox.text.Length - 7) % 6 == 0)
+        if ((TextBoxManagerScript.Instance.plainText.Length - 7) % 6 == 0)
         {
-            plainTextBox.text += " ";
+            // plainTextBox.text += " ";
+            TextBoxManagerScript.Instance.AddColourPlainText(" ");
+            TextBoxManagerScript.Instance.IncrementColourCipherText(1);
         }
-        plainTextBox.text += (char)(GameManagerScript.Instance.FindEncryptedText(newCipherChar.ToString()) + 'A');
+        // plainTextBox.text += (char)(GameManagerScript.Instance.FindEncryptedText(newCipherChar.ToString()) + 'A');
+        if (decode) TextBoxManagerScript.Instance.AddColourPlainText(((char)(GameManagerScript.Instance.FindEncryptedText(newCipherChar.ToString()) + 'A')).ToString());
+        else TextBoxManagerScript.Instance.AddColourPlainText(newCipherChar.ToString());
+        TextBoxManagerScript.Instance.IncrementColourCipherText(1);
     }
 
-    private void AddToCipherText(Char newPlainChar)
+    private void AddToCipherText(Char newPlainChar, bool decode=true)
     {
-        if ((cipherTextBox.text.Length - 7) % 6 == 0)
+        if ((TextBoxManagerScript.Instance.cipherText.Length - 7) % 6 == 0)
         {
             cipherTextBox.text += " ";
+            TextBoxManagerScript.Instance.AddColourCipherText(" ");
+            TextBoxManagerScript.Instance.IncrementColourPlainText(1);
         }
-        cipherTextBox.text += (char)(GameManagerScript.Instance.FindEncryptedText(newPlainChar.ToString()) + 'A');
+        // cipherTextBox.text += (char)(GameManagerScript.Instance.FindEncryptedText(newPlainChar.ToString()) + 'A');
+        if (decode) TextBoxManagerScript.Instance.AddColourCipherText(((char)(GameManagerScript.Instance.FindEncryptedText(newPlainChar.ToString()) + 'A')).ToString());
+        else TextBoxManagerScript.Instance.AddColourPlainText(newPlainChar.ToString());
+        TextBoxManagerScript.Instance.IncrementColourPlainText(1);
     }
 
     private bool P08_DECRYPT_closingFlag = false; 
@@ -1471,6 +1872,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             nextFunction = P09_BROKEN_SettingRotor;
             dialogueManagerScript.newDialogue = true;
             dialogueManagerScript.clicked = false;
+            TextBoxManagerScript.Instance.HideText();
         }
     }
 
@@ -1493,6 +1895,11 @@ public class DialogueEventManagerScript : MonoBehaviour
             // enigmaMachine.EnableBlackCover(false, true, true, false);
             enigmaMachine.EnableBlackCover(false, true, false, false);
             enigmaMachine.EnableWoodenBox(true, false);
+            enigmaMachine.EnableKey(false, false, false, true);
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P09_BROKEN_HEADER_SetRotor", "P09_BROKEN_BODY_SetRotorTOO");
+            TextBoxManagerScript.Instance.SetPlainText("TOO TIL");
+            TextBoxManagerScript.Instance.AddColourCipherText("TOO ");
+            TextBoxManagerScript.Instance.IncrementColourPlainText(4);
         }
         else if (P09_BROKEN_SettingRotorInt == 2)
         {
@@ -1506,12 +1913,15 @@ public class DialogueEventManagerScript : MonoBehaviour
             AddToQueue("P09_BROKEN_RotorSetting2");
             enigmaMachine.EnableSingleKey('T', true, false);
             dialogueManagerScript.cutInDialogue = true;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P09_BROKEN_HEADER_SetRotor", "P09_BROKEN_BODY_TypeLetterTIL");
         }
         // IF for pressing T
         else if (P09_BROKEN_SettingRotorInt == 3)
         {
             if (KeyInputManagerScript.Instance.noKeyPressed) return;
             P09keyAlreadyPressed = true;
+            AddToCipherText('T');
+            
         }
         // If for pressing I
         else if (P09_BROKEN_SettingRotorInt == 4)
@@ -1526,6 +1936,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             }
             if (P09keyAlreadyPressed) return;
             P09keyAlreadyPressed = true;
+            AddToCipherText('I');
             print("IN After PRESS I");
         }
         // If for pressing L
@@ -1543,9 +1954,11 @@ public class DialogueEventManagerScript : MonoBehaviour
             print("IN AFTER PRESS L");
             AddToQueue("P09_BROKEN_RotorSetting3");
             dialogueManagerScript.cutInDialogue = true;
+            AddToCipherText('L');
             rotorLPositionMOVING = 20;
             rotorMPositionMOVING = 9;
             rotorRPositionMOVING = 12;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P09_BROKEN_HEADER_SetRotor", "P09_BROKEN_BODY_SetRotorTIL");
         }
         else if (P09_BROKEN_SettingRotorInt == 6)
         {
@@ -1560,6 +1973,11 @@ public class DialogueEventManagerScript : MonoBehaviour
             enigmaMachine.EnableSingleKey('T', true, false);
             dialogueManagerScript.cutInDialogue = true;
             enigmaMachine.EnableKey(true, true, true, true);
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P09_BROKEN_HEADER_SetRotor", "P09_BROKEN_BODY_EncryptMessage");
+            // TextBoxManagerScript.Instance.SetPlainText("TOO TIL THIRD XPLAT OONXR ETREA TINGX");
+            TextBoxManagerScript.Instance.SetPlainText("TOO TIL 3RD Platoon Retreating.");
+            TextBoxManagerScript.Instance.IncrementColourPlainText(7);
+            // TextBoxManagerScript.Instance.AddColourCipherText("TOO ");
         }
         else if (P09_BROKEN_SettingRotorInt == 7)
         {
@@ -1576,7 +1994,8 @@ public class DialogueEventManagerScript : MonoBehaviour
 
             // TEMP change rotor enables
             // enigmaMachine.EnableRotors(rotorRWrong, rotorMWrong, rotorLWrong, false, false, false); 
-
+            TextBoxManagerScript.Instance.SetPlainText("TOO TIL THIRD XPLAT OONXR ETREA TINGX");
+            TextBoxManagerScript.Instance.IncrementColourPlainText(7);
             enigmaMachine.EnableRotors(rotorMWrong, false, rotorLWrong, false, rotorRWrong, false); 
             // if (!CorrectRotorPosition("III", "II", "I", rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
             if (!CorrectRotorPosition("III", "I", "V", rotorLPositionMOVING, rotorMPositionMOVING, rotorRPositionMOVING)) return;
@@ -1601,7 +2020,6 @@ public class DialogueEventManagerScript : MonoBehaviour
     {
         if (P09_BROKEN_FixLightBulbInt == 1)
         {
-            print("FNERIOSWNFIEROSW");
             // TEMP battery make true and make wooden box moveable
             // enigmaMachine.EnableWoodenBox(true, false);
             enigmaMachine.EnableBlackCover(false, true, false, false);
@@ -1624,15 +2042,18 @@ public class DialogueEventManagerScript : MonoBehaviour
             AddToQueue("P09_BROKEN_BrokenBulb4");
             AddToQueue("P09_BROKEN_BrokenBulb5");
             AddToQueue("P09_BROKEN_BrokenBulb6");
-            enigmaMachine.EnableBlackCover(true, false, false, false);
+            enigmaMachine.EnableBlackCover(true, true, false, false);
             enigmaMachine.EnableKey(true, true, true, true);
             enigmaMachine.EnableBulb(true, true, true, true);
             enigmaMachine.EnableSpareBulb(true);
             enigmaMachine.EnableBin(true);
             dialogueManagerScript.cutInDialogue = true;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P09_BROKEN_HEADER_SetRotor", "P09_BROKEN_BODY_ReplaceBulb");
         }
         else if (P09_BROKEN_FixLightBulbInt == 4)
         {
+            if (virtualCamera.cameraRotorWindow.Priority > virtualCamera.cameraOverall.Priority) enigmaMachine.EnableBlackCover(false, true, false, false);
+            else enigmaMachine.EnableBlackCover(true, true, false, false);
             P09properMethod = P09properMethod || KeyInputManagerScript.Instance.keyHeldDownList.Count >= 2;
             if (!BulbManager.Instance.bulbFixed) return;
             if (LampTestingScript.Instance.numberOfTries > 4)
@@ -1673,13 +2094,6 @@ public class DialogueEventManagerScript : MonoBehaviour
         dialogueManagerScript.clicked = false;
     }
 
-
-//
-// rotorLPositionMOVING = GameManagerScript.Instance.ReturnRotor(3).GetComponent<RotorScript>().rotorValue;
-// rotorMPositionMOVING = GameManagerScript.Instance.ReturnRotor(2).GetComponent<RotorScript>().rotorValue;
-// rotorRPositionMOVING = GameManagerScript.Instance.ReturnRotor(1).GetComponent<RotorScript>().rotorValue;
-
-
     private bool P10KeyPress = false;
     private bool P10WrongKeyPress = false;
     private string P10wrongKey = "P10_ENCRYPT_WrongKey";
@@ -1695,18 +2109,22 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     private void P10_ENCRYPT_EncryptingWordSetUp()
     {
-        plainTextBox.text = "TOO TIL THIRD XPLAT OONXR ETREA TINGX";
-        cipherTextBox.text = "TOO XXX "; 
+        // TextBoxManagerScript.Instance.SetPlainText("TOO TIL THIRD XPLAT OONXR ETREA TINGX");
+        // TextBoxManagerScript.Instance.AddColourCipherText("TOO ");
+        // plainTextBox.text = "TOO TIL THIRD XPLAT OONXR ETREA TINGX";
+        // cipherTextBox.text = "TOO XXX "; 
+        if (!dialogueManagerScript.clicked) return;
         encryptionText.SetActive(true);
 
         // TEMP to interact with keys and power
         enigmaMachine.EnableKey(true, true, true, true);
         // enigmaMachine.EnableBlackCover(false, true, true, false);
-        enigmaMachine.EnableBlackCover(false, true, false, false);
-        // enigmaMachine.EnableWoodenBox(true, true);
-        // rotorLPositionMOVING = 1;
-        // rotorMPositionMOVING = 1;
-        // rotorRPositionMOVING = 1;
+        enigmaMachine.EnableBlackCover(true, false, false, false);
+        AddToQueue("P10_ENCRYPT_Encrypting1");
+        AddToQueue("P10_ENCRYPT_Encrypting2");
+        dialogueManagerScript.cutInDialogue = true;
+        dialogueManagerScript.clicked = false;
+        MeldeblockUIScript.Instance.HideAndShowNewMessage("P10_ENCRYPT_HEADER_ReplaceBulb", "P10_ENCRYPT_BODY_EncryptMessage");
 
         currentFunction = P10_ENCRYPT_EncryptingWord;
         P10_ENCRYPT_EncryptingWord();
@@ -1714,6 +2132,9 @@ public class DialogueEventManagerScript : MonoBehaviour
 
     private void P10_ENCRYPT_EncryptingWord()
     {
+        if (AnimationHandlerScript.Instance.ReturnBlackCoverFlapState()) return;
+        else enigmaMachine.EnableBlackCover(false, true, false, false);
+
         if (KeyInputManagerScript.Instance.noKeyPressed) 
         {
             P10KeyPress = false;
@@ -1732,6 +2153,7 @@ public class DialogueEventManagerScript : MonoBehaviour
                 enigmaMachine.EnableRotors(false, false, false, false, false, false);
                 enigmaMachine.EnableKey(true, true, true, true);
                 P10WrongKeyPress = false;
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P10_ENCRYPT_HEADER_ReplaceBulb", "P10_ENCRYPT_BODY_EncryptMessage");
             }
             
             return;
@@ -1762,6 +2184,7 @@ public class DialogueEventManagerScript : MonoBehaviour
                 nextFunction = P11_EVACUATE;
                 dialogueManagerScript.newDialogue = true;
                 dialogueManagerScript.clicked = false;
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P11_EVACUATE_HEADER_Evacuate", "P11_EVACUATE_BODY_Evacuate");
             }
         }
         else
@@ -1775,6 +2198,8 @@ public class DialogueEventManagerScript : MonoBehaviour
             dialogueManagerScript.cutInDialogue = true;
             dialogueManagerScript.clicked = false;
             P10WrongKeyPress = true;
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P10_ENCRYPT_HEADER_ReplaceBulb", "P10_ENCRYPT_BODY_WrongLetter");
+
         }
         print($"{KeyInputManagerScript.Instance.keyHeldDownList[0]} AND {P10plainText[P10currentIndex]}");
 
@@ -1784,11 +2209,18 @@ public class DialogueEventManagerScript : MonoBehaviour
     private bool P10wrongMethod = false;
     private int P10wrongMethodInt = 1;
     private char P10brokenBulbChar;
+    private bool P10MeldeFlag = false;
     private void P10_ENCRYPT_BrokenBulb()
     {
+        if (!P10MeldeFlag)
+        {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P10_ENCRYPT_HEADER_ReplaceBulb", "P10_ENCRYPT_BODY_ReplaceBulb");
+            P10MeldeFlag = true;
+        }
         // teaching how to do the proper method
         if (P10wrongMethod)
         {
+            print($"ZXCVB {P10wrongMethod}");
             int placeholder = 0;
             // Move forward when lid closed
             if (P10wrongMethodInt == 1)
@@ -1862,6 +2294,7 @@ public class DialogueEventManagerScript : MonoBehaviour
                 AddToQueue("P10_ENCRYPT_FixedBulbSlowly");
                 dialogueManagerScript.cutInDialogue = true;
                 dialogueManagerScript.clicked = false;
+                
             }
             // Move forward when lid is closed and then back to encrypting
             else if (P10wrongMethodInt == 7)
@@ -1877,6 +2310,7 @@ public class DialogueEventManagerScript : MonoBehaviour
             else if (P10wrongMethodInt == 8 && dialogueManagerScript.clicked)
             {
                 AddToQueue("P10_ENCRYPT_FixingRotor");
+                MeldeblockUIScript.Instance.HideAndShowNewMessage("P10_ENCRYPT_HEADER_ReplaceBulb", "P10_ENCRYPT_BODY_RollRotorBack");
                 dialogueManagerScript.cutInDialogue = true;
                 print($"PRINTING UPDATING CURRENT FUNCTION {placeholder}");
                 currentFunction = P10_ENCRYPT_EncryptingWord;
@@ -1942,7 +2376,7 @@ public class DialogueEventManagerScript : MonoBehaviour
     private bool P11Setup = false;
     private bool evacuatePressed = false;
 
-    private RotorSwappingControllerScript rotorSwappingScript = RotorSwappingControllerScript.Instance;
+    // private RotorSwappingControllerScript rotorSwappingScript = RotorSwappingControllerScript.Instance;
     public bool rotorShuffled = false;
     private bool pinkSheetdissolved = false;
     private bool plugBoardUnplugged = false;
@@ -1958,35 +2392,43 @@ public class DialogueEventManagerScript : MonoBehaviour
             enigmaMachine.EnableBlackCover(true, true, true, false);
             enigmaMachine.EnableRotors(true, true, true, true, true, true);
             enigmaMachine.EnableKeySheet(true);
+            // COMMENT
+            GameManagerScript.Instance.RemoveAllLockPlugBoardObjectDictionary();
+            enigmaMachine.EnablePlugState(true, true, true);
 
-            rotorSwappingScript.rotorShuffled = false;
+            RotorSwappingControllerScript.Instance.rotorShuffled = false;
             P11Setup = true;
+            // MeldeblockUIScript.Instance.HideAndShowNewMessage("P11_EVACUATE_HEADER_Evacuate", "P11_EVACUATE_BODY_Evacuate");
         }
 
         if (!evacuatePressed) return;
         evacuatePressed = false;
         print("GETTING ROTOR SHUFFLING");
-        rotorShuffled = rotorSwappingScript.rotorShuffled;
-        print($"AFTER GETTING ROTOR SHUFFLING: {rotorSwappingScript.rotorShuffled} AND {rotorShuffled}");
+        rotorShuffled = RotorSwappingControllerScript.Instance.rotorShuffled;
+        print($"AFTER GETTING ROTOR SHUFFLING: {RotorSwappingControllerScript.Instance.rotorShuffled} AND {rotorShuffled}");
         plugBoardUnplugged = GameManagerScript.Instance.PlugBoardUnplugged();
 
         if (!rotorShuffled || !plugBoardUnplugged || GameManagerScript.Instance.powerOn)
         {
+            MeldeblockUIScript.Instance.HideAndShowNewMessage("P11_EVACUATE_HEADER_Evacuate", "P11_EVACUATE_BODY_Mistakes");
             badEnd = true;
             AddToQueue("P11_EVACUATE_Overall1");
             AddToQueue("P11_EVACUATE_Overall2");
             if (!rotorShuffled)
             {
                 AddToQueue("P11_EVACUATE_RotorShuffle");
+                MeldeblockUIScript.Instance.ShowMessageCSV("SKIP", "P11_EVACUATE_BODY_RotorShuffle", true);
             }
             if (!plugBoardUnplugged)
             {
                 AddToQueue("P11_EVACUATE_PlugBoard1");
                 AddToQueue("P11_EVACUATE_PlugBoard1");
+                MeldeblockUIScript.Instance.ShowMessageCSV("SKIP", "P11_EVACUATE_BODY_PlugBoard", true);
             }
             if (GameManagerScript.Instance.powerOn)
             {
                 AddToQueue("P11_EVACUATE_Power");
+                MeldeblockUIScript.Instance.ShowMessageCSV("SKIP", "P11_EVACUATE_BODY_PowerOff", true);
             }
 
             dialogueManagerScript.cutInDialogue = true;

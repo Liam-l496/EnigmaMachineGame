@@ -49,6 +49,9 @@ public class PlayerPickUpScript : MonoBehaviour
     public bool wrongObjectClicked = false;
     public bool skipUpdate = false;
 
+    [Header("Sound Effects")]
+    public AudioClip pickingUpSound;
+
 
     private void Awake()
     {
@@ -158,6 +161,7 @@ public class PlayerPickUpScript : MonoBehaviour
             maxDistance = heldObject.maxDistance;
 
             wrongObjectClicked = false;
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(pickingUpSound, transform, 1f);
         }
 
     public void PutDownObject()
@@ -175,6 +179,7 @@ public class PlayerPickUpScript : MonoBehaviour
         heldObject = null;
         inAnimation = true;
         wrongObjectClicked = false;
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(pickingUpSound, transform, 1f);
     }
 
     // public void RotateObject()

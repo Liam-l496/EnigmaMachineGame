@@ -41,6 +41,7 @@ public class RotorInteractScript: MonoBehaviour
     [Header("Animation")]
     public bool inAnimationLeft = false;
     public bool inAnimationRight = false;
+    public bool justFinishedAnimation = false;
 
     private Vector3 endPositionLeft;
     private Vector3 endPositionRight;
@@ -59,6 +60,14 @@ public class RotorInteractScript: MonoBehaviour
     private float maxDragDistance = 5f;
     private bool clickPermitted = false;
 
+    [Header("Rotor Sounds")]
+    public AudioClip rotorOpeningSound;
+    public AudioClip rotorClosingSound;
+
+    [Header("Cable Assigner")]
+    private RotorCableAssignerScript cableAssigner;
+    
+
     [Header("Story mode variables")]
     public bool StoryModeLock = false;
 
@@ -76,6 +85,8 @@ public class RotorInteractScript: MonoBehaviour
         
         colliderInnerTube = innerTube.GetComponent<CapsuleCollider>();
         interactable = GetComponent<Interactable>();
+
+        cableAssigner = GetComponent<RotorCableAssignerScript>();
     }
 
     void Start()
@@ -93,10 +104,21 @@ public class RotorInteractScript: MonoBehaviour
             SetPosition();
             if (inAnimationLeft) inAnimationLeft = Animation(transformLeft, endPositionLeft, currentVelocityLeft);
             if (inAnimationRight) inAnimationRight = Animation(transformRight, endPositionRight, currentVelocityRight);
+            justFinishedAnimation = !(inAnimationLeft || inAnimationRight);
             return;
+        }
+        if (justFinishedAnimation)
+        {
+            if (!open)
+            {
+                cableAssigner.ChangeAllRopesEnabled(false);
+            }
+            justFinishedAnimation = false;
         }
 
         if (!interactable.isSelected || StoryModeLock) return;
+
+        print($"OPENING ROTOR: {interactable.isSelected}");
 
         if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
         {
@@ -147,7 +169,7 @@ public class RotorInteractScript: MonoBehaviour
             colliderInnerTube.enabled = true;
             colliderOriginal.enabled = false;
             colliderSwapping.enabled = false;
-            cables.SetActive(true);
+            // cables.SetActive(true);
         }
         else if (interactable.runEndingScript)
         {
@@ -161,7 +183,7 @@ public class RotorInteractScript: MonoBehaviour
             colliderInnerTube.enabled = false;
             colliderOriginal.enabled = true;
             // colliderSwapping.enabled = true;
-            cables.SetActive(false);
+            // cables.SetActive(false);
         }
     }
 
@@ -195,6 +217,7 @@ public class RotorInteractScript: MonoBehaviour
             transform.position = endPosition;
 
             currentVelocity = Vector3.zero;
+            justFinishedAnimation = true;
 
             return false;
         }
@@ -207,6 +230,15 @@ public class RotorInteractScript: MonoBehaviour
         SetPosition();
         inAnimationLeft = true;
         inAnimationRight = true;
+        if (open)
+        {
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(rotorOpeningSound, transform, 1f);
+            cableAssigner.ChangeAllRopesEnabled(true);
+        }
+        else
+        {
+            SoundEffectManagerScript.Instance.PlaySoundFXClip(rotorClosingSound, transform, 1f);
+        }
     }
 
     public bool InAnimation()

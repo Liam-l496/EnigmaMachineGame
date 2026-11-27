@@ -116,6 +116,7 @@ public class KeyInputManagerScript : MonoBehaviour
         {
             print($"BROKEN BULB INDEX: {charInt}");
             GameManagerScript.Instance.BreakBulb(keyToBulbDictionary[charInt]);
+            BulbManager.Instance.bulbFixed = false;
             brokenBulbIndex = keyToBulbDictionary[charInt];
             breakNextBulb = false;
         }

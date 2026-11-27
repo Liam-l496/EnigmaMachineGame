@@ -221,6 +221,7 @@ public class Interactable : MonoBehaviour
     public void Interact()
     {
         onInteraction.Invoke();
+        print("INTERACTED WITH OBJECT");
         isSelected = true;
     }
 

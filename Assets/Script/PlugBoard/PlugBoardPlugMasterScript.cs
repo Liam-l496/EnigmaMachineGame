@@ -20,6 +20,10 @@ public class PlugBoardPlugMasterScript : MonoBehaviour
     [Header("Rope")]
     public RopeElectricityWire rope; 
 
+    [Header("Story Mode Variable")]
+    public bool storyModeLock = false;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -30,9 +34,22 @@ public class PlugBoardPlugMasterScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (plug1.plugBoardChar != ' ' && plug2.plugBoardChar != ' ' && !setPlugBoard)
-        {
+        if ((plug1.plugBoardChar != ' ' && plug1.plugBoardChar != '\0' && plug1.plugBoardChar != '\\') && 
+            (plug2.plugBoardChar != ' ' && plug2.plugBoardChar != '\0' && plug2.plugBoardChar != '\\') && 
+            !setPlugBoard)
+            {
+
+bool cond1 = plug1.plugBoardChar != ' ' || plug1.plugBoardChar != '\0';
+bool cond2 = plug2.plugBoardChar != ' ' || plug2.plugBoardChar != '\0';
+bool fullResult = cond1 && cond2 && !setPlugBoard;
+
+Debug.Log($"plug1.plugBoardChar: '{plug1.plugBoardChar}' (ASCII {(int)plug1.plugBoardChar}) | " +
+          $"plug2.plugBoardChar: '{plug2.plugBoardChar}' (ASCII {(int)plug2.plugBoardChar}) | " +
+          $"setPlugBoard: {setPlugBoard} | " +
+          $"cond1: {cond1} && cond2: {cond2} && !setPlugBoard: {!setPlugBoard} => Result: {fullResult}");
+
             GameManagerScript.Instance.SetPlugBoard(plug1.plugBoardChar, plug2.plugBoardChar);
+            print($"{plug1.plugBoardChar}, {plug2.plugBoardChar}, {this}");
             GameManagerScript.Instance.SetPlugBoardObjectDictionary(plug1.plugBoardChar, plug2.plugBoardChar, this);
             setPlugBoard = true;
             plug1Char = plug1.plugBoardChar;
@@ -82,5 +99,17 @@ public class PlugBoardPlugMasterScript : MonoBehaviour
     public bool ElectricityOff()
     {
         return rope.IsOff;
+    }
+
+    public void UpdatePlugInteractable(bool interactableState)
+    {
+        bool newState = interactableState && !storyModeLock;
+        print($"NEW STATE: {newState}");
+        plug1.interactable.enabled = newState;
+        plug1.boxCollider1.enabled = newState;
+        plug1.boxCollider2.enabled = newState;
+        plug2.interactable.enabled = newState;
+        plug2.boxCollider1.enabled = newState;
+        plug2.boxCollider2.enabled = newState;
     }
 }

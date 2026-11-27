@@ -25,6 +25,10 @@ public class PlugBoardPlugSocketScript : MonoBehaviour
     private Animator animatorPlugSocket;
     private int isPluggedHash;
 
+    [Header("Sound Effects")]
+    public AudioClip plugInSoundEffect;
+    public AudioClip plugOutSoundEffect;
+
     // --------------------------------------------------
     // SOCKET REGISTRY
     // --------------------------------------------------
@@ -239,6 +243,7 @@ public class PlugBoardPlugSocketScript : MonoBehaviour
 
         // Update the plug's information.
         plug.SetPlugBoard(this, plugBoardText);
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(plugInSoundEffect, transform, 1f);
 
         DisableOutline();
 
@@ -265,6 +270,7 @@ public class PlugBoardPlugSocketScript : MonoBehaviour
         DisableOutline();
 
         oldPlug.SetPlugBoard(null, ' ');
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(plugOutSoundEffect, transform, 1f);
 
         if (animate)
         {

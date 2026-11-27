@@ -49,7 +49,7 @@ public class RotorMasterScript : MonoBehaviour
         rotorCableAssignerScript = GetComponent<RotorCableAssignerScript>();
         // = GetComponent<>();
         print("DISABLING ");
-        DisableCables();
+        // DisableCables();
         print("DISABLED");
         
         rotorNameText.enabled = false;
@@ -72,6 +72,19 @@ public class RotorMasterScript : MonoBehaviour
             RotorAnimation(endPosition);
             return;
         }
+    }
+
+    public void SelectRotor()
+    {
+        print("IS SELECTED");
+        IsSelected = true;
+        interactable.isSelected = true;
+    }
+
+    public void DeselectRotor()
+    {
+        IsSelected = false;
+        interactable.isSelected = false;
     }
 
     /// <summary>
@@ -149,13 +162,14 @@ public class RotorMasterScript : MonoBehaviour
         if (flapUp)
         {
             interactable.UpdateCanPickUp(true);
-            rotorScript.enabled = true;
+            // rotorScript.enabled = true;
         }
         else
         {
             interactable.UpdateCanPickUp(false);
-            rotorScript.enabled = false;
+            // rotorScript.enabled = false;
         }
+        UpdateReflectorHoldingState(ReflectorHolding);
     }
 
     public void UpdateReflectorHoldingState(bool reflectorHolding)
@@ -170,7 +184,6 @@ public class RotorMasterScript : MonoBehaviour
             rotorSwappingScript.RotorSwappingAnimationState(reflectorHolding);
             rotorNameText.enabled = true;
             rotorScript.enabled = false;
-
         }
         else
         {
@@ -189,11 +202,13 @@ public class RotorMasterScript : MonoBehaviour
         if (windowFlapUp)
         {
             rotorScript.enabled = true;
+            rotorInteractScript.enabled = false;
             interactable.UpdateCanPickUp(false);
         }
         else
         {
             rotorScript.enabled = false;
+            rotorInteractScript.enabled = true;
         }
     }
 
