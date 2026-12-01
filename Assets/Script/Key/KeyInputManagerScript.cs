@@ -24,6 +24,11 @@ public class KeyInputManagerScript : MonoBehaviour
     public Dictionary<int, int> keyToBulbDictionary = new Dictionary<int, int>(); 
     public bool noKeyPressed = true;
 
+    
+    [Header("Sound")]
+    [SerializeField] AudioClip pressingSound;
+    [SerializeField] AudioClip releasingSound;
+
     [Header("Story Mode Variables")]
     public bool pauseWire = false;
     public bool breakNextBulb = false;
@@ -99,6 +104,8 @@ public class KeyInputManagerScript : MonoBehaviour
         print($"ADDED CHARACTER  = {charInt}");
         keyHeldDownList.Add(charInt);
         noKeyPressed = false;
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(pressingSound, transform, 1f);
+
         if (!GameManagerScript.Instance.powerOn) {
             print("POWER NOT ON");
             return;
@@ -140,6 +147,8 @@ public class KeyInputManagerScript : MonoBehaviour
         {
             noKeyPressed = true;
         }
+
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(releasingSound, transform, 1f);
 
         if (!GameManagerScript.Instance.powerOn) return;
 

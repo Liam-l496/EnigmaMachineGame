@@ -54,7 +54,23 @@ public class SoundEffectManagerScript : MonoBehaviour
 
         Destroy(audioSource.gameObject, clipLength);
     }
+    
+    public void PlaySoundFXClip(AudioClip[] audioClipArray, Transform spawnTransform, float volume)
+    {
+        int randomIndex = Random.Range(0, audioClipArray.Length);
 
+        AudioClip audioClip = audioClipArray[randomIndex];
+
+        AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
+        audioSource.clip = audioClip;
+        audioSource.volume = volume;
+
+        audioSource.Play();
+
+        float clipLength = audioSource.clip.length;
+
+        Destroy(audioSource.gameObject, clipLength);
+}
     public AudioSource PlayLoopingClip(AudioClip audioClip, float volume, bool stopExistingLoops = true)
     {
         if (stopExistingLoops)

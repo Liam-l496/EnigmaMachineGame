@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -25,6 +26,9 @@ public class DialogueManagerScript : MonoBehaviour
 
     public Queue<string> dialogueQueue = new Queue<string>(); 
 
+    [Header("Sound")]
+    public AudioClip[] ManDialogueArray;
+    public float volume = 0.5f;
 
     void Start()
     {
@@ -103,6 +107,17 @@ public class DialogueManagerScript : MonoBehaviour
             yield break;
         }
 
+        if (currentDialogueKey == "HIDE")
+        {
+            dialogueTextScript.HideDialogueBox();
+            yield break;
+        }
+
+        if (dialogueTextScript.hidden)
+        {
+            dialogueTextScript.ShowDialogueBox();
+        }
+
         // Retrieve the translated text using the current Locale.
         var handle = LocalizationSettings.StringDatabase
             .GetLocalizedStringAsync("Dialogue", currentDialogueKey);
@@ -110,6 +125,8 @@ public class DialogueManagerScript : MonoBehaviour
         yield return handle;
 
         currentDialogueString = handle.Result;
+
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(ManDialogueArray, transform, volume);
 
         UpdateText(handle.Result);
     }
@@ -142,6 +159,18 @@ public class DialogueManagerScript : MonoBehaviour
             yield break;
         }
 
+        if (currentDialogueKey == "HIDE")
+        {
+            dialogueTextScript.HideDialogueBox();
+            yield break;
+        }
+
+        if (dialogueTextScript.hidden)
+        {
+            dialogueTextScript.ShowDialogueBox();
+        }
+
+
         // Retrieve the translated text using the current Locale.
         var handle = LocalizationSettings.StringDatabase
             .GetLocalizedStringAsync("Dialogue", currentDialogueKey);
@@ -151,6 +180,8 @@ public class DialogueManagerScript : MonoBehaviour
         currentDialogueString = handle.Result;
 
         Debug.Log("Playing dialogue: " + currentDialogueKey);
+
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(ManDialogueArray, transform, volume);
 
         UpdateText(handle.Result);
     }

@@ -64,7 +64,7 @@ public class KeyScript : MonoBehaviour
             if (!pressing)
             {
                 KeyInputManagerScript.Instance.KeyPress(keyPress);
-                SoundEffectManagerScript.Instance.PlaySoundFXClip(pressingSound, transform, 1f);
+                // SoundEffectManagerScript.Instance.PlaySoundFXClip(pressingSound, transform, 1f);
             }
             pressing = true;
         }
@@ -73,7 +73,7 @@ public class KeyScript : MonoBehaviour
             if (storyModeHeldDownLock) return;
             Releasing();
             KeyInputManagerScript.Instance.KeyRelease(keyPress);
-            SoundEffectManagerScript.Instance.PlaySoundFXClip(releasingSound, transform, 1f);
+            // SoundEffectManagerScript.Instance.PlaySoundFXClip(releasingSound, transform, 1f);
             pressing = false;
         }
         

@@ -125,7 +125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 390819414700032
-    m_Localized: Wonder why these cogs are for? Look from behind.
+    m_Localized: Move to the rotors. We're going behind.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974720
@@ -137,7 +137,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974722
-    m_Localized: I'm feeling generous. Let me highlight it for you.
+    m_Localized: I'm feeling generous. Highlighting it will make it easier to explain.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974723
@@ -145,7 +145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974724
-    m_Localized: And the bigger rod at the top?
+    m_Localized: And the bigger rod next to it?
     m_Metadata:
       m_Items: []
   - m_Id: 421538123902976
@@ -368,26 +368,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511047
-    m_Localized: Bottom plate connects to the battery, middle connects to the plugboard
-      and top for the bulb.
+    m_Localized: Let me separate them out a bit. I'm sure you'll need it.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511048
-    m_Localized: Notice how the middle and top plates are touching each other?
+    m_Localized: The bottom plate connects to the battery.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511049
-    m_Localized: Pay attention. They'll be in action any minute now.
+    m_Localized: The middle plate connects to the plugboard.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511050
-    m_Localized: Hold A down. Just this once, I'll permit the battery drain so your
-      thick skull can follow the current.
+    m_Localized: Finally, the top plate connects to the bulb.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511051
-    m_Localized: The middle plate is pushed down. Now quick. The battery's not going
-      to wait for us.
+    m_Localized: Now come to the front.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511052
@@ -522,7 +519,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1166645122985984
-    m_Localized: You'll be encrypting a message to Hitler now. No mistakes allowed.
+    m_Localized: You'll be encrypting a message to the Commander now. No mistakes
+      allowed.
     m_Metadata:
       m_Items: []
   - m_Id: 1166645122985985
@@ -596,17 +594,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651201
-    m_Localized: You see UOM? That's the sender's three letter message.
+    m_Localized: Incoming messages include more than the actual message. It secretly
+      encodes the rotor position.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651202
-    m_Localized: Incoming messages include more than the message. It secretly encodes
-      the rotor position.
+    m_Localized: We need the secret rotor positions to decrypt and read the message.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651203
-    m_Localized: You've already set up the rotor settings. Dial the sender's three
-      letter message key into the window.
+    m_Localized: 'Messages are split into 2 parts: Preamble and Message.'
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651204
@@ -615,22 +612,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651205
-    m_Localized: The next three digits you ask? That's the indicator. The actual
-      encrypted rotor positions.
+    m_Localized: Look at the next three digits.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651206
-    m_Localized: Only decipherable by knowing both the rotor combination and the
-      message.
+    m_Localized: The YZV are the indicator. It's the encrypted message key.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651207
-    m_Localized: Type in YZV. The rotor positions will come to light. Remember what
-      lights up.
+    m_Localized: Only decipherable by knowing both the rotor combination and the
+      initial rotor position.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651208
-    m_Localized: The three letters that just appeared are the real rotor positions.
+    m_Localized: Decoding it will reveal the actual encrypted rotor positions.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651209
@@ -794,28 +789,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595338
-    m_Localized: Why aren't you reading the lamp?
+    m_Localized: What are you lazing around for?
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595339
-    m_Localized: Darkness? A bulb blew? Don't just sit there!
+    m_Localized: Why aren't you reading the lamp?
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595340
-    m_Localized: Lift the lid and start replacing.
+    m_Localized: Darkness? A bulb blew? Don't just sit there!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595341
-    m_Localized: If you're in doubt, shove the bulb in the right hole. It'll test
-      the bulb.
+    m_Localized: Lift the lid and look inside. Start replacing immediately.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595342
-    m_Localized: Spare bulbs are on the right. I have to alert the garrison.
+    m_Localized: One of the 26 bulbs busted. We can't be wasting time.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595343
-    m_Localized: Have the board working before I get back, or I'll leave you behind.
+    m_Localized: If you're in doubt, shove the bulb in the right hole.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595344
@@ -948,7 +942,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2551395305811968
-    m_Localized: You found it. Replace Bulb N.
+    m_Localized: You found it. Replace Bulb O.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086656
@@ -1189,32 +1183,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619202
-    m_Localized: Did you notice anything wrong with the middle rotor?
+    m_Localized: Now focus on the middle rotor.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619204
-    m_Localized: It doesn't move. It only steps when that ring notch aligns.
+    m_Localized: See if you notice anything strange when the key is pressed.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619205
-    m_Localized: Still don't understand?
+    m_Localized: You see it?
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619206
-    m_Localized: Zoom into the notch. Logic seems too hard for you.
+    m_Localized: Oh I just remembered. You're eyes weren't your strongest feature.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619209
-    m_Localized: Step aside. Let me align the notch correctly.
+    m_Localized: The middle rotor didn't spin like the first rotor did.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619210
-    m_Localized: Now keep an eye on the middle rotor.
+    m_Localized: It's because of the notch isn't aligned properly.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619211
-    m_Localized: The middle wheel only rotates once after the right rotor makes a
-      complete turn
+    m_Localized: Still don't understand?
     m_Metadata:
       m_Items: []
   - m_Id: 4005948942180352
@@ -1226,7 +1219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4141025184608256
-    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
+    m_Localized: Quick. We've nearly got the real message key.
     m_Metadata:
       m_Items: []
   - m_Id: 4141025201385472
@@ -1239,6 +1232,247 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4141025205579777
     m_Localized: 'Do Not Leave Evidence:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721344
+    m_Localized: The keys you press starts a chain of reaction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721345
+    m_Localized: Move to the left side. This is where it starts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721346
+    m_Localized: I understand how much of a <i>dummkofp</i> you are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721347
+    m_Localized: Let me simplify this.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721348
+    m_Localized: Should be adequate for you. Now for the explanation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721349
+    m_Localized: Every  <i>new</i> key press pushes the actuator bar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721350
+    m_Localized: Actuator Bar? It's the bottom metal plate. Do I need to highlight
+      it for you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721351
+    m_Localized: Enough with the questions. Don't interrupt my explanation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721352
+    m_Localized: Now Hold A. Watch as the key pushes the actuator bar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721353
+    m_Localized: Do you understand the importance of <i>new<i>? Try holding Q as
+      well.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721354
+    m_Localized: You see? Since the actuator bar is already held down by the key
+      A, it didn't move down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4482791217721355
+    m_Localized: Let go of the keys. We're zooming into the rotors.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4488161017360384
+    m_Localized: Use all your brain to figure out what's going on with the rotor.
+      Let me hold down A and Q.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4488161017360385
+    m_Localized: The rotors only turn for a <i>new</i> key press. So only the first
+      key press matters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4492188924932096
+    m_Localized: Enough explanation of the actuator bar. We have a long way to go.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298506
+    m_Localized: Zoom into the notch. Logic seems too hard for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298507
+    m_Localized: Step aside. Let me align the notch correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298508
+    m_Localized: Now keep an eye on the pawl for the middle rotor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298509
+    m_Localized: The middle wheel only rotates once after the first rotor makes a
+      complete turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298510
+    m_Localized: So that means the rotor spins once every 26 clicks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298511
+    m_Localized: The third rotor has the least movement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4844346632298512
+    m_Localized: By the same logic, the third rotor only spins once when the middle
+      rotor makes a complete loop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5058221663313930
+    m_Localized: That means the third rotor only spins once every 676 key presses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5168520034770965
+    m_Localized: Notice how the middle and top plates are touching each other?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5168520034770966
+    m_Localized: Pay attention. They'll be in action any minute now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5168520034770967
+    m_Localized: Hold A down. Just this once, I'll permit the battery drain so your
+      thick skull can follow the current.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5168520034770968
+    m_Localized: The middle plate is pushed down. Now quick. The battery's not going
+      to wait for us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5219785255149583
+    m_Localized: ALLIES? What could they be talking about.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5219785255149584
+    m_Localized: Maybe they're retreating. Afraid of us Germans.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5219785255149585
+    m_Localized: They never stood a chance against us anyways.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5219785255149587
+    m_Localized: NEARING? What are the chances.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5219785255149588
+    m_Localized: Finish decoding. I need the full context.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145664
+    m_Localized: You see UOM YZV? That's the Preamble.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145665
+    m_Localized: Open the rotor window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145666
+    m_Localized: Have you ever considered why the rotors have the numbers between
+      01 to 26?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145667
+    m_Localized: Each number corresponds to each alphabet, in chronological order.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145668
+    m_Localized: The UOM tells the initial rotor position. Dial the sender's three
+      letter message key into the rotor window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145676
+    m_Localized: Type in YZV. The rotor positions will come to light. Remember what
+      lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145677
+    m_Localized: The left most rotor is set to M. We'll set it to 13.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145678
+    m_Localized: It's faster me telling you the number instead of you figuring it
+      out yourself. Now get the other two positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145679
+    m_Localized: A is 01 and N is 14.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145680
+    m_Localized: The three letters that just appeared are the real rotor positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444781244145681
+    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707334
+    m_Localized: Did you notice anything wrong with the middle rotor?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707336
+    m_Localized: It doesn't move. It only steps when that ring notch aligns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707337
+    m_Localized: Still don't understand?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707338
+    m_Localized: Zoom into the notch. Logic seems too hard for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707341
+    m_Localized: Step aside. Let me align the notch correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654324707342
+    m_Localized: Now keep an eye on the middle rotor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654333095936
+    m_Localized: The middle wheel only rotates once after the right rotor makes a
+      complete turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654333095941
+    m_Localized: Bottom plate connects to the battery, middle connects to the plugboard
+      and top for the bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654354067470
+    m_Localized: Test it out and find the busted one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654354067471
+    m_Localized: Once you've found it, get rid of it. Throw it in the bin so we don't
+      mix it with the new bulbs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654354067472
+    m_Localized: Then replace broken bulb with a new spare bulb. Or else, nothing
+      will light up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654354067473
+    m_Localized: Spare bulbs are on the right. I have to alert the garrison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5475654354067474
+    m_Localized: Have the board working before I get back, or I'll leave you behind.
     m_Metadata:
       m_Items: []
   references:

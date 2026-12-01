@@ -28,7 +28,7 @@ public class RotorScript : MonoBehaviour
     private float highestYCoordinate;
     private Vector2 startMousePosition;
     private bool isDragging = false;
-    private bool correctingAngle = false;
+    public bool correctingAngle = false;
 
     public Transform[] numberLocationArray;
 

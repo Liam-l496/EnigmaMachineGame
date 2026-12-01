@@ -55,74 +55,60 @@ public class ObjectFadeManager : MonoBehaviour
     }
 
     private void StartFade(GameObject obj, float targetAlpha, float duration)
-{
-    // Stop any existing fade on this object
-    if (activeFades.ContainsKey(obj))
     {
-        StopCoroutine(activeFades[obj]);
-        activeFades.Remove(obj);
-    }
-
-    // Get ALL materials across all renderers and remember original alpha values
-    if (!objectMaterials.ContainsKey(obj))
-    {
-        // Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>(true);
-        List<Material> materialList = new List<Material>();
-
-        foreach (Renderer rend in renderers)
+        // Stop any existing fade on this object
+        if (activeFades.ContainsKey(obj))
         {
-            // .materials (plural) instantiates and returns all material slots on this renderer
-            Material[] rendMaterials = rend.materials;
+            StopCoroutine(activeFades[obj]);
+            activeFades.Remove(obj);
+        }
 
-            for (int i = 0; i < rendMaterials.Length; i++)
+        // Get and cache materials only once
+        if (!objectMaterials.ContainsKey(obj))
+        {
+            Renderer[] renderers = obj.GetComponentsInChildren<Renderer>(true);
+            List<Material> materialList = new List<Material>();
+
+            foreach (Renderer rend in renderers)
             {
-
                 if (ShouldExclude(rend, obj.transform))
-                {
                     continue;
+
+                Material[] rendMaterials = rend.materials;
+
+                foreach (Material mat in rendMaterials)
+                {
+                    materialList.Add(mat);
                 }
-                Material mat = rendMaterials[i];
-
-                // Configure URP/Lit for proper alpha transparency
-                mat.SetFloat("_Surface", 1);
-                mat.SetFloat("_Blend", 0);
-
-                mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-
-                mat.SetFloat("_ZWrite", 0);
-
-                mat.SetOverrideTag("RenderType", "Transparent");
-
-                mat.renderQueue = 3000;
-
-                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                mat.DisableKeyword("_ALPHATEST_ON");
-                mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-
-                materialList.Add(mat);
             }
+
+            Material[] materials = materialList.ToArray();
+            float[] alphas = new float[materials.Length];
+
+            for (int i = 0; i < materials.Length; i++)
+            {
+                alphas[i] = materials[i].GetColor("_BaseColor").a;
+            }
+
+            objectMaterials[obj] = materials;
+            originalAlphas[obj] = alphas;
         }
 
-        Material[] materials = materialList.ToArray();
-        float[] alphas = new float[materials.Length];
+        // ALWAYS restore transparent rendering before starting a fade
+        Material[] cachedMaterials = objectMaterials[obj];
 
-        for (int i = 0; i < materials.Length; i++)
+        foreach (Material mat in cachedMaterials)
         {
-            // alphas[i] = materials[i].color.a;
-            alphas[i] = materials[i].GetColor("_BaseColor").a;
+            SetMaterialTransparent(mat);
         }
 
-        objectMaterials[obj] = materials;
-        originalAlphas[obj] = alphas;
+        // Start the new fade
+        activeFades[obj] = StartCoroutine(
+            FadeCoroutine(obj, targetAlpha, duration)
+        );
     }
 
-    activeFades[obj] = StartCoroutine(
-        FadeCoroutine(obj, targetAlpha, duration)
-    );
-}
-
+    
     private IEnumerator FadeCoroutine(GameObject obj, float targetAlpha, float duration)
     {
         Material[] materials = objectMaterials[obj];
@@ -132,7 +118,7 @@ public class ObjectFadeManager : MonoBehaviour
 
         for (int i = 0; i < materials.Length; i++)
         {
-            startingAlphas[i] = materials[i].color.a;
+            startingAlphas[i] = materials[i].GetColor("_BaseColor").a;
         }
 
         float elapsed = 0f;
@@ -165,6 +151,56 @@ public class ObjectFadeManager : MonoBehaviour
             materials[i].SetColor("_BaseColor", colour);
         }
 
+        // Only restore opaque rendering AFTER the fade-in has completed
+        if (targetAlpha >= 1f)
+        {
+            for (int i = 0; i < materials.Length; i++)
+            {
+                SetMaterialOpaque(materials[i]);
+            }
+        }
+
         activeFades.Remove(obj);
     }
+
+
+    private void SetMaterialOpaque(Material mat)
+    {
+        // Restore URP/Lit opaque rendering
+        mat.SetFloat("_Surface", 0);
+        mat.SetFloat("_Blend", 0);
+
+        mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.One);
+        mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.Zero);
+
+        mat.SetFloat("_ZWrite", 1);
+
+        mat.SetOverrideTag("RenderType", "Opaque");
+
+        mat.renderQueue = -1;
+
+        mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.DisableKeyword("_ALPHATEST_ON");
+        mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+    }
+
+    private void SetMaterialTransparent(Material mat)
+    {
+        mat.SetFloat("_Surface", 1);
+        mat.SetFloat("_Blend", 0);
+
+        mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+
+        mat.SetFloat("_ZWrite", 0);
+
+        mat.SetOverrideTag("RenderType", "Transparent");
+
+        mat.renderQueue = 3000;
+
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.DisableKeyword("_ALPHATEST_ON");
+        mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+    }
+
 }

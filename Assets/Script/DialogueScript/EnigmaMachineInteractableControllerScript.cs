@@ -140,7 +140,7 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         UpdateObjectState(KeyHolder, keyholder);
     }
 
-    public void UpdateAllRowKey(GameObject rowObject, bool newState)
+    public void UpdateAllRowKey(GameObject rowObject, bool newState, bool enableLock=false)
     {
         foreach (Transform child in rowObject.transform)
         {
@@ -151,8 +151,16 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
             {
                 // Grab the component you want (replace Image with your component type)
                 UpdateObjectState(grandchild.gameObject, newState);
+                child.gameObject.GetComponent<KeyScript>().storyModeHeldDownLock = enableLock;
             }
         }
+    }
+
+    public void UpdateAllKeysHoldDown(bool state, bool holdDownState=true)
+    {
+        UpdateAllRowKey(KeysTop, state, holdDownState);
+        UpdateAllRowKey(KeysMiddle, state, holdDownState);
+        UpdateAllRowKey(KeysBottom, state, holdDownState); 
     }
 
 
