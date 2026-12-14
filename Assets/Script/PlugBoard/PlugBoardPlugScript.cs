@@ -404,6 +404,7 @@ private void Update()
         PlugBoardPlugSocketScript socket,
         char newChar)
     {
+        print($"plug set: {socket} , {newChar}");
         plugSocket = socket;
 
         currentSocket = socket;

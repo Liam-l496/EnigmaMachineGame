@@ -15,8 +15,8 @@ public class TextBoxManagerScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI plainTextBox;
     [SerializeField] TextMeshProUGUI cipherTextBox;
 
-    public int plainTextInt = 0;
-    public int cipherTextInt = 0;
+    private int plainTextInt = 0;
+    private int cipherTextInt = 0;
 
     public string plainText = "";
     public string cipherText = "";
@@ -46,7 +46,6 @@ public class TextBoxManagerScript : MonoBehaviour
     {
         string typedPart;
         string remainingPart;
-
 
         typedPart = plainText.Substring(0, plainTextInt);
         remainingPart = plainText.Substring(plainTextInt);

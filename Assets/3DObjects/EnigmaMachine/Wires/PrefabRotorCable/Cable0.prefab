@@ -236,8 +236,8 @@ MonoBehaviour:
   wireRadius: 0.05
   radialResolution: 8
   segmentsPerRopePoint: 5
-  flowDuration: 2
-  shutdownDuration: 1
+  flowDuration: 1
+  shutdownDuration: 0.5
   frontWidth: 0.02
   trailLength: 1.1
   flowSpeed: 2

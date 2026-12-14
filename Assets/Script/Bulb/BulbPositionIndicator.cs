@@ -40,7 +40,7 @@ public class BulbPositionIndicator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (outlineOn) outline.enabled = true;
+        if (outlineOn && outline) outline.enabled = true;
     }
 
     void LateUpdate()

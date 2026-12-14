@@ -404,6 +404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af975fe205d1540478531e62af5e2882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactableName: NONE
   onInteraction:
     m_PersistentCalls:
       m_Calls: []
@@ -429,9 +430,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fab62370aa4fb2489b50083e6fd9e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: {fileID: 0}
   bulb: {fileID: 8004705468741461013}
   bulbScript: {fileID: 0}
+  bulbPosition: {x: 0, y: 0, z: 0}
+  bulbRotation: {x: 0, y: 0, z: 0, w: 0}
   outlineOn: 0
+  inAnimation: 0
 --- !u!1 &8004705468741461013
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +487,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af975fe205d1540478531e62af5e2882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactableName: bulb
   onInteraction:
     m_PersistentCalls:
       m_Calls:

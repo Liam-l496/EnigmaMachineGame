@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LampTestingScript : MonoBehaviour
@@ -7,11 +8,12 @@ public class LampTestingScript : MonoBehaviour
 
     public static LampTestingScript Instance;
     public Interactable interactable;
-    private BulbScript bulbEquipped;
+    public BulbScript bulbEquipped;
     private bool bulbTurnedOn = false;
 
     [Header("Story Mode Variable")]
     public int numberOfTries = 0;
+    public bool brokenBulbTested = false;
 
     // Start is called before the first frame update
 
@@ -66,6 +68,7 @@ public class LampTestingScript : MonoBehaviour
         PlayerPickUpScript.Instance.UpdateEndPosition(transform);
         bulbEquipped = bulb;
         numberOfTries++;
+        brokenBulbTested = bulb.broken;
     }
 
     public void DeactivateLampTestingScript()

@@ -12,9 +12,13 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
 
     public static EnigmaMachineInteractableControllerScript Instance;
 
+    [SerializeField] SceneDeclutterAnimator declutterAnimator;
+
     [Header("Wooden Box")]
     public GameObject WoodenBoxLid;
     public GameObject WoodenBoxFlap;
+    public GameObject WoodenBoxSideWalls;
+    public GameObject PlugBoardPlate;
 
     [Header("Black Cover")]
     public GameObject BlackCoverFlap;
@@ -50,6 +54,7 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
 
     [Header("Key Sheet")]
     public GameObject KeySheet;
+    public GameObject WaterBucket;
 
     [Header("Bin")]
     public GameObject Bin;
@@ -71,11 +76,10 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-
-
     public void DisableAllInteractable()
     {
         EnableWoodenBox(false, false);
+        EnablePlugBoardPlate(false, false);
         EnableBlackCover(false, false, false, false);
         EnableRotors(false, false, false, false, false, false);
         EnableInsideComponent(false);
@@ -84,24 +88,68 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         EnableBulb(false, false, false, false);
         EnableSpareBulb(false);
         EnableKeySheet(false);
+        EnableWaterBucket(false);
         EnableBin(false);
         EnablePlugState(false, false, false);
     }
 
+    public void EnableAllInteractable()
+    {
+        EnableWoodenBox(true, true);
+        EnablePlugBoardPlate(true, true);
+        EnableBlackCover(true, true, true, true);
+        EnableRotors(true, true, true, true, true, true);
+        EnableInsideComponent(true);
+        // Keys
+        EnableKey(true, true, true, true);
+        EnableBulb(true, true, true, true);
+        EnableSpareBulb(true);
+        EnableKeySheet(true);
+        EnableWaterBucket(true);
+        EnableBin(true);
+        EnablePlugState(true, true, true);
+    }
+
     public void UpdateObjectState(GameObject objectSelected, bool state)
     {
+        // if (!state)
+        // {
+        //     objectSelected.GetComponent<Interactable>().isSelected = false;
+        //     objectSelected.GetComponent<Interactable>().DisableOutline();
+        // }
+        // // if (objectSelected.tag == "A")
+        // // {
+        // //     print("AAAAA window object: " + state + "outline: " + objectSelected.GetComponent<Outline>().enabled);
+        // // }
+        // objectSelected.GetComponent<Interactable>().enabled = state;
+        // objectSelected.GetComponent<BoxCollider>().enabled = state;
         if (!state)
         {
-            objectSelected.GetComponent<Interactable>().isSelected = false;
+            Interactable interactable = objectSelected.GetComponent<Interactable>();
+            interactable.isSelected = false;
+            interactable.DisableOutline();
         }
+
         objectSelected.GetComponent<Interactable>().enabled = state;
-        objectSelected.GetComponent<BoxCollider>().enabled = state;
+
+        foreach (BoxCollider col in objectSelected.GetComponents<BoxCollider>())
+        {
+            col.enabled = state;
+        }
+    
     }
 
     public void EnableWoodenBox(bool lid, bool flap)
     {
         UpdateObjectState(WoodenBoxLid, lid);
         UpdateObjectState(WoodenBoxFlap, flap);
+        print($"UPDATING WOODEN BOX LID STATE {lid}");
+    }
+
+    public void EnablePlugBoardPlate(bool sideWalls, bool plate)
+    {
+        UpdateObjectState(WoodenBoxSideWalls, sideWalls);
+        UpdateObjectState(PlugBoardPlate, plate);
     }
 
     public void EnableBlackCover(bool flap, bool window, bool knob, bool knobInside)
@@ -259,6 +307,11 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         else return;
     }
 
+    public void EnableSingleBulb(BulbScript bulb, bool state) 
+    {
+        UpdateObjectState(bulb.gameObject, state);
+    }
+
     public void FindAndEnableBulb(GameObject rowObject, int index, bool newState)
     {
         int count = -1;
@@ -282,7 +335,11 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
     {
         foreach (Transform child in SpareBulbObject.transform)
         {
-            UpdateObjectState(child.gameObject, newState);
+            foreach (Transform grandchild in child)
+            {
+                UpdateObjectState(grandchild.gameObject, newState);
+                
+            }
         }
     }
 
@@ -295,6 +352,14 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
     public void EnableKeySheet(bool keysheet)
     {
         UpdateObjectState(KeySheet, keysheet);
+    }
+
+    public void EnableWaterBucket(bool bucket)
+    {
+        // UpdateObjectState(WaterBucket, bucket);
+        WaterBucket.GetComponent<CapsuleCollider>().enabled = bucket;
+        WaterBucket.GetComponent<Interactable>().enabled = bucket;
+
     }
 
     public void EnableBin(bool bin)
@@ -316,6 +381,24 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         plug1.UpdatePlugInteractable(plug1state);
         plug2.UpdatePlugInteractable(plug2state);
         plug3.UpdatePlugInteractable(plug3state);
+    }
+
+    public void LowerPlugCable(bool plug1state, bool plug2state, bool plug3state)
+    {
+        List<GameObject> plugList = new List<GameObject>();
+        if (plug1state)
+        {
+            plugList.Add(plug1.gameObject);
+        }
+        if (plug2state)
+        {
+            plugList.Add(plug2.gameObject);
+        }
+        if (plug3state)
+        {
+            plugList.Add(plug3.gameObject);
+        }
+        declutterAnimator.AnimateDown(plugList);
     }
 
 }

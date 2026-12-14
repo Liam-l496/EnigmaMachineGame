@@ -27,11 +27,17 @@ public class StoryHelperScript : MonoBehaviour
     public GameObject rotor2;
     public GameObject rotor3;
     public GameObject pinkSheet;
+    public GameObject plugBoardLid;
 
     [Header("Keys")]
     public GameObject KeysTop;
     public GameObject KeysMid;
     public GameObject KeysBot;
+
+    [Header("Bulb")]
+    public GameObject BulbsTop;
+    public GameObject BulbsMid;
+    public GameObject BulbsBot;
 
     private void Awake()
     {
@@ -168,6 +174,23 @@ public class StoryHelperScript : MonoBehaviour
         }
     }
 
+    public void HelperPlugBoardLid(bool activateHelper=true, bool pulse=true)
+    {
+        if (!CheckStoryHelperEnabled() || !activateHelper) {
+            DisableOutline(plugBoardLid);
+            return;
+        }
+        else if (pulse)
+        {
+            EnablePulsing(plugBoardLid);
+        }
+        else if (!pulse)
+        {
+            EnableOutline(plugBoardLid);
+        }
+    }
+
+
 
     public void HelperAllKeys(bool activateHelper=true, bool pulse=true)
     {
@@ -235,6 +258,57 @@ public class StoryHelperScript : MonoBehaviour
             return grandchild.gameObject;
         }
         return null;
+    }
+
+    public void HelperBulbSingle(char character, bool activateHelper=true, bool pulse=true)
+    {
+        GameObject bulbToActivate = FindBulbRow(character);
+        if (!CheckStoryHelperEnabled() || !activateHelper)
+        {
+            DisableOutline(bulbToActivate);
+        }
+        else if (pulse)
+        {
+            EnablePulsing(bulbToActivate);
+        }
+        else if (!pulse)
+        {
+            EnablePulsing(bulbToActivate);
+        }
+    }
+
+        private GameObject FindBulbRow(char character)
+    {
+        int index;
+        if (KeyRowTop.Contains(character))
+        {
+            index = Array.IndexOf(KeyRowTop, character);
+            return FindAndEnableBulb(BulbsTop, index);
+        }
+        else if (KeyRowMid.Contains(character))
+        {
+            index = Array.IndexOf(KeyRowMid, character);
+            return FindAndEnableBulb(BulbsMid, index);
+        }
+        else if (KeyRowBot.Contains(character))
+        {
+            index = Array.IndexOf(KeyRowBot, character);
+            return FindAndEnableBulb(BulbsBot, index);
+        }
+        return null;
+    }
+
+    private GameObject FindAndEnableBulb(GameObject rowObject, int index)
+    {
+        if (rowObject == null || index < 0 || index >= rowObject.transform.childCount)
+        {
+            return null;
+        }
+
+        Transform child = rowObject.transform.GetChild(index);
+        Transform bulbObject = child.Find("Bulb");
+        
+        return bulbObject != null ? bulbObject.gameObject : null;
     }
 
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using GogoGaga.OptimizedRopesAndCables;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 public class PlugBoardPlugMasterScript : MonoBehaviour
@@ -23,7 +24,6 @@ public class PlugBoardPlugMasterScript : MonoBehaviour
     [Header("Story Mode Variable")]
     public bool storyModeLock = false;
 
-
     // Start is called before the first frame update
     void Start()
     {
@@ -39,14 +39,14 @@ public class PlugBoardPlugMasterScript : MonoBehaviour
             !setPlugBoard)
             {
 
-bool cond1 = plug1.plugBoardChar != ' ' || plug1.plugBoardChar != '\0';
-bool cond2 = plug2.plugBoardChar != ' ' || plug2.plugBoardChar != '\0';
-bool fullResult = cond1 && cond2 && !setPlugBoard;
+            bool cond1 = plug1.plugBoardChar != ' ' || plug1.plugBoardChar != '\0';
+            bool cond2 = plug2.plugBoardChar != ' ' || plug2.plugBoardChar != '\0';
+            bool fullResult = cond1 && cond2 && !setPlugBoard;
 
-Debug.Log($"plug1.plugBoardChar: '{plug1.plugBoardChar}' (ASCII {(int)plug1.plugBoardChar}) | " +
-          $"plug2.plugBoardChar: '{plug2.plugBoardChar}' (ASCII {(int)plug2.plugBoardChar}) | " +
-          $"setPlugBoard: {setPlugBoard} | " +
-          $"cond1: {cond1} && cond2: {cond2} && !setPlugBoard: {!setPlugBoard} => Result: {fullResult}");
+            Debug.Log($"plug1.plugBoardChar: '{plug1.plugBoardChar}' (ASCII {(int)plug1.plugBoardChar}) | " +
+                    $"plug2.plugBoardChar: '{plug2.plugBoardChar}' (ASCII {(int)plug2.plugBoardChar}) | " +
+                    $"setPlugBoard: {setPlugBoard} | " +
+                    $"cond1: {cond1} && cond2: {cond2} && !setPlugBoard: {!setPlugBoard} => Result: {fullResult}");
 
             GameManagerScript.Instance.SetPlugBoard(plug1.plugBoardChar, plug2.plugBoardChar);
             print($"{plug1.plugBoardChar}, {plug2.plugBoardChar}, {this}");
@@ -101,15 +101,50 @@ Debug.Log($"plug1.plugBoardChar: '{plug1.plugBoardChar}' (ASCII {(int)plug1.plug
         return rope.IsOff;
     }
 
+    // public void UpdatePlugInteractable(bool interactableState)
+    // {
+    //     bool newState = interactableState && !storyModeLock;
+    //     print($"NEW STATE: {newState}");
+    //     plug1.interactable.enabled = newState;
+    //     plug1.boxCollider1.enabled = newState;
+    //     plug1.boxCollider2.enabled = newState;
+    //     plug2.interactable.enabled = newState;
+    //     plug2.boxCollider1.enabled = newState;
+    //     plug2.boxCollider2.enabled = newState;
+    // }
+
+
     public void UpdatePlugInteractable(bool interactableState)
     {
         bool newState = interactableState && !storyModeLock;
-        print($"NEW STATE: {newState}");
-        plug1.interactable.enabled = newState;
-        plug1.boxCollider1.enabled = newState;
-        plug1.boxCollider2.enabled = newState;
-        plug2.interactable.enabled = newState;
-        plug2.boxCollider1.enabled = newState;
-        plug2.boxCollider2.enabled = newState;
+        Debug.Log($"NEW STATE: {newState}", this);
+
+        SetPlugState(plug1, newState);
+        SetPlugState(plug2, newState);
+    }
+
+    private void SetPlugState(PlugBoardPlugScript plug, bool state)
+    {
+        if (plug == null)
+        {
+            Debug.LogWarning("Plug reference is missing or has been destroyed.", this);
+            return;
+        }
+
+        if (plug.interactable != null) plug.interactable.enabled = state;
+        if (plug.boxCollider1 != null) plug.boxCollider1.enabled = state;
+        if (plug.boxCollider2 != null) plug.boxCollider2.enabled = state;
+    }
+
+    public bool NotPluggedIn()
+    {
+        bool isUnplugged = (plug1.plugBoardChar == ' ' || plug1.plugBoardChar == '\0' || plug1.plugBoardChar == '\\') && 
+            (plug2.plugBoardChar == ' ' || plug2.plugBoardChar == '\0' || plug2.plugBoardChar == '\\');
+        // bool isUnplugged = plug1.plugBoardChar == ' ' && plug2.plugBoardChar == ' ';
+        
+        // string FormatChar(char c) => c == '\0' ? "\\0 (null)" : $"'{c}'";
+        // Debug.Log($"[Plug Check] plug1.plugBoardChar: {FormatChar(plug1.plugBoardChar)} | plug2.plugBoardChar: {FormatChar(plug2.plugBoardChar)} | NotPluggedIn: {isUnplugged}");
+        
+        return isUnplugged;
     }
 }

@@ -29,6 +29,7 @@ public class PlayerInteraction : MonoBehaviour
     [Header("Story Mode Variables")]
     public bool storyModeLock = false;
     public bool rotatingObject = false;
+    public bool clickedOnButton = false;
     
     private void Awake()
     {
@@ -99,10 +100,17 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         // No mouse input, then return
-        if (!mouseClick || storyModeLock) return;
+        if (!mouseClick) return;
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            print("CLICKED ON BUTTON");
+            return;
+        }
+        print("DID NOT CLICK ON BUTTON");
 
         // If nothing looked at, then put down object and return
-        if (currentInteractable == null)
+        if (currentInteractable == null && !storyModeLock)
         {
             if (playerPickUpScript.heldObject) playerPickUpScript.PutDownObject();
             return;

@@ -184,6 +184,7 @@ public class RotorMasterScript : MonoBehaviour
             rotorSwappingScript.RotorSwappingAnimationState(reflectorHolding);
             rotorNameText.enabled = true;
             rotorScript.enabled = false;
+            EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(false, false);
         }
         else
         {
@@ -192,7 +193,7 @@ public class RotorMasterScript : MonoBehaviour
             rotorInteractScript.enabled = true;
             rotorNameText.enabled = false;
             rotorScript.enabled = true;
-
+            EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(true, true);
         }
     }
 

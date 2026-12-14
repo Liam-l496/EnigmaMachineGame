@@ -23,8 +23,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 128264695869440
-    m_Localized: Are you brain-dead, Rekrut?! How do you expect a circuit to fire
-      with the power switched to Aus?
+    m_Localized: Are you brain-dead, <i>Rekrut</i>?! How do you expect a circuit
+      to fire with the power switched to Aus?
     m_Metadata:
       m_Items: []
   - m_Id: 128390818590720
@@ -32,40 +32,41 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 128955040559104
-    m_Localized: Finally. Kept me waiting. Test the keys.
+    m_Localized: <i>Endlich</i>. Some serious crime keeping your superior waiting.
+      Test the keys!
     m_Metadata:
       m_Items: []
   - m_Id: 318597308248064
-    m_Localized: So, you're the replacement. Pray you last longer than the last idiot
-      who sat in that chair.
+    m_Localized: So, you're the replacement, <i>Rekrut</i>. Sit straight!
     m_Metadata:
       m_Items: []
   - m_Id: 318597308248065
-    m_Localized: The dispatch isn't going to encrypt itself - hit a key.
+    m_Localized: Pray you last longer than the last <i>Dummkopf</i> who warmed that
+      chair.
     m_Metadata:
       m_Items: []
   - m_Id: 318597308248066
-    m_Localized: A little brighter than the last one. Not a high bar though.
+    m_Localized: Slightly brighter than your predecessor - though that's hardly a
+      high bar.
     m_Metadata:
       m_Items: []
   - m_Id: 318597308248067
-    m_Localized: Now don't think you know everything. Stop wasting battery and start
-      typing.
+    m_Localized: Don't get arrogrant with me. Stop wasting battery and strike a key.
     m_Metadata:
       m_Items: []
   - m_Id: 318597308248068
-    m_Localized: Good. Current is live. Keep your fingers disciplined and eyes on
-      the lamps.
+    m_Localized: <i>Gut</i>. Current is live. Discipline in your fingers, eyes fixed
+      on the lamps.
     m_Metadata:
       m_Items: []
   - m_Id: 331498081382400
-    m_Localized: Type the word KLAPPE. Watch the lampboard and memorize every letter
-      that lights up.
+    m_Localized: Encode the word <i>KLAPPE</i>. Eyes on the lampboard and memorize
+      every letter that lights up.
     m_Metadata:
       m_Items: []
   - m_Id: 331498148491264
-    m_Localized: Falsch! I didn't order you to press that. Pay attention, or I'll
-      have you digging trenches by morning!
+    m_Localized: <i>Falsch</i>! Did I command you to strike that key, <i>Dummkopf</i>!
+      Pay attention, or I'll have you digging trenches by morning!
     m_Metadata:
       m_Items: []
   - m_Id: 331498148491265
@@ -79,12 +80,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 331498148491267
-    m_Localized: Why did you freeze? Think it jammed? Look at the board.
+    m_Localized: Why freeze like a statue, <i>Rekrut</i>? Think the mechanism jammed?
+      Look closely at the lampboard!
     m_Metadata:
       m_Items: []
   - m_Id: 331498148491268
-    m_Localized: The same key never produces the same letter twice in a row. Finish
-      the word.
+    m_Localized: The same key never yields the same letter twice in succession. Finish
+      the word, <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 360516243582976
@@ -93,31 +95,33 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440576
-    m_Localized: Behold the finest engineering in the Reich. Those three brass wheels
-      are the heart of an uncrackable cipher. Pick one up.
+    m_Localized: Behold the finest engineering in the Reich. Those three brass <i>Walzen</i>
+      are the heart of an unbreakable cipher. Pick one up.
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440577
-    m_Localized: One of five interchangeable rotors for the Enigma I. Crack the casing
-      open.
+    m_Localized: One of five interchangeable <i>Walzen</i> for the Enigma I. Crack
+      the casing open - <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440578
-    m_Localized: Look at that web of wire. Twenty-six contacts in, twenty-six scrambled
-      contacts out.
+    m_Localized: Observe that web of wire. Twenty-six brass contacts in, twenty-six
+      scrambled contacts out.
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440579
-    m_Localized: And that notch on the outer alphabet ring? That's your Ring Setting
-      - it controls when the next wheel turns over.
+    m_Localized: See that notch on the outer alphabet ring? That is the <i>Ringstellung</i>
+      - it dictates when the neighboring wheel turns over.
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440580
-    m_Localized: Now put the rotor back on the spindle. The secret's still not over.
+    m_Localized: Return the <i>Walze</i> to the spindle. Rejoice. We are nowhere
+      near finished, <i>Rekrut</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 361163781206016
-    m_Localized: Good to know you can at least type.
+    m_Localized: <i>Na also</i>. At least your fingers know the alphabet. Don't let
+      it go to your head.
     m_Metadata:
       m_Items: []
   - m_Id: 363734935695360
@@ -125,77 +129,81 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 390819414700032
-    m_Localized: Move to the rotors. We're going behind.
+    m_Localized: Shift your view to the <i>Walzen</i>. We are inspecting behind the
+      wheels - <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974720
-    m_Localized: You see the metal rod?
+    m_Localized: You see that steel rod?
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974721
-    m_Localized: You don't. Seems like your brain isn't the only problem.
+    m_Localized: You don't. Clearly your brain isn't the only problem.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974722
-    m_Localized: I'm feeling generous. Highlighting it will make it easier to explain.
+    m_Localized: Consider yourself lucky. I'm feeling generous. I'll highlight it
+      so even you can follow.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974723
-    m_Localized: That's what's called the steel pawl.
+    m_Localized: That component is the steel pawl.
     m_Metadata:
       m_Items: []
   - m_Id: 390819506974724
-    m_Localized: And the bigger rod next to it?
+    m_Localized: And the thicker rod right beside it?
     m_Metadata:
       m_Items: []
   - m_Id: 421538123902976
-    m_Localized: Follow the current to the end  and you'll find the reflector.
+    m_Localized: Trace the current to the far left, and you meet the <i>Umkehrwalze</i>
+      - the reflector.
     m_Metadata:
       m_Items: []
   - m_Id: 421538191011840
-    m_Localized: It bounces the signal back through all three wheels on a completely
-      different path.
+    m_Localized: It bounces the signal straight back through all three wheels along
+      an entirely different circuit path.
     m_Metadata:
       m_Items: []
   - m_Id: 421538191011841
-    m_Localized: Do you grasp what that means?
+    m_Localized: Do you grasp what that means, <i>Dummkopf</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 421538191011842
-    m_Localized: A letter can never encrypt into itself. You will never send a naked
-      letter.
+    m_Localized: A letter can <i>never</i> encrypt into itself. You will never transmit
+      a naked character.
     m_Metadata:
       m_Items: []
   - m_Id: 426159676485632
-    m_Localized: Now you know the world-class technology that we, the Germans, have
-      created.
+    m_Localized: You have witnessed the superior precision German engineering commands.
     m_Metadata:
       m_Items: []
   - m_Id: 426159701651456
-    m_Localized: Deckel zu! Shut the lid. No enemy on earth can break this machine.
+    m_Localized: <i>Deckel zu</i>! Slam the lid shut. No enemy on earth can crack
+      this machine.
     m_Metadata:
       m_Items: []
   - m_Id: 426987544014848
-    m_Localized: Unless an incompetent operator like you ruins it. Now move your
-      fingers and get to work.
+    m_Localized: Unless an incompetent <i>Rekrut</i> like you ruins it through sheer
+      sloppiness. Hands on the keys - get to work, <i>vorwarts</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 785299720531968
-    m_Localized: 'We start with routine traffic. Encrypt today''s weather report:
-      WETTER.'
+    m_Localized: 'We begin with routine traffic, <i>Rekrut</i>. Encrypt today''s
+      weather dispatch: <i>WETTER</i>.'
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029440
-    m_Localized: Halt! Did my entire lecture go in one ear and out the other?!
+    m_Localized: <i>Halt</i>! Did my entire instruction pass straight through that
+      empty skull?!
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029441
-    m_Localized: Without setting today's key, you're transmitting useless gibberish!
+    m_Localized: Without configuring today's key, you are broadcasting pure gibberish!
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029442
-    m_Localized: Pick up the Schlusselzettel. This will tell you everything you need
-      to know.
+    m_Localized: Take hold of the <i>Schlusselzettel</i>. That sheet contains every
+      order you require.
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029443
@@ -203,35 +211,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029444
-    m_Localized: If Allied troops get near it, drown it in the water bucket immediately.
+    m_Localized: Should Allied troops approach this post, drown it in the water bucket
+      - <i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029445
-    m_Localized: Now find today's date and read the settings.
+    m_Localized: Locate today's date and read the daily settings.
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029446
-    m_Localized: In case you're not bright enough, let me tell you this.
+    m_Localized: 'Since your intellect clearly needs hand-holding, listen carefully,
+      <i>Dummkopf</i>:'
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029447
-    m_Localized: 'Those spare rotors aren''t there for decoration. '
+    m_Localized: Those spare <i>Walzen</i> on the desk are not sitting there as ornaments!
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029448
-    m_Localized: 'Check the Walzenlage column and slot the right wheels in! '
+    m_Localized: 'Check the <i>Walzenlage</i> column and slot the right wheels in! '
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029449
-    m_Localized: And make sure that the rotors are positioned correctly.
+    m_Localized: And make sure that every <i>Walze</i> is indexed to its exact starting
+      letter as well.
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223744
-    m_Localized: What are you waiting for? Open the lid and get on with it.
+    m_Localized: Why are you standing idle?! Unlatch the lid and execute the order
+      - <i>vorwarts</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223745
-    m_Localized: Making the same mistake again?
+    m_Localized: Repeating the exact same blunder, <i>Rekrut</i>?!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223746
@@ -239,46 +251,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223747
-    m_Localized: Impressive. Not everyone knows how to read the key sheet on their
-      first try.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 785299800223748
-    m_Localized: You've only finished half the job. Onto encrypting this minute.
+    m_Localized: "Impressive. Not every <i>Rekrut</i> reads the <i>Schl\uFFFDsselzettel</i>
+      accurately on the first attempt."
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223749
-    m_Localized: Wrong key! There is no backspace on a war machine, Dummkopf!
+    m_Localized: <i>Falsch</i>! There's no backspace on a German war machine, <i>Dummkopf</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223750
-    m_Localized: Roll the right rotor back one click and do it right!
+    m_Localized: Roll the right <i>Walze</i> back one click and execute it properly!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223751
-    m_Localized: Roll the middle and right rotor back one click and do it right!
+    m_Localized: Roll the middle and right <i>Walze</i> back one click and correct
+      your blunder!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223752
-    m_Localized: Roll all the rotor back one click and do it again!
+    m_Localized: Roll all the <i>Walzen</i> back one click and repeat the stroke
+      - <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223753
-    m_Localized: Rotors all fixed. Back to encrypting.
+    m_Localized: <i>Gut</i>. The wheels are aligned. Resume encrypting.
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223754
-    m_Localized: Sloppy, but passable. One more layer of security remains before
-      you're fit for duty.
+    m_Localized: Sloppy, yet passable. One final layer of security remains before
+      you're fit for duty, <i>Rekrut</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 789696798158848
-    m_Localized: That was your final warning. There will be no next time.
+    m_Localized: Consider that your final warning. There'll be no mercy next time.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123264
-    m_Localized: We'll talk about the plug board. Another invention from the German
-      engineers.
+    m_Localized: Behold the plugboard - another triumph of German engineering discipline.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123265
@@ -286,7 +295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123266
-    m_Localized: Ok U lights up. Whilst holding A, hold B.
+    m_Localized: <i>Gut</i>, U illuminates. Keep A pinned down and strike B as well.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123267
@@ -294,16 +303,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123268
-    m_Localized: Now reset move the rotors back. We need the set-up the same
+    m_Localized: Rewind the <i>Walze</i> back to its exact starting position - <i>sofort</i>!
+      The alignment must be identical.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123269
-    m_Localized: Look down at the front panel - the Steckerbrett. Even a recruit
-      as thick as you can grasp this.
+    m_Localized: Look down at the front panel - the <i>Steckerbrett</i>. Even a <i>Rekrut</i>
+      as thick-skulled as you can grasp this.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123270
-    m_Localized: Take the patch cable and connect A to B.
+    m_Localized: Seize a patch cable and connect socket A to socket B.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123271
@@ -311,25 +321,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123272
-    m_Localized: You expected U to light up? But no, L lit up. And what about B?
+    m_Localized: You expected U to illuminate? <i>Falsch</i> - L lit up instead!
+      What happens when you strike B?
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123273
-    m_Localized: Good. U lit up. The signal for A and B have swapped places.
+    m_Localized: <i>Jawohl</i>, U lights up! The signals for A and B have traded
+      places.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123274
-    m_Localized: The plugboard scrambles pairs before the signal touches a single
-      rotor, and again on the return trip.
+    m_Localized: The <i>Steckerbrett</i> scrambles letter pairs before the current
+      even touches a single <i>Walze</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 1079703786123275
-    m_Localized: Combinations are now in trillions. Absolutely uncrackable. The finest
-      of German inventions.
+    m_Localized: And scrambles the result once more on the return path.
     m_Metadata:
       m_Items: []
   - m_Id: 1081359319855104
-    m_Localized: Let me explain the final piece of the puzzle
+    m_Localized: Pay attention, <i>Rekrut</i>. We arrive at the final piece of this
+      cipher mechanism.
     m_Metadata:
       m_Items: []
   - m_Id: 1092344680181760
@@ -337,34 +349,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1092344793427968
-    m_Localized: Now click A and see what happens.
+    m_Localized: Strike A and observe the result!
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511041
-    m_Localized: Look at that blank stare. You're still confused after all my kind
+    m_Localized: Look at that blank stare. You're still confused after all my generous
       explanations?
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511042
-    m_Localized: It's tough teaching such a dumbass. Exactly the same like the last
-      idiot.
+    m_Localized: It is exhausting drilling sense into a <i>Dummkopf</i> like you
+      - identical to the last idiot who sat there.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511043
-    m_Localized: You'll be shipped to the Eastern Front in no time at this rate.
+    m_Localized: You'll be shipped to the Eastern Front in no time, freezing in a
+      trench.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511044
-    m_Localized: Unlatch the top cover again. You're going to see the entire circuit
-      with your own eyes.
+    m_Localized: Unlatch the top cover again. You're going to witness the entire
+      electrical circuit with your own eyes.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511045
-    m_Localized: We'll first focus on something very important.
+    m_Localized: Fix your eyes here first. This mechanism is vital.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511046
-    m_Localized: See these metals bars? They're called key switches.
+    m_Localized: See these metals strips? They're called key switches.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511047
@@ -372,19 +385,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511048
-    m_Localized: The bottom plate connects to the battery.
+    m_Localized: The bottom contact plate leads straight to the battery.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511049
-    m_Localized: The middle plate connects to the plugboard.
+    m_Localized: The middle plate routes directly to the <i>Steckerbrett</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511050
-    m_Localized: Finally, the top plate connects to the bulb.
+    m_Localized: And the top plate connects straight to the lampboard bulb.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511051
-    m_Localized: Now come to the front.
+    m_Localized: Shift your view to the front
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511052
@@ -392,161 +405,170 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511053
-    m_Localized: Open your eyes and follow the wire. You'll see that the battery's
-      only connected to the bottom plates.
+    m_Localized: Open your eyes and follow the wire. The battery feeds strictly into
+      the bottom contact plates.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511054
-    m_Localized: Since you only pressed A down, only the A key switch has the bottom
-      and middle plates connected.
+    m_Localized: Because your finger pins down A alone, only the A key switch bridges
+      the bottom and middle plates.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511055
-    m_Localized: Care to guess what happens next?
+    m_Localized: Well? Even a <i>Dummkopf</i> can deduce what happens next.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511056
-    m_Localized: This is the only contact point. So the current can only flow for
-      the A key switch.
+    m_Localized: That's the only contact point. The only gate open - current flows
+      strictly through the A circuit!
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511057
-    m_Localized: Keep following the wire. We're still only at the start.
+    m_Localized: Keep tracing the wire - <i>vorwarts</i>! We have barely left the
+      starting line.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511058
-    m_Localized: The current goes straight to the plug board, specifically to A in
-      this case.
+    m_Localized: The current drives straight into the <i>Steckerbrett</i> - specifically
+      into socket A.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511059
-    m_Localized: You see the diamond shaped contact? Since the plugboard for A's
-      pushed in, the contact is pushed back.
+    m_Localized: See the diamond shaped contact? Because the plug for A is driven
+      in, that contact is forced back.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511060
-    m_Localized: So instead of current flowing through the contact, the current runs
-      through the cable.
+    m_Localized: Instead of passing straight through the bridge, the current reroutes
+      down the patch cable!
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511061
-    m_Localized: The magic doesn't end there. The cable also swaps which hole the
-      current runs. The top hole ends up at the bottom hole.
+    m_Localized: The cable also reverses the vertical path, shifting the signal from
+      the upper jack to the lower jack.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511062
-    m_Localized: You see? Top hole to the key switch, bottom hole to the rotor. Current's
-      flowing to the rotors next. Stay sharp.
+    m_Localized: Upper socket links to the key switch; lower socket feeds the wheels.
+      Next, the current enters the <i>Walzen</i> - stay sharp!
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511063
-    m_Localized: Input wheel's on the right. That's where the current comes in and
-      out.
+    m_Localized: The entry wheel sits on the far right. Every signal enters and exits
+      through that exact ring.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511064
-    m_Localized: The current is scrambled through the rotors and meet the reflector.
-      At each point, the letter is encrypted to a different letter.
+    m_Localized: The current is scrambled through the <i>Walzen</i> and meet the
+      reflector. At each point, the letter is encrypted to a different letter.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511065
-    m_Localized: Remember the reflector? Since the current cannot come out the same
-      hole that it entered, the outgoing letter must be different.
+    m_Localized: Remember the <i>Umkehrwalze</i>? Because current can never exit
+      the same contact it entered, the returning letter is guaranteed to be different.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511066
-    m_Localized: The input wheel's always connected to the plugboard.
+    m_Localized: That right-hand entry wheel stays permanently wired back to the
+      <i>Steckerbrett</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511067
-    m_Localized: Back to the plugboard. We might see another encryption coming.
+    m_Localized: Straight back into the <i>Steckerbrett</i> - where a second layer
+      of scrambling awaits.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511068
-    m_Localized: 'You see that the current now goes to L. But nothing is plugged
-      into L. The diamond shape still makes contact. '
+    m_Localized: Observe how the current arrives at socket L. Nothing is patched
+      into L. The diamond-shaped spring contact remains closed.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511069
-    m_Localized: If you were listening, you would know L comes out as L. So no encryption
-      happens here.
+    m_Localized: Had you been paying attention, <i>Rekrut</i>, you would know L passes
+      straight through as L - no scrambling occurs here.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511070
-    m_Localized: We're nearly there. Back to the key switch.
+    m_Localized: We are nearly at the end. Follow the wire back to the key switch.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511071
-    m_Localized: Current comes back to the middle plate. But notice something different?
+    m_Localized: The current returns to the middle contact plate of key L. Do you
+      notice what is different here?
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705344
-    m_Localized: Nothing's pushing L. So the top and middle plates stay in contact.
+    m_Localized: Nothing's pressing down key L! The top and middle contact plates
+      remain locked together.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705345
-    m_Localized: The current travels from the middle plate to the top plate. We're
-      heading to the final destination. The Bulb.
+    m_Localized: 'Current flows unimpeded from the middle plate directly into the
+      top plate - heading straight for its final destination: the lamp!'
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705346
-    m_Localized: The bulb lights up. We've finished the encryption.
+    m_Localized: The bulb illuminates! The encryption circuit has reached its target.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705347
-    m_Localized: How is the circuit completed you ask?
+    m_Localized: How is the electrical loop completed back to the battery, you ask?
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705348
-    m_Localized: The bulb is screwed into something called a lamp board.
+    m_Localized: Every lamp is threaded directly into something called the lampboard
+      frame.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705349
-    m_Localized: I'm sure you can tell that it's made of metal.
+    m_Localized: Even a <i>Dummkopf</i> can tell at a glance that the entire plate
+      is solid metal.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705350
-    m_Localized: So current flows through the lamp board, and onto this cable on
-      the end.
+    m_Localized: Current conducts across that metal lampboard straight into this
+      ground cable at the end.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929563705351
-    m_Localized: 'The circuit is complete and the bulb lights up. '
+    m_Localized: The circuit closes, and lamp L burns bright.
     m_Metadata:
       m_Items: []
   - m_Id: 1166645039099904
-    m_Localized: Close the lid. That's enough explanation.
+    m_Localized: <i>Deckel zu</i>! Slam the lid shut - you have had more than enough
+      explanation.
     m_Metadata:
       m_Items: []
   - m_Id: 1166645122985984
-    m_Localized: You'll be encrypting a message to the Commander now. No mistakes
-      allowed.
+    m_Localized: Prepare to encrypt an official dispatch to the <i>Kommandant</i>.
+      Zero errors will be tolerated.
     m_Metadata:
       m_Items: []
   - m_Id: 1166645122985985
-    m_Localized: Wait. Silence! Do not make a sound.
+    m_Localized: <i>Halt</i>! <i>Ruhe</i>! Do not utter a single sound!
     m_Metadata:
       m_Items: []
   - m_Id: 1166645122985986
-    m_Localized: Incoming priority broadcast on the radio. Listen closely.
+    m_Localized: <i>Achtung</i>! Incoming priority broadcast over the radio - sharpen
+      your ears!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514052489216
-    m_Localized: The radio operator caught the header, but interference cut off the
-      tail end.
+    m_Localized: The radio operator captured the header, <i>Rekrut</i>, but heavy
+      static cut off the tail end.
     m_Metadata:
       m_Items: []
   - m_Id: 1231514132180992
-    m_Localized: Transcribe the final Morse characters.
+    m_Localized: Transcribe the final Morse characters - <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514132180993
-    m_Localized: Falsch! Clean out your ears and count the dits again!
+    m_Localized: <i>Falsch</i>! Clean out your ears and count the dits again!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514132180994
-    m_Localized: Stop guessing, Rekrut! Listen to the rhythm - don't invent letters
-      that aren't there!
+    m_Localized: Stop guessing, <i>Rekrut</i>! Listen to the rhythm - don't invent
+      letters that aren't there!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514132180995
@@ -560,8 +582,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375296
-    m_Localized: "Take your time\uFFFDI'm sure the enemy will gladly pause their
-      offensive while you sound out the alphabet."
+    m_Localized: Take your time - I'm sure the enemy will gladly pause their offensive
+      while you sound out the alphabet.
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375297
@@ -570,8 +592,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375298
-    m_Localized: Verdammt noch mal! Are you trying to get an entire company wiped
-      out because you're too stupid to listen?!
+    m_Localized: <i>Verdammt noch mal</i>! Are you trying to get an entire company
+      wiped out because you're too stupid to listen?!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375299
@@ -580,69 +602,77 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375300
-    m_Localized: Are you sabotaging this transmission on purpose, Dummkopf?! Get
-      it right before I drag you before a court-martial!
+    m_Localized: Are you sabotaging this transmission on purpose, <i>Dummkopf</i>?!
+      Get it right before I drag you before a court-martial!
     m_Metadata:
       m_Items: []
   - m_Id: 1231514136375301
-    m_Localized: "One more mistake like that and I won't wait for the Allies to kill
-      you\uFFFDI'll have you shot for treason myself! Transcribe it properly!"
+    m_Localized: One more mistake like that and I won't wait for the Allies to kill
+      you - I'll have you shot for treason myself! Transcribe it properly!
     m_Metadata:
       m_Items: []
   - m_Id: 1429353084907520
-    m_Localized: We've got the whole message. Let's see what High Command wants.
+    m_Localized: <i>Gut</i>. We have the complete ciphertext. Let us see what High
+      Command orders.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651201
-    m_Localized: Incoming messages include more than the actual message. It secretly
-      encodes the rotor position.
+    m_Localized: Pay close attention. An incoming dispatch carries more than the
+      body text - it conceals the starting wheel alignment.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651202
-    m_Localized: We need the secret rotor positions to decrypt and read the message.
+    m_Localized: Without those exact secret starting positions, you'll decode nothing
+      but gibberish.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651203
-    m_Localized: 'Messages are split into 2 parts: Preamble and Message.'
+    m_Localized: 'Every transmission is divided with strict military order into two
+      parts: the Preamble and the Message.'
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651204
-    m_Localized: I didn't ask you do decrypt. I commanded you to dial the keys. Get
-      a move on.
+    m_Localized: <i>Halt</i>! Did I command you to decrypt yet, <i>Dummkopf</i>?!
+      I ordered you to set the wheels first - move it.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651205
-    m_Localized: Look at the next three digits.
+    m_Localized: Fix your eyes on the next three characters, <i>Rekrut</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651206
-    m_Localized: The YZV are the indicator. It's the encrypted message key.
+    m_Localized: YZV is the indicator - the encrypted <i>Spruchschlussel</i>. The
+      encrypted message key.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651207
-    m_Localized: Only decipherable by knowing both the rotor combination and the
-      initial rotor position.
+    m_Localized: Only decipherable with both today's wheel order and the initial
+      <i>Walzen</i> alignment.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651208
-    m_Localized: Decoding it will reveal the actual encrypted rotor positions.
+    m_Localized: Decoding those three letters will expose the true starting positions
+      for the body text.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651209
-    m_Localized: Are you wonder why we don't use the pink sheet rotor positions anymore?
+    m_Localized: Are you standing there wondering why we no longer use the rotor
+      positions printed on the pink <i>Schlusselzettel</i>, <i>Rekrut</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651210
-    m_Localized: Use you're brain for once. What do you think happens when everyone
-      uses the same rotor positions?
+    m_Localized: Use your brain for once! What do you think happens when every operator
+      across the entire <i>Wehrmacht</i> uses the exact same starting alignment?
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651211
-    m_Localized: One compromise and all the messages are compromised.
+    m_Localized: A single compromised key would hand every dispatch on the network
+      straight to the enemy!
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651212
-    m_Localized: But with this, all encryptions are unique.
+    m_Localized: But with this, all encryptions operates on its own distinct wheel
+      offset.
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651213
@@ -651,44 +681,25 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651214
-    m_Localized: All that time spent for a single message. They'll never be able
-      to read our plans.
+    m_Localized: All that labor burned for one isolated message. They will never
+      pierce our operational plans!
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651215
-    m_Localized: Enough chatting. Start decoding.
+    m_Localized: Enough idle chatter - <i>Ruhe</i>! Snap the rotor cover shut, <i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 1429353273651216
-    m_Localized: Another question? Are you now wondering why the same encrypting
-      machine decrypts the message?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1429353273651217
-    m_Localized: Burn this into your skull. The Enigma is completely symmetric.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1429353273651218
-    m_Localized: Think about the path. If pressing A goes to P, then the path for
-      P is just the reverse from A to P.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1429353273651219
-    m_Localized: When all the settings are identical, if A give P, then P must give
-      A.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1429353273651220
-    m_Localized: That's your last question. Get on with decoding.
+    m_Localized: Now begin decoding the ciphertext.
     m_Metadata:
       m_Items: []
   - m_Id: 1447388617273344
-    m_Localized: Before you type anything, finish the plugboard.You've only set a
-      pair. Set 2 more for today' settings.
+    m_Localized: Hold your fingers! Before striking a single key, complete the <i>Steckerbrett</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 1447388705353728
-    m_Localized: 'Plug in these two pairs: GO and TW'
+    m_Localized: 'You have only patched one pair - today''s orders require two more.
+      Patch these two pairs immediately: GO and TW.'
     m_Metadata:
       m_Items: []
   - m_Id: 1576721876938752
@@ -697,8 +708,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1576722002767872
-    m_Localized: Eyes on the pad, Dummkopf! Wrong letter - rewind the rotor and fix
-      it!
+    m_Localized: Eyes on the pad, <i>Dummkopf</i>! Wrong letter - rewind the rotor
+      and fix it!
     m_Metadata:
       m_Items: []
   - m_Id: 1576722002767873
@@ -717,8 +728,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1576722002767876
-    m_Localized: Do you even know your alphabet, Rekrut?! Rewind the wheel before
-      you scramble the whole message!
+    m_Localized: Do you even know your alphabet, <i>Rekrut</i>?! Rewind the wheel
+      before you scramble the whole message!
     m_Metadata:
       m_Items: []
   - m_Id: 1576722002767877
@@ -738,74 +749,81 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1943977546903552
-    m_Localized: Verdammt! Allies nearing our base? We've only transmitted our location
-      yesterday.
+    m_Localized: <i>Verdammt</i>! Allies nearing our base?! Impossible - we only
+      transmitted our coordinates this morning!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977618206720
-    m_Localized: How did they find us so fast? Our Enigma is uncrackable
+    m_Localized: What was that explosion?! Are they already at our doorstep?!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977618206721
-    m_Localized: Someone must have compromised the net!
+    m_Localized: How did they pinpoint our position so fast?! Our Enigma cipher is
+      completely unbreakable!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595328
-    m_Localized: We're sending an emergency report. Any mistake and I'll send you
-      to the frontlines.
+    m_Localized: Some careless fool must have compromised the radio net!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595330
-    m_Localized: 'Get the rotors ready. Set the rotors to the random letters: TOO'
+    m_Localized: 'Prepare the <i>Walzen</i>. Dial them to the random baseline letters:
+      TOO.'
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595331
-    m_Localized: 'We''re not ready yet. You need to create the indicators. Type:
-      TIL'
+    m_Localized: 'Hold your fire, <i>Rekrut</i> - we are not ready yet! You must
+      encipher the message indicator first. Strike: TIL.'
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595332
-    m_Localized: Final step. Set the rotors to TIL.
+    m_Localized: Final step before transmission - dial the <i>Walzen</i> directly
+      to TIL.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595333
-    m_Localized: 'Start typing. We''re transmitting this message: 3rd platoon retreating.'
+    m_Localized: 'Begin enciphering! Transmit this urgent dispatch: 3rd platoon retreating.'
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595334
-    m_Localized: There are only alphabets idiot! Translate the message first?
+    m_Localized: <i>Dummkopf</i>! Do you see any numerals on this keyboard?! Convert
+      the dispatch into standard cipher text first!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595335
-    m_Localized: 'Spell your numbers: THIRD! X are for spaces and punctuations. '
+    m_Localized: 'Spell every number out in full: THIRD! And use X for every space
+      and period!'
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595336
-    m_Localized: Roll the rotors back.
+    m_Localized: Rewind the <i>Walzen</i> back to their starting positions.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595337
-    m_Localized: Then start the message.
+    m_Localized: Snap the rotor cover shut! You cannot operate a cipher machine with
+      your nose pressed against the wheels!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595338
-    m_Localized: What are you lazing around for?
+    m_Localized: Why are you sitting there idling, <i>Rekrut</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595339
-    m_Localized: Why aren't you reading the lamp?
+    m_Localized: Read the lampboard! Why aren't you calling out the letter.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595340
-    m_Localized: Darkness? A bulb blew? Don't just sit there!
+    m_Localized: Total darkness?! A filament blew out - don't sit there frozen like
+      a statue!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595341
-    m_Localized: Lift the lid and look inside. Start replacing immediately.
+    m_Localized: Unlatch the lid and inspect the board! Begin replacing it immediately!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595342
-    m_Localized: One of the 26 bulbs busted. We can't be wasting time.
+    m_Localized: One of those 26 bulbs has burned out, and we don't have a second
+      to waste.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595343
@@ -813,11 +831,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595344
-    m_Localized: Pure blind luck to solve a problem?
+    m_Localized: Pure blind luck to solve a technical failure, <i>Rekrut</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595345
-    m_Localized: Hope you still have some left to escape this place.
+    m_Localized: Pray that luck holds out long enough for us to escape this bunker.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595346
@@ -825,73 +843,78 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595347
-    m_Localized: We'll be dead before we even have the chance to evacuate.
+    m_Localized: At that pathetic pace, we'll be corpses before we even reach the
+      evacuation tunnel!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595348
-    m_Localized: Were you asleep when I taught you symmetry?
+    m_Localized: Were you fast asleep when I drilled symmetry into your thick skull,
+      <i>Dummkopf</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595349
-    m_Localized: Enigma's symmetric. If T goes to darkness, then whatever lights
-      up T is the dead bulb.
+    m_Localized: The Enigma circuit is reciprocal! If striking T runs into a dead
+      bulb, then whichever key normally lights up T reveals the burned-out socket!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595350
-    m_Localized: Hold a random key and tap every other key until T lights up.
+    m_Localized: Hold down a known working key and tap across the keyboard until
+      lamp T illuminates.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595351
-    m_Localized: Shut the lid. You've wasted too much time. Now finish the dispatch.
+    m_Localized: Slam the lid shut - <i>Deckel zu</i>! You have burned enough precious
+      time - now finish enciphering that dispatch!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595352
-    m_Localized: Wunderbar!
+    m_Localized: <i>Wunderbar</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595353
-    m_Localized: You actually used your head! Shut the lid and finish that dispatch!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1943977626595355
-    m_Localized: Another dead lamp? SYMMETRY. Don't waste a second!
+    m_Localized: You actually used your brain for once, <i>Rekrut</i>! Shut the lid
+      and finish that dispatch.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595356
-    m_Localized: Are you deaf? Don't pull randomly.
+    m_Localized: Are you completely deaf, <i>Dummkopf</i>?! Stop yanking bulbs out
+      at random!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595357
-    m_Localized: Symmetry. Roll the rotor back one click.
+    m_Localized: Use reciprocity! Rewind the <i>Walze</i> back one click.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595358
-    m_Localized: Hold Q. And check what lights up.
+    m_Localized: Press and hold Q, and watch which lamp illuminates!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595359
-    m_Localized: It's not Q. Remember. You just pressed H and nothing lit up.
+    m_Localized: Not Q - pay attention! You just struck H and the lampboard stayed
+      dark.
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595360
-    m_Localized: Now press each key one at a time until H lights up. That's the broken
-      bulb
+    m_Localized: Now strike each key one by one until lamp H illuminates - that key
+      reveals the dead bulb!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595361
-    m_Localized: Continue encrypting. You're nearly there.
+    m_Localized: "Resume enciphering - <i>vorw\uFFFDrts</i>! You're nearly finished."
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595362
-    m_Localized: Fast hands! Close the lid and finish the transmission.
+    m_Localized: Sharp hands, <i>Rekrut</i>! Slam the lid shut - <i>Deckel zu</i>
+      - and complete the transmission!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595363
-    m_Localized: Allied vanguards are approaching us.
+    m_Localized: Allied armored vanguards are closing in on our perimeter!
     m_Metadata:
       m_Items: []
   - m_Id: 1943977626595364
-    m_Localized: Transmission away! Grab your kit - we're abandoning the bunker!
+    m_Localized: Transmission dispatched! Grab your field kit - we are evacuating
+      this bunker, <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2335045807403008
@@ -899,12 +922,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2335045908066304
-    m_Localized: Falsch, your shaking hands just hit the wrong letter!
+    m_Localized: <i>Falsch</i>! Your shaking hands just hit the wrong letter!
     m_Metadata:
       m_Items: []
   - m_Id: 2335045908066305
-    m_Localized: Wrong letter, Rekrut, and every wasted second brings enemy armor
-      closer!
+    m_Localized: Wrong letter, <i>Rekrut</i>, and every wasted second brings enemy
+      armor closer!
     m_Metadata:
       m_Items: []
   - m_Id: 2335045912260608
@@ -934,7 +957,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2335045912260614
-    m_Localized: "Reset that rotor back one notch\uFFFDmove!"
+    m_Localized: Reset that rotor back one notch - move!
     m_Metadata:
       m_Items: []
   - m_Id: 2335045912260615
@@ -942,69 +965,68 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2551395305811968
-    m_Localized: You found it. Replace Bulb O.
+    m_Localized: There is your culprit! Replace bulb O - <i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086656
-    m_Localized: Fix the rotors before encrypting. You're off by a few clicks.
+    m_Localized: Realign the <i>Walzen</i> before striking another key! You are off
+      by several notches.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086657
-    m_Localized: Transmission away! Grab your kit - we're abandoning the bunker!
+    m_Localized: Transmission dispatched! Grab your field kit - we are abandoning
+      the bunker, <i>schnell</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086659
-    m_Localized: 'Halt Rekrut! '
+    m_Localized: <i>Halt</i>, <i>Rekrut</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086660
-    m_Localized: One step closer to that door and I'll have you court-martialed for
-      treason!
+    m_Localized: Take one step closer to that door and I'll have you court-martialed
+      for treason!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086661
-    m_Localized: Scramble the rotors and slam the lid shut!
+    m_Localized: Scramble the <i>Walzen</i> and slam the lid shut - <i>Deckel zu</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086662
-    m_Localized: Leave that sheet behind and you hand our entire sector.
+    m_Localized: "Leave that pink <i>Schl\uFFFDsselzettel</i> behind and you hand
+      our entire sector straight to the enemy!"
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086663
-    m_Localized: Submerge it in the water bucket.
+    m_Localized: Submerge it in the water bucket -<i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086664
-    m_Localized: Look at the front panel. Leave zero traces of today's paring.
+    m_Localized: Eyes on the front panel! Leave zero trace of today's pairings.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086665
-    m_Localized: Rip every single cable out of the plugboard.
+    m_Localized: "Rip every single patch cable out of the <i>Steckerbrett</i>\uFFFD<i>schnell</i>!"
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086666
-    m_Localized: Snap the power switch to Aus before you move.
+    m_Localized: Snap the power switch to <i>Aus</i> before you move a muscle!
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086667
-    m_Localized: Thick-skulled and slow on the uptake, Rekrut.
+    m_Localized: Thick-skulled and painfully slow on the uptake, <i>Rekrut</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086668
-    m_Localized: Keep your head down and maybe you'll make a real Funker after all.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2551395398086669
-    m_Localized: You've got nerve after all, Rekrut. Too valuable to die in a concrete
-      hole.
+    m_Localized: Keep your head down and perhaps you will survive long enough to
+      become a real <i>Funker</i> after all.
     m_Metadata:
       m_Items: []
   - m_Id: 2551395398086670
-    m_Localized: Los, raus!
+    m_Localized: <i>Los, raus</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 2702921944952832
-    m_Localized: 'Move the rotor back. '
+    m_Localized: Rewind the <i>Walze</i> back one click - <i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 3374136796635136
@@ -1052,11 +1074,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3420409746677762
-    m_Localized: Hold A\nSee What Comes Up
+    m_Localized: Hold A\nObserve the Lamp
     m_Metadata:
       m_Items: []
   - m_Id: 3420409746677763
-    m_Localized: Hold B\nSee What Comes Up
+    m_Localized: Hold B\nObserve the Lamp
     m_Metadata:
       m_Items: []
   - m_Id: 3420409746677764
@@ -1164,8 +1186,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3630482519482368
-    m_Localized: Enough talking. Watch the steel pawl beside the wheel and press
-      a key.
+    m_Localized: <i>Genug geredet</i>! Keep your eyes locked on that steel pawl and
+      strike a key!
     m_Metadata:
       m_Items: []
   - m_Id: 3638873673424897
@@ -1174,20 +1196,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619200
-    m_Localized: Every press forces the signal down a brand-new wire.
+    m_Localized: <i>Siehst du</i>? That pawl kicks the wheel forward before a single
+      spark of current even flows!
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619201
-    m_Localized: And see the index wheel? It helps align the rotors so electric current
-      will always have a path.
+    m_Localized: And see the index wheel? It locks the <i>Walzen</i> into exact alignment
+      so the electrical current never breaks contact.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619202
-    m_Localized: Now focus on the middle rotor.
+    m_Localized: Fix your eyes on the middle <i>Walze</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619204
-    m_Localized: See if you notice anything strange when the key is pressed.
+    m_Localized: Observe. Notice anything unusual when the key is pressed?
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619205
@@ -1195,31 +1218,34 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619206
-    m_Localized: Oh I just remembered. You're eyes weren't your strongest feature.
+    m_Localized: <i>Ach</i>, I forgot - sharp eyesight was never one of your strengths,
+      <i>Dummkopf</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619209
-    m_Localized: The middle rotor didn't spin like the first rotor did.
+    m_Localized: The middle wheel stood completely still while the first wheel turned!
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619210
-    m_Localized: It's because of the notch isn't aligned properly.
+    m_Localized: Its turnover notch isn't aligned with the pawl.
     m_Metadata:
       m_Items: []
   - m_Id: 3638873677619211
-    m_Localized: Still don't understand?
+    m_Localized: Still staring blankly?
     m_Metadata:
       m_Items: []
   - m_Id: 4005948942180352
-    m_Localized: Feeling tired from all the training?
+    m_Localized: Exhausted from all that drill work already, <i>Rekrut</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 4005948946374656
-    m_Localized: The Allies won't give us a break. Get back to encrypting!
+    m_Localized: The Allies will not grant us a rest break! Realign that <i>Walze</i>
+      and resume enciphering - <i>los</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 4141025184608256
-    m_Localized: Quick. We've nearly got the real message key.
+    m_Localized: <i>Schnell</i>! We are moments away from uncovering the real message
+      key.
     m_Metadata:
       m_Items: []
   - m_Id: 4141025201385472
@@ -1235,244 +1261,996 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721344
-    m_Localized: The keys you press starts a chain of reaction.
+    m_Localized: Every key strike triggers an exact mechanical chain reaction.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721345
-    m_Localized: Move to the left side. This is where it starts.
+    m_Localized: Shift your eyes to the left side. That is where the order begins.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721346
-    m_Localized: I understand how much of a <i>dummkofp</i> you are.
+    m_Localized: I already know the full extent of what a <i>Dummkopf</i> you are.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721347
-    m_Localized: Let me simplify this.
+    m_Localized: Let me simplify this. Basics even your skull can absorb.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721348
-    m_Localized: Should be adequate for you. Now for the explanation.
+    m_Localized: Should be adequate for you. Pay attention to the mechanism!
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721349
-    m_Localized: Every  <i>new</i> key press pushes the actuator bar.
+    m_Localized: Only a <i>new</i> keystroke forces the actuator bar downward.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721350
-    m_Localized: Actuator Bar? It's the bottom metal plate. Do I need to highlight
-      it for you?
+    m_Localized: Actuator Bar? That heavy metal plate beneath the levers. Must I
+      highlight it for you?
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721351
-    m_Localized: Enough with the questions. Don't interrupt my explanation.
+    m_Localized: <i>Ruhe</i>! Enough questions - do not dare interrupt me again!
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721352
-    m_Localized: Now Hold A. Watch as the key pushes the actuator bar.
+    m_Localized: Press and hold A. Watch the lever drive that actuator bar down.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721353
-    m_Localized: Do you understand the importance of <i>new<i>? Try holding Q as
-      well.
+    m_Localized: Do you grasp why I emphasized <i>new</i>? Keep <i>A</i> held down
+      and press <i>Q</i> as well.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721354
-    m_Localized: You see? Since the actuator bar is already held down by the key
-      A, it didn't move down.
+    m_Localized: <i>Siehst du</i>? Because <i>A</i> already pins the actuator bar
+      to the floor, <i>Q</i> cannot push it any further!
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721355
-    m_Localized: Let go of the keys. We're zooming into the rotors.
+    m_Localized: Release the keys - <i>sofort</i>! Focus your eyes on the <i>Walzen</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 4488161017360384
-    m_Localized: Use all your brain to figure out what's going on with the rotor.
-      Let me hold down A and Q.
+    m_Localized: Engage whatever brain cells you possess and watch the wheels as
+      I hold down A and Q.
     m_Metadata:
       m_Items: []
   - m_Id: 4488161017360385
-    m_Localized: The rotors only turn for a <i>new</i> key press. So only the first
-      key press matters.
+    m_Localized: The wheels advance strictly on a <i>new</i> stroke - only the first
+      press moves the mechanism!
     m_Metadata:
       m_Items: []
   - m_Id: 4492188924932096
-    m_Localized: Enough explanation of the actuator bar. We have a long way to go.
+    m_Localized: Enough on the actuator bar. Move on - we still have a long march
+      ahead, <i>vorwarts</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298506
-    m_Localized: Zoom into the notch. Logic seems too hard for you.
+    m_Localized: Zoom in on the notch - <i>sofort</i>! Pure logic is clearly beyond
+      your intellect.
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298507
-    m_Localized: Step aside. Let me align the notch correctly.
+    m_Localized: <i>Weg da</i>! Step aside and let me align the notch properly.
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298508
-    m_Localized: Now keep an eye on the pawl for the middle rotor.
+    m_Localized: Keep your eyes glued to the pawl beside the middle wheel!
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298509
-    m_Localized: The middle wheel only rotates once after the first rotor makes a
-      complete turn
+    m_Localized: The middle wheel advances only once after the first <i>Walze</i>
+      completes a full revolution.
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298510
-    m_Localized: So that means the rotor spins once every 26 clicks.
+    m_Localized: 'In simple arithmetic even you can manage: once every 26 clicks.'
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298511
-    m_Localized: The third rotor has the least movement.
+    m_Localized: The third <i>Walze</i> on the left moves least of all.
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298512
-    m_Localized: By the same logic, the third rotor only spins once when the middle
-      rotor makes a complete loop.
+    m_Localized: By the exact same law, the third wheel steps once only when the
+      middle wheel finishes a full rotation.
     m_Metadata:
       m_Items: []
   - m_Id: 5058221663313930
-    m_Localized: That means the third rotor only spins once every 676 key presses.
+    m_Localized: Meaning that third wheel turns once every 676 keystrokes - <i>verstanden</i>?
     m_Metadata:
       m_Items: []
   - m_Id: 5168520034770965
-    m_Localized: Notice how the middle and top plates are touching each other?
+    m_Localized: Do you see how the middle and top plates rest against each other
+      at ease?
     m_Metadata:
       m_Items: []
   - m_Id: 5168520034770966
-    m_Localized: Pay attention. They'll be in action any minute now.
+    m_Localized: <i>Achtung</i>! Keep your eyes sharp - they are about to go into
+      action.
     m_Metadata:
       m_Items: []
   - m_Id: 5168520034770967
-    m_Localized: Hold A down. Just this once, I'll permit the battery drain so your
-      thick skull can follow the current.
+    m_Localized: Hold A down. Just this once, I'll authorize the battery drain so
+      your thick skull can trace the current.
     m_Metadata:
       m_Items: []
   - m_Id: 5168520034770968
-    m_Localized: The middle plate is pushed down. Now quick. The battery's not going
-      to wait for us.
+    m_Localized: The middle plate is pushed down. Now quick. That battery will not
+      wait for a slow learner.
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149583
-    m_Localized: ALLIES? What could they be talking about.
+    m_Localized: ALLIES? What in blazes is High Command reporting about the Allies?
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149584
-    m_Localized: Maybe they're retreating. Afraid of us Germans.
+    m_Localized: Likely a full retreat - no doubt trembling before German steel.
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149585
-    m_Localized: They never stood a chance against us anyways.
+    m_Localized: They never stood a fighting chance against our lines anyway.
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149587
-    m_Localized: NEARING? What are the chances.
+    m_Localized: NEARING? <i>Verdammt</i>... what are the odds of that word appearing?
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149588
-    m_Localized: Finish decoding. I need the full context.
+    m_Localized: Finish decoding, <i>schnell</i>! I demand the full text!
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145664
-    m_Localized: You see UOM YZV? That's the Preamble.
+    m_Localized: 'Observe the header: UOM YZV. That is the Preamble.'
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145665
-    m_Localized: Open the rotor window.
+    m_Localized: Unlatch the rotor window - <i>sofort</i>!
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145666
-    m_Localized: Have you ever considered why the rotors have the numbers between
+    m_Localized: Ever wondered why the <i>Walzen</i> are stamped with numbers from
       01 to 26?
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145667
-    m_Localized: Each number corresponds to each alphabet, in chronological order.
+    m_Localized: Each number corresponds directly to a letter of the alphabet in
+      strict sequential order - 01 for A, 26 for Z.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145668
-    m_Localized: The UOM tells the initial rotor position. Dial the sender's three
-      letter message key into the rotor window.
+    m_Localized: UOM dictates the initial wheel alignment. Dial the sender's three-letter
+      message key into the rotor window.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145676
-    m_Localized: Type in YZV. The rotor positions will come to light. Remember what
-      lights up.
+    m_Localized: Strike YZV into the keyboard! The true rotor positions will illuminate.
+      Burn every letter into your memory.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145677
-    m_Localized: The left most rotor is set to M. We'll set it to 13.
+    m_Localized: The leftmost <i>Walze</i> decodes to M. It'll be set to 13.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145678
-    m_Localized: It's faster me telling you the number instead of you figuring it
-      out yourself. Now get the other two positions.
+    m_Localized: It's faster for me to bark the number than wait for a <i>Dummkopf</i>
+      to count on his fingers. Dial the remaining two positions!
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145679
-    m_Localized: A is 01 and N is 14.
+    m_Localized: A is 01 and N is 14 - keep it.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145680
-    m_Localized: The three letters that just appeared are the real rotor positions.
+    m_Localized: Those three letters that just illuminated are the true <i>Walzen</i>
+      positions for this dispatch.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145681
-    m_Localized: MAN. What are you waiting for? Move. Dial the rotor positions.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707334
-    m_Localized: Did you notice anything wrong with the middle rotor?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707336
-    m_Localized: It doesn't move. It only steps when that ring notch aligns.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707337
-    m_Localized: Still don't understand?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707338
-    m_Localized: Zoom into the notch. Logic seems too hard for you.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707341
-    m_Localized: Step aside. Let me align the notch correctly.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654324707342
-    m_Localized: Now keep an eye on the middle rotor.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654333095936
-    m_Localized: The middle wheel only rotates once after the right rotor makes a
-      complete turn
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5475654333095941
-    m_Localized: Bottom plate connects to the battery, middle connects to the plugboard
-      and top for the bulb.
+    m_Localized: MAN! Why are you standing frozen?! Move - dial those rotor positions
+      immediately
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067470
-    m_Localized: Test it out and find the busted one.
+    m_Localized: Test the circuit and isolate the dead bulb - <i>schnell</i>.
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067471
-    m_Localized: Once you've found it, get rid of it. Throw it in the bin so we don't
-      mix it with the new bulbs.
+    m_Localized: Once you identify the burned-out bulb, discard it straight into
+      the bin - never mix dead glass with live spares.
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067472
-    m_Localized: Then replace broken bulb with a new spare bulb. Or else, nothing
-      will light up.
+    m_Localized: Seat a fresh spare bulb into that socket, or the lampboard stays
+      dead!
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067473
-    m_Localized: Spare bulbs are on the right. I have to alert the garrison.
+    m_Localized: The spare bulbs are racked on the right. I must alert the garrison!
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067474
-    m_Localized: Have the board working before I get back, or I'll leave you behind.
+    m_Localized: Have that lampboard operational before I return, or I leave you
+      behind for the Allies!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5804013403496448
+    m_Localized: You've only finished half the job. Shut the rotor window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5804013403496449
+    m_Localized: "Commence encryption immediately - <i>vorw\uFFFDrts</i>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6137668227293184
+    m_Localized: <i>Verdammt</i> - another burned-out lamp?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6137668227293185
+    m_Localized: SYMMETRY! Isolate the dead socket and do not waste a single second
+      - <i>schnell</i>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6502533278195725
+    m_Localized: Enemy troops will breach this bunker any minute! Encipher the dispatch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6895342208409600
+    m_Localized: You have iron nerves after all, <i>Rekrut</i> - far too valuable
+      to die in a concrete hole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6524271034621961
+    m_Localized: Prepare to encipher an emergency distress report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6858616337326080
+    m_Localized: The dispatch isn't going to encrypt itself - hit a key. <i>LOS!</i>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6858616458960906
+    m_Localized: Make a single mistake and I'll throw you straight into the front
+      lines myself!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6903926673629184
+    m_Localized: Combinations are now in trillions. Absolutely uncrackable. The finest
+      of German inventions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648961
+    m_Localized: Luck's on your side. Don't relax until we evacuate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648962
+    m_Localized: Throw away that bulb and replace it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648964
+    m_Localized: Wrong start.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648965
+    m_Localized: You won't get the same result if the rotors aren't set properly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648966
+    m_Localized: Reset the rotors before doing anything.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648968
+    m_Localized: Good job. All steps taken preciously in hast.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739356612648969
+    m_Localized: Tap each key and find the broken bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025793
+    m_Localized: "<b><u>Arthur Scherbius Originally Patented Them for Banks</u></b><br>\uFFFD
+      German engineer Arthur Scherbius patented the original rotor concept in 1918.<br>\uFFFD
+      He designed them to protect commercial banking and corporate telegrams rather
+      than military secrets.<br>\uFFFD Early models were marketed at international
+      postal congresses in the 1920s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219073
+    m_Localized: <b><u>Encryption Setting:</u></b><br>EKMFLGDQVZNTOWYHXUSPAIBRCJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219074
+    m_Localized: <b><u>Encryption Setting:</u></b><br>AJDKSIRUXBLHWTMCQGZNPYFVOE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219075
+    m_Localized: <b><u>Encryption Setting:</u></b><br>BDFHJLCPRTXVZNYEIWGAKMUSQO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219076
+    m_Localized: <b><u>Encryption Setting:</u></b><br>ESOVPZJAYQUIRHXLNFTGKDCMWB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219077
+    m_Localized: <b><u>Encryption Setting:</u></b><br>VZBRGITYUPSDNHLXAWMJQOFECK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219078
+    m_Localized: <b><u>Notch Position:</u></b><br>Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219079
+    m_Localized: <b><u>Notch Position:</u></b><br>E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219080
+    m_Localized: <b><u>Notch Position:</u></b><br>V
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219081
+    m_Localized: <b><u>Notch Position:</u></b><br>J
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219082
+    m_Localized: <b><u>Notch Position:</u></b><br>Z
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139417219083
+    m_Localized: "<b><u>Alphabet Ring (<i>Ringstellung</i>)</u></b><br>\uFFFD A movable
+      metal ring stamped with A\uFFFDZ (or 01\uFFFD26) wrapped around the rotor's
+      core.<br>\uFFFD Operators pulled a locking pin to spin this ring into any of
+      26 positions before relocking it.<br>\uFFFD Adjusting the ring shifted the
+      link between the visible window letter and the internal wiring."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139421413376
+    m_Localized: "<b><u>Turnover Notch</u></b><br>\uFFFD Each alphabet ring had a
+      notch on its outer edge that acted like an odometer carry mechanism.<br>\uFFFD
+      When aligned with the notch, the stepping pawl caught the next rotor's ratchet
+      teeth to turn both together.<br>\uFFFD Standard rotors I\uFFFDV each had one
+      notch (at Q, E, V, J, or Z), turning the next wheel at R, F, W, K, or A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139421413377
+    m_Localized: "<b><u>The \"Double-Stepping\" Accident</u></b><br>\uFFFD Engineers
+      used a single stepping bar that pushed all three pawls against the rotors at
+      once.<br>\uFFFD When the middle rotor hit its notch, the pawl engaged both
+      the middle and left ratchets on the next keypress.<br>\uFFFD This forced the
+      middle rotor to step twice in a row, cutting unique positions from 17,576 down
+      to 16,900."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9135139421413378
+    m_Localized: "<b><u>Possible Combinations</u></b><br>\uFFFD Picking 3 rotors
+      out of 5 in any order created 60 possible wheel arrangements.<br>\uFFFD Factoring
+      in 17,576 starting positions and 676 effective ring settings gave 712,882,560
+      rotor configurations.<br>\uFFFD Adding the front plugboard multiplied the total
+      settings into the hundreds of trillions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9153643939880967
+    m_Localized: "<b><u>Materials & Cost</u></b><br>\uFFFD Each 10 cm rotor had an
+      insulated ebonite or Bakelite core with 26 wires and brass contacts.<br>\uFFFD
+      Exact individual rotor prices are unrecorded, though a full Enigma I machine
+      typically cost 1,000 to 1,500 <i>Reichsmarks</i> (roughly \uFFFD4,000 to \uFFFD7,000
+      in Great British Pounds today, adjusted for historical purchasing power).<br>\uFFFD
+      This made the mass-produced rotors relatively cheap compared to the whole machine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025794
+    m_Localized: "<b><u>They Clicked Like a Typewriter From Heavy Mechanical Force</u></b><br>\uFFFD
+      Pressing a key did not use an electric motor to turn the wheels.<br>\uFFFD
+      The operator's finger physically powered the entire mechanical ratcheting system.<br>\uFFFD
+      This required a firm, deliberate keystroke that produced a loud metallic clack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025795
+    m_Localized: "<b><u>Every Rotor Was Engraved With a Serial Number Matching Its
+      Machine</u></b><br>\uFFFD Each individual rotor carried a stamped serial number
+      alongside its Roman numeral.<br>\uFFFD Quartermasters used these numbers to
+      track spare rotor sets.<br>\uFFFD They also ensured matched mechanical tolerances
+      within a specific machine's casing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025796
+    m_Localized: "<b><u>Dust and Oil Residue Could Cause Electrical Misfires</u></b><br>\uFFFD
+      Electrical current passed through 26 sliding pin-to-plate contacts between
+      every adjacent rotor.<br>\uFFFD Operators were issued small brushes and chamois
+      cloths for routine maintenance.<br>\uFFFD Wiping away grease and oxidation
+      prevented letters from failing to light up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025797
+    m_Localized: "<b><u>A Single Wiring Mistake Ruined an Entire Day's Traffic</u></b><br>\uFFFD
+      Inserting two rotors in the wrong slots or misreading a ring setting by one
+      letter turned ciphertext into gibberish.<br>\uFFFD Radio operators were forced
+      to broadcast insecure repeat messages to fix the error.<br>\uFFFD Allied listeners
+      eagerly intercepted these repeated transmissions to aid decryption."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025798
+    m_Localized: "<b><u>The Swiss Military Modified Their Own Version of the Rotors</u></b><br>\uFFFD
+      Neutral Switzerland purchased commercial Enigma K machines in the 1930s.<br>\uFFFD
+      They rewired the rotors themselves to create the modified Swiss-K variant.<br>\uFFFD
+      They also altered the stepping mechanics so the middle rotor stepped differently
+      from the German military version."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9157875397025799
+    m_Localized: "<b><u>The Allies Built Spinning \"Bombes\" to Mimic the Rotors
+      at High Speed</u></b><br>\uFFFD Alan Turing and Gordon Welchman designed the
+      electromechanical <i>Bombe</i> to crack daily rotor settings.<br>\uFFFD The
+      machine housed dozens of spinning drums wired to replicate the exact internal
+      paths of Enigma rotors.<br>\uFFFD It tested thousands of wheel positions per
+      minute to eliminate impossible key settings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249729
+    m_Localized: "<b><u>Flat-Topped Envelope (<i>Halbkugelform</i>)</u></b><br>\uFFFD
+      Enigma I used specially shaped miniature incandescent bulbs with a flattened,
+      hemispherical glass envelope, approximately 12 mm wide and 20 mm high.<br>\uFFFD
+      Their low-profile shape allowed them to fit beneath the lampboard's thin letter-display
+      film without protruding excessively.<br>\uFFFD The design prevented unsuitable
+      bulbs from physically pressing against or burning the celluloid letter film."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249730
+    m_Localized: "<b><u>Tip-Free Evacuation & Filament</u></b><br>\uFFFD Enigma bulbs
+      contained a sealed glass envelope with a tungsten filament that produced light
+      when electrical current passed through it.<br>\uFFFD Their specialised flattened
+      construction differed from conventional spherical flashlight bulbs.<br>\uFFFD
+      The original German manual does not document their internal filament arrangement
+      or vacuum-sealing process."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249731
+    m_Localized: "<b><u>E10 Miniature Screw Base (<i>E10-Gewindesockel</i>)</u></b><br>\uFFFD
+      Each bulb used a miniature E10 Edison screw fitting with a nominal 10 mm threaded
+      metal base.<br>\uFFFD Individual bulbs could be unscrewed and replaced without
+      dismantling the lampboard.<br>\uFFFD Each socket used electrical contacts and
+      a spring-loaded counter-contact to maintain a reliable connection."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249732
+    m_Localized: "<b><u>Power Load & Dimming Switch (<i>Dunkel</i>/<i>Hell</i>)</u></b><br>\uFFFD
+      Each bulb was rated at 3.5 V and 0.2 A, while the Enigma used a dedicated 4.5
+      V battery (4,5 KZT 5).<br>\uFFFD The <i>Dunkel</i> setting was used with a
+      fresh battery, while <i>Hell</i> restored brightness as the battery voltage
+      declined.<br>\uFFFD The <i>Sammler</i> setting allowed external power supplies
+      of up to 4 V to operate the machine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249733
+    m_Localized: "<b><u>Two-Person Operation</u></b><br>\uFFFD Enigma I had no integrated
+      paper-tape printer, so ciphertext had to be recorded separately.<br>\uFFFD
+      One operator could press the keyboard and record the illuminated letters, or
+      two operators could divide these tasks.<br>\uFFFD Ciphertext was conventionally
+      recorded in groups of five letters to simplify transmission and reduce transcription
+      errors."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252914249734
+    m_Localized: "<b><u>Spare Bulb Rack & Field Use</u></b><br>\uFFFD A metal strip
+      inside the upper edge of the wooden lid held ten spare miniature bulbs.<br>\uFFFD
+      Operators could replace defective bulbs using the stored spares without dismantling
+      the machine.<br>\uFFFD Ordinary 12 mm flashlight bulbs could serve as emergency
+      replacements, although the correct specialised bulbs were preferred."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638336
+    m_Localized: "<b><u>Burnout Rates & Letter Frequency</u></b><br>\uFFFD Each keypress
+      illuminated one of the 26 lamps, corresponding to the resulting ciphertext
+      character.<br>\uFFFD Individual bulbs experienced different usage frequencies
+      depending on the distribution of ciphertext letters.<br>\uFFFD The original
+      manual warned that selecting <i>Hell</i> too early with a fresh battery could
+      cause premature bulb burnout."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638337
+    m_Localized: "<b><u>The \"Cold-Start\" Filament Shock</u></b><br>\uFFFD Enigma
+      bulbs used tungsten filaments, which produced light by heating a thin wire
+      with electrical current.<br>\uFFFD Cold tungsten has lower electrical resistance
+      than hot tungsten, potentially causing a brief initial current surge.<br>\uFFFD
+      Repeated temperature changes can contribute to filament fatigue, although no
+      unusual Enigma-specific failure rate is documented."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638338
+    m_Localized: "<b><u>Manufacturing Cost & Rationing</u></b><br>\uFFFD Enigma I
+      required specialised miniature bulbs with a 12 mm diameter, 3.5 V rating and
+      0.2 A operating current.<br>\uFFFD The original manual also specified nickel-plated
+      lamp sockets and acid-free soldered connections.<br>\uFFFD Exact manufacturers,
+      historical prices and specific military rationing arrangements have not been
+      reliably established."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638339
+    m_Localized: "<b><u>The \"Over-Voltage\" Battery Burnout</u></b><br>\uFFFD The
+      Enigma's 3.5 V bulbs were powered by a dedicated 4.5 V battery through its
+      brightness-control arrangement.<br>\uFFFD Operators selected <i>Dunkel</i>
+      with a fresh battery to prevent premature bulb burnout.<br>\uFFFD Selecting
+      <i>Hell</i> too early could shorten bulb life, as explicitly warned in the
+      original German manual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638340
+    m_Localized: "<b><u>Vibration Loosening the Screw Base</u></b><br>\uFFFD Each
+      of the 26 lamps was individually fitted into a miniature screw socket with
+      a spring-loaded electrical contact.<br>\uFFFD The original manual instructed
+      operators to check the counter-contact when a lamp failed to illuminate.<br>\uFFFD
+      Vibration could theoretically loosen electrical connections, but frequent bulb
+      loosening in military vehicles is not historically established."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638341
+    m_Localized: "<b><u>Corrosion & Contact Resistance</u></b><br>\uFFFD The Enigma
+      contained numerous electrical contacts beneath the keyboard, inside the rotors,
+      within the plugboard and beneath the lamps.<br>\uFFFD Dirt, oxidation and contamination
+      could interfere with electrical connections and prevent lamps from illuminating.<br>\uFFFD
+      The manual provided maintenance instructions, including protecting lamp contacts
+      from oil and checking faulty connections."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638342
+    m_Localized: "<b><u>Celluloid Warping & Scorching</u></b><br>\uFFFD The lampboard
+      used a thin celluloid letter-display film positioned directly above the indicator
+      bulbs.<br>\uFFFD Celluloid was highly flammable and could be damaged by contact
+      with unsuitable, hot incandescent bulbs.<br>\uFFFD The specially flattened
+      Enigma bulbs reduced the risk of physical interference and heat damage to the
+      display film."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638343
+    m_Localized: "<b><u>Captured Bulbs & Allied Enigma Research</u></b><br>\uFFFD
+      British and American intelligence organisations captured and examined German
+      Enigma machines during WWII.<br>\uFFFD The US Army's 6812th Signal Security
+      Detachment produced a technical report in 1945 documenting the machine's construction
+      and operation.<br>\uFFFD Allied cryptanalysts used captured Enigma equipment,
+      while the British <i>Bombe</i> helped discover Enigma settings rather than
+      functioning as an Enigma replica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252922638344
+    m_Localized: "<b><u>A Dead Bulb Could Interrupt an Encryption</u></b><br>\uFFFD
+      A failed lamp prevented operators from reliably identifying the corresponding
+      encrypted or decrypted character.<br>\uFFFD The original manual recommended
+      recording rotor positions approximately every 50 characters to simplify recovery
+      from errors.<br>\uFFFD Reusing identical settings did not automatically create
+      a cryptographic weakness; depths and predictable message keys (cillies) were
+      separate cryptographic vulnerabilities."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252926832640
+    m_Localized: "<b><u>Dedicated Lamp Testing (<i>Lampenpr\uFFFDfung</i>)</u></b><br>\uFFFD
+      Introduced from machine serial number 4388 onwards, this facility provided
+      a separate socket for testing individual bulbs.<br>\uFFFD Operators could insert
+      a bulb into the testing socket to check whether its filament was functioning.<br>\uFFFD
+      The bulb could be tested using either the <i>Dunkel</i> or <i>Hell</i> setting
+      without operating the encryption keyboard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252926832641
+    m_Localized: "<b><u>Dedicated Cable Testing (<i>Kabelpr\uFFFDfung</i>)</u></b><br>\uFFFD
+      Introduced alongside the lamp-testing facility from machine serial number 4388
+      onwards, this feature tested plugboard cable continuity.<br>\uFFFD Operators
+      connected a double-ended plugboard cable between two designated sockets to
+      complete the test circuit.<br>\uFFFD An illuminated test lamp indicated electrical
+      continuity, while moving the cable could reveal intermittent connection failures."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252926832642
+    m_Localized: "<b><u>Green Light-Diffusing Panel (<i>Zellonplatte</i>)</u></b><br>\uFFFD
+      The Enigma included a removable green translucent panel known as the <i>Zellonplatte</i>,
+      stored inside the wooden lid.<br>\uFFFD It could be fitted over the lampboard
+      to reduce glare and make illuminated letters easier to distinguish.<br>\uFFFD
+      The wooden lid could also be partially closed to shield the lampboard from
+      direct sunlight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9403252926832643
+    m_Localized: "<b><u>A Built-In Method for Recovering from Typing Errors</u></b><br>\uFFFD
+      Operators were instructed to record the rotor-window positions approximately
+      every 50 characters during long messages.<br>\uFFFD If an error occurred, the
+      machine could be returned to the most recently recorded positions to resume
+      processing.<br>\uFFFD This reduced the need to restart an entire message after
+      a transcription or mechanical error."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513608579899393
+    m_Localized: "<b><u>Daily Strip Removal (<i>Verbrennen</i>)</u></b><br>\uFFFD
+      Enigma key sheets were printed in reverse chronological order, with Day 31
+      at the top and Day 1 at the bottom.<br>\uFFFD The current day's entry could
+      be cut or torn off from the bottom after use.<br>\uFFFD Used key material was
+      destroyed to prevent enemies from recovering expired settings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985857
+    m_Localized: "<b><u>Emergency Destruction on Land</u></b><br>\uFFFD German military
+      procedures required sensitive cryptographic documents to be destroyed if capture
+      was imminent.<br>\uFFFD Burning was an established method of destroying cryptographic
+      material.<br>\uFFFD If burning was impossible, alternative effective destruction
+      methods were required."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985858
+    m_Localized: "<b><u>Emergency Destruction on Land</u></b><br>\uFFFD German military
+      procedures required sensitive cryptographic documents to be destroyed if capture
+      was imminent.<br>\uFFFD Burning was an established method of destroying cryptographic
+      material.<br>\uFFFD If burning was impossible, alternative effective destruction
+      methods were required."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985859
+    m_Localized: "<b><u>Water-Soluble Naval Key Material</u></b><br>\uFFFD The <i>Kriegsmarine</i>
+      (German Navy) used water-soluble ink on certain cryptographic documents.<br>\uFFFD
+      This allowed sensitive material to be destroyed using water if a ship risked
+      capture.<br>\uFFFD Standard <i>Heer</i> (Army) and <i>Luftwaffe</i> (Air Force)
+      Enigma I sheets were ordinary paper."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985860
+    m_Localized: "<b><u>Monthly Key Distribution (<i>Schl\uFFFDsseltafeln</i>)</u></b><br>\uFFFD
+      German Enigma settings were distributed in advance using printed monthly key
+      tables (<i>Schl\uFFFDsseltafeln</i>).<br>\uFFFD Each table contained daily
+      settings for a longer period, normally one month.<br>\uFFFD Daily settings
+      changed at midnight (0000 hours)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985861
+    m_Localized: "<b><u>Security Markings & Serial Numbers</u></b><br>\uFFFD Surviving
+      German key sheets carry individual identification numbers and security markings.<br>\uFFFD
+      Documents commonly carried markings such as <i>Geheim!</i> (Secret).<br>\uFFFD
+      Some sheets also included restrictions, such as <i>Nicht f\uFFFDr Flugzeugmaschinen!</i>
+      (Not for aircraft machines)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985862
+    m_Localized: "<b><u>Separate Keys for Different Radio Networks</u></b><br>\uFFFD
+      The <i>Wehrmacht</i> did not use one universal Enigma key for every military
+      unit.<br>\uFFFD Different communications areas (<i>Schl\uFFFDsselbereiche</i>)
+      received separate key material.<br>\uFFFD Examples of Allied network names
+      included <i>Luftwaffe</i> Red and other identified Enigma networks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985863
+    m_Localized: "<b><u>Captured Keys (Pinches)</u></b><br>\uFFFD Capturing a valid
+      key sheet could reveal the daily settings for its corresponding Enigma network.<br>\uFFFD
+      This could eliminate the need to recover those particular settings using <i>Bombe</i>
+      machines.<br>\uFFFD However, other cryptographic procedures and information
+      could still be necessary."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985864
+    m_Localized: "<b><u>Punishment for Failing to Destroy Keys</u></b><br>\uFFFD
+      Losing cryptographic material could constitute a serious military security
+      breach.<br>\uFFFD Specific punishments depended on the circumstances and applicable
+      military regulations.<br>\uFFFD However, claims of automatic court-martial
+      or fortress imprisonment are not sufficiently verified."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985865
+    m_Localized: "<b><u>The Non-Clashing Rotor Rule</u></b><br>\uFFFD German key
+      compilers prevented the same rotor from occupying the same position on consecutive
+      days.<br>\uFFFD Three rotors selected from five created 60 possible rotor orders.<br>\uFFFD
+      Knowing yesterday's order reduced tomorrow's possibilities to just 32."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985866
+    m_Localized: "<b><u>The Herivel Tip</u></b><br>\uFFFD British mathematician John
+      Herivel discovered this weakness in February 1940.<br>\uFFFD Careless or hurried
+      operators sometimes selected starting positions close to their ring settings.<br>\uFFFD
+      Bletchley Park exploited these predictable positions to narrow down possible
+      Enigma settings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985867
+    m_Localized: "<b><u>The 31-Day Key Table</u></b><br>\uFFFD Standard monthly Enigma
+      sheets commonly displayed 31 numbered daily entries.<br>\uFFFD Day 31 appeared
+      at the top, while Day 1 appeared at the bottom.<br>\uFFFD Shorter months also
+      contained 31 days, even though they were not used."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985868
+    m_Localized: "<b><u>Removal of Daily <i>Grundstellung</i></u></b><br>\uFFFD Before
+      15 September 1938, the key sheet specified a daily starting rotor position.<br>\uFFFD
+      From 15 September 1938, operators chose a separate starting position for each
+      message and transmitted it in clear.<br>\uFFFD The message key was still encrypted
+      twice at this stage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9513931188985869
+    m_Localized: "<b><u>The May 1940 Encryption Reform</u></b><br>\uFFFD On 1 May
+      1940, German procedures changed so the message key was encrypted only once
+      instead of twice.<br>\uFFFD This removed the repeated message-key indicator.<br>\uFFFD
+      The change undermined earlier Polish cryptanalytic methods that exploited the
+      repetition."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652291
+    m_Localized: "<b><u>Safety-Plastic Material (<i>Zellon</i>)</u></b><br>\uFFFD
+      <i>Zellon</i> (also written <i>Cellon</i>) was a German trade name associated
+      with cellulose acetate, a plastic used as a less flammable alternative to traditional
+      cellulose nitrate celluloid.<br>\uFFFD Unlike highly flammable nitrocellulose,
+      cellulose acetate offered improved fire resistance, although it was not completely
+      fireproof.<br>\uFFFD The Enigma's 1937 operating manual specifically identifies
+      its green lampboard filter as a <i>Zellonplatte</i>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652292
+    m_Localized: "<b><u>Masking Unlit Letters in Daylight</u></b><br>\uFFFD The green
+      <i>Zellon</i> panel was positioned above the transparent letter display, covering
+      all 26 letters.<br>\uFFFD It reduced the brightness of the incandescent lamps
+      and concealed the unlit letters.<br>\uFFFD According to the 1937 German operating
+      manual, this ensured that only the illuminated letter remained visible."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652293
+    m_Localized: "<b><u>Reducing Lamp Brightness & Protecting Operators' Eyes</u></b><br>\uFFFD
+      The green <i>Zellon</i> panel attenuated the light produced by the Enigma's
+      miniature incandescent bulbs.<br>\uFFFD The 1937 operating manual specifically
+      recommended using the filter in bright sunshine and to spare the operator's
+      eyes.<br>\uFFFD The filter worked alongside the electrical <i>Dunkel</i>/<i>Hell</i>
+      brightness settings, providing an additional way to control the visibility
+      of the lampboard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652294
+    m_Localized: "<b><u>Paired With the Adjustable Wooden Sunshade</u></b><br>\uFFFD
+      In intense sunlight, the green filter could be supplemented by adjusting the
+      Enigma's wooden protective case.<br>\uFFFD The 1937 German manual instructed
+      operators to pull the cover hinges forwards and partially lower the wooden
+      lid.<br>\uFFFD This created an adjustable sunshade that helped protect the
+      lampboard from direct sunlight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652296
+    m_Localized: "<b><u>The Lacquered Lid Reference Sheet (<i>Merkblatt</i>)</u></b><br>\uFFFD
+      The inside of the Enigma I's wooden protective lid featured a printed reference
+      table converting letters A\uFFFDZ into their corresponding numbers 01\uFFFD26.<br>\uFFFD
+      The table helped operators translate letter-based rotor positions into the
+      numerical settings displayed by their Enigma I machine.<br>\uFFFD The reference
+      table was part of the lid's operating information, although its permanent attachment
+      and protective lacquer finish have not been conclusively established."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652297
+    m_Localized: "<b><u>Lid Document Clip (<i>Blatthalter</i>)</u></b><br>\uFFFD
+      The inside of the Enigma's wooden lid contained a built-in document holder
+      called the <i>Blatthalter</i>.<br>\uFFFD According to the 1937 German operating
+      manual, it kept operating texts conveniently positioned in front of the operator.<br>\uFFFD
+      It allowed operators to consult their paperwork while encrypting or decrypting
+      messages without constantly searching for loose documents."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652298
+    m_Localized: "<b><u>Why the Conversion Table Was Needed</u></b><br>\uFFFD Standard
+      <i>Wehrmacht</i> Enigma I machines used rotor rings marked with two-digit numbers
+      01\uFFFD26 rather than letters A\uFFFDZ.<br>\uFFFD Other Enigma variants used
+      lettered rotor rings, meaning operators could encounter both numerical and
+      alphabetical rotor positions.<br>\uFFFD The conversion table provided a quick
+      reference for translating between the two systems, allowing operators to use
+      letter-based instructions with numbered rotor windows."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652299
+    m_Localized: "<b><u>Translating Key Sheets & Rotor Positions</u></b><br>\uFFFD
+      Daily key sheets (<i>Schl\uFFFDsseltafeln</i>) specified settings such as rotor
+      order (<i>Walzenlage</i>), ring settings (<i>Ringstellung</i>) and initial
+      rotor positions (<i>Grundstellung</i>).<br>\uFFFD Letter-based rotor positions
+      could be converted into numbers using the lid reference table (e.g. FNB ? 06
+      14 02).<br>\uFFFD Ring settings and starting positions were separate settings,
+      and their representation depended on the particular key sheet and operating
+      procedure."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9937253936652300
+    m_Localized: "<b><u>Reducing Mental Counting Errors</u></b><br>\uFFFD Having
+      A = 01 through Z = 26 printed directly inside the lid allowed operators to
+      convert letters into numbers without manually counting through the alphabet.<br>\uFFFD
+      Middle-alphabet letters such as M = 13, N = 14, Q = 17 and R = 18 could otherwise
+      require additional mental counting.<br>\uFFFD Keeping the reference immediately
+      available made setting the machine more convenient and reduced opportunities
+      for conversion mistakes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384079
+    m_Localized: That's your last question. Get on with decoding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384078
+    m_Localized: When all the settings are identical, if A give P, then P must give
+      A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384077
+    m_Localized: Think about the path. If pressing A goes to P, then the path for
+      P is just the reverse from A to P.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384076
+    m_Localized: Burn this into your skull. The Enigma is completely symmetric.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384075
+    m_Localized: Another question? Are you now wondering why the same encrypting
+      machine decrypts the message?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384095
+    m_Localized: "<b><u>Military Plugboard Development</u></b><br>\uFFFD The German
+      Army's Enigma I featured a configurable front plugboard (<i>Steckerbrett</i>),
+      which added another layer of letter substitution to the encryption process.<br>\uFFFD
+      Commercial models such as the Enigma D omitted this military-style plugboard,
+      although military Enigma variants did not all share an identical design.<br>\uFFFD
+      The final Enigma I entered German Army service on 1 June 1930, following military
+      development during the late 1920s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384096
+    m_Localized: "<b><u>Letter and Number Markings</u></b><br>\uFFFD The Enigma I
+      plugboard positions were marked with capital letters from A\uFFFDZ, not both
+      letters and numbers.<br>\uFFFD <i>Kriegsmarine</i> Enigma M1\uFFFDM4 machines
+      instead used numerical plugboard markings from 01\uFFFD26.<br>\uFFFD A letter-to-number
+      conversion table was provided for translating settings, but this did not mean
+      the Enigma I plugboard itself had dual markings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384097
+    m_Localized: "<b><u>Internal Spring-Loaded Shorting Contacts</u></b><br>\uFFFD
+      Behind each letter position was a spring-loaded shorting mechanism connecting
+      its upper and lower electrical contacts.<br>\uFFFD When no cable was inserted,
+      the contacts remained connected, allowing the letter to pass through the plugboard
+      unchanged.<br>\uFFFD Inserting a plug separated the contacts and redirected
+      the electrical current through the connecting cable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384098
+    m_Localized: "<b><u>Protective Wooden Drop-Flap (<i>Klappe</i>)</u></b><br>\uFFFD
+      The wooden transport case featured a hinged front flap covering the plugboard
+      during storage and operation.<br>\uFFFD Some surviving machines have the instruction
+      <i>Klappe schlie\uFFFDen</i> (\"close flap\") stamped onto the inside of the
+      wooden panel.<br>\uFFFD Closing the flap pressed the plugs fully into their
+      sockets, helping ensure reliable electrical connections."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952919384099
+    m_Localized: "<b><u>Cable-Test Sockets (<i>Kabelpr\uFFFDfung</i>)</u></b><br>\uFFFD
+      From serial number A4388 onward, two additional test sockets were installed
+      at the extreme left and right ends of the plugboard's middle row.<br>\uFFFD
+      These sockets were marked with red dots and connected to a dedicated <i>Kabelpr\uFFFDfung</i>
+      test lamp on the left side of the lampboard.<br>\uFFFD Operators inserted the
+      cable plugs into the test sockets and moved the cable to check its continuity
+      and detect intermittent breaks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161280
+    m_Localized: "<b><u>Daily Plugboard Settings and Cable Count</u></b><br>\uFFFD
+      The Army initially prescribed six letter pairs, increasing to five\uFFFDeight
+      pairs on 1 October 1936, then seven\uFFFDten pairs on 1 January 1939.<br>\uFFFD
+      Ten pairs became the normal later-war arrangement, connecting 20 letters and
+      leaving six letters unpatched.<br>\uFFFD A 1937 operating manual lists eight
+      double-ended cables, while surviving machines and museum records document ten
+      or twelve, so the exact number supplied was not universal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161281
+    m_Localized: "<b><u>Standard Patch Cable Construction</u></b><br>\uFFFD Enigma
+      I patch cables were approximately 20 cm long and covered in braided fabric.<br>\uFFFD
+      Each end featured an insulated plug body, commonly made from black Bakelite,
+      containing two parallel metal contact pins.<br>\uFFFD The cables contained
+      two internal electrical conductors connecting the contacts at opposite ends."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161282
+    m_Localized: "<b><u>Asymmetric Thick and Thin Pins</u></b><br>\uFFFD Each cable
+      plug featured two different-sized pins, with the thicker upper pin measuring
+      approximately 4 mm and the thinner lower pin approximately 3 mm.<br>\uFFFD
+      The corresponding plugboard contacts had different diameters to accommodate
+      these pins.<br>\uFFFD This asymmetric arrangement prevented operators from
+      inserting the cables upside down."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161283
+    m_Localized: "<b><u>Standard Plugs and Interchangeability</u></b><br>\uFFFD Ordinary
+      Enigma I patch cables were interchangeable and did not require individual letter
+      or number markings.<br>\uFFFD Operators could connect any two letter positions
+      using the same standard cable design.<br>\uFFFD The electrical connection swapped
+      both letters reciprocally, regardless of which end of the cable received the
+      incoming current."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161284
+    m_Localized: "<b><u>Internal Cross-Wiring and Reciprocity</u></b><br>\uFFFD The
+      two conductors inside each cable were crossed, connecting the thick pin at
+      one end to the thin pin at the opposite end, and vice versa.<br>\uFFFD Connecting
+      A to M therefore caused A to become M and M to become A.<br>\uFFFD This reciprocal
+      arrangement preserved the machine's ability to decrypt messages using exactly
+      the same settings used for encryption."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161285
+    m_Localized: "<b><u>Incompatibility with Naval Enigma Plugs</u></b><br>\uFFFD
+      <i>Kriegsmarine</i> Enigma M1\uFFFDM4 cables used the same general asymmetric
+      two-pin design as Army Enigma I cables.<br>\uFFFD However, their pins were
+      approximately 4 mm longer, making the two cable types mechanically incompatible.<br>\uFFFD
+      Inserting longer naval plugs into an Enigma I plugboard risked damaging its
+      internal contacts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161286
+    m_Localized: "<b><u>Gordon Welchman's Diagonal Board</u></b><br>\uFFFD The reciprocal
+      plugboard connections meant that if A connected to M, M automatically connected
+      to A.<br>\uFFFD In 1940, British cryptanalyst Gordon Welchman developed the
+      Diagonal Board for the electromechanical <i>Bombe</i> to exploit this relationship.<br>\uFFFD
+      Its 26 \uFFFD 26 arrangement linked corresponding letter-pair assumptions,
+      helping the <i>Bombe</i> identify contradictions and eliminate incorrect solutions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161287
+    m_Localized: "<b><u>Using All 13 Cables Could Reduce the Keyspace</u></b><br>\uFFFD
+      Although 13 cables could physically occupy every letter position, using every
+      cable did not maximise the number of possible configurations.<br>\uFFFD 11
+      cables produced approximately 205.55 trillion possible arrangements, compared
+      with approximately 150.74 trillion for 10 cables.<br>\uFFFD Using all 13 cables
+      reduced the possibilities to approximately 7.91 trillion, because no letters
+      remained unpaired."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161288
+    m_Localized: "<b><u>Polish Mathematicians and Permutation Cycles</u></b><br>\uFFFD
+      In 1932, Polish mathematician Marian Rejewski exploited the German procedure
+      of encrypting each three-letter message key twice.<br>\uFFFD He compared the
+      resulting letter permutations and investigated their mathematical cycle structures.<br>\uFFFD
+      The plugboard altered the identities of letters within these cycles but preserved
+      their lengths, allowing him to recover the underlying rotor configurations
+      without knowing the daily plugboard settings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161289
+    m_Localized: "<b><u>The Six Unplugged Letters</u></b><br>\uFFFD With ten cables
+      connecting twenty letters, six letters remained unconnected and were described
+      as self-steckered.<br>\uFFFD These letters passed through the plugboard unchanged,
+      without receiving an additional plugboard substitution.<br>\uFFFD They were
+      still scrambled by the rotors, meaning an unplugged letter did not automatically
+      emerge as the same letter in the ciphertext."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161290
+    m_Localized: "<b><u>The 1944 <i>Enigma Uhr</i> and Reciprocal Connections</u></b><br>\uFFFD
+      The <i>Luftwaffe</i> introduced the <i>Enigma Uhr</i> in July 1944 as an external
+      attachment replacing the ordinary plugboard cable connections.<br>\uFFFD Its
+      40-position rotary switch provided alternative electrical configurations, many
+      of which were non-reciprocal.<br>\uFFFD This removed the ordinary plugboard's
+      simple reciprocal-pairing property, making the Diagonal Board's usual assumptions
+      inapplicable to those messages."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161291
+    m_Localized: "<b><u>Unverified Restrictions on Plugboard Pairings</u></b><br>\uFFFD
+      There is no sufficiently reliable evidence that German key-sheet compilers
+      generally prohibited repeating identical plugboard pairs on consecutive days.<br>\uFFFD
+      There is also no established general rule against connecting alphabetically
+      adjacent letters, such as A\uFFFDB or B\uFFFDC.<br>\uFFFD Daily plugboard settings
+      were distributed through military key sheets, but the alleged restrictions
+      should not be presented as historical facts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161292
+    m_Localized: "<b><u>What Happens If a Patch Cable Is Only Partially Connected?
+      (1)</u></b><br>\uFFFD Each unoccupied plugboard position normally had a spring-loaded
+      contact connecting its upper and lower electrical terminals.<br>\uFFFD Inserting
+      one end of a cable separated these contacts, redirecting the electrical connection
+      through the cable.<br>\uFFFD Leaving the other end disconnected therefore created
+      an open circuit rather than a functioning letter substitution."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10304952936161293
+    m_Localized: "<b><u>What Happens If a Patch Cable Is Only Partially Connected?
+      (2)</u></b><br>\uFFFD If one end of a cable was inserted into letter A while
+      the opposite end dangled freely, pressing A would send electrical current into
+      the disconnected cable.<br>\uFFFD The open end prevented the electrical circuit
+      from completing its normal path through the rotors and reflector.<br>\uFFFD
+      Consequently, no corresponding lamp would illuminate when A was pressed."
     m_Metadata:
       m_Items: []
   references:

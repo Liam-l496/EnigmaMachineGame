@@ -52,6 +52,9 @@ public class PlayerPickUpScript : MonoBehaviour
     [Header("Sound Effects")]
     public AudioClip pickingUpSound;
 
+    [Header("Reset Rotation Button")]
+    [SerializeField] GameObject resetRotationButton;
+
 
     private void Awake()
     {
@@ -97,7 +100,7 @@ public class PlayerPickUpScript : MonoBehaviour
         // print("LATE UPDATE WrongObjectClicked +  " + wrongObjectClicked + "       sameObjectClicked  + " + sameObjectClicked);
         if (somethingElseClicked && wrongObjectClicked)
         {
-            // print("SOMETHING ELSE CLICKED + " + somethingElseClicked);
+            print("[][] SOMETHING ELSE CLICKED + " + somethingElseClicked);
             playerInteraction.mouseClick = true;
             playerInteraction.currentInteractable = anotherInteractableClicked;
             anotherInteractableClicked = null;
@@ -142,27 +145,30 @@ public class PlayerPickUpScript : MonoBehaviour
 
 
     public void PickUpObject(Interactable pickUpObj)
-        {
-            currentlyHolding = true;
-            heldObject = pickUpObj; //assign heldObj to the object that was hit by the raycast (no longer == null)
-            heldObjectTransform = pickUpObj.GetComponent<Transform>(); //assign Rigidbody
-            
-            heldObject.isSelected = true;
-            heldObject.runInitialScript = true;
+    {
+        currentlyHolding = true;
+        heldObject = pickUpObj; //assign heldObj to the object that was hit by the raycast (no longer == null)
+        heldObjectTransform = pickUpObj.GetComponent<Transform>(); //assign Rigidbody
+        
+        heldObject.isSelected = true;
+        heldObject.runInitialScript = true;
 
 
-            originalHeldPosition = heldObjectTransform.position;
-            originalHeldRotation = heldObjectTransform.rotation;
-            inAnimation = true;
-            animationEndPosition = holdPosition.position;
-            heldObject.UpdatePickUpState(true);
+        originalHeldPosition = heldObjectTransform.position;
+        originalHeldRotation = heldObjectTransform.rotation;
+        inAnimation = true;
+        animationEndPosition = holdPosition.position;
+        heldObject.UpdatePickUpState(true);
 
-            minDistance = heldObject.minDistance;
-            maxDistance = heldObject.maxDistance;
+        minDistance = heldObject.minDistance;
+        maxDistance = heldObject.maxDistance;
 
-            wrongObjectClicked = false;
-            SoundEffectManagerScript.Instance.PlaySoundFXClip(pickingUpSound, transform, 1f);
-        }
+        ShowDescriptionScript.Instance.DisplayDescription(heldObject.interactableName);
+        ActivateDefaultRotateButton(true);
+
+        wrongObjectClicked = false;
+        SoundEffectManagerScript.Instance.PlaySoundFXClip(pickingUpSound, transform, 1f);
+    }
 
     public void PutDownObject()
     {
@@ -179,6 +185,9 @@ public class PlayerPickUpScript : MonoBehaviour
         heldObject = null;
         inAnimation = true;
         wrongObjectClicked = false;
+
+        ShowDescriptionScript.Instance.ClearCurrentBoxes();
+        ActivateDefaultRotateButton(false);
         SoundEffectManagerScript.Instance.PlaySoundFXClip(pickingUpSound, transform, 1f);
     }
 
@@ -255,6 +264,19 @@ public class PlayerPickUpScript : MonoBehaviour
         sameObjectClicked = false;
         wrongObjectClicked = false;
         anotherInteractableClicked = null;
+    }
 
+    private void ActivateDefaultRotateButton(bool enable)
+    {
+        if (heldObject == null)
+        {
+            enable = false;
+        }
+        resetRotationButton.SetActive(enable);
+    }
+
+    public void ResetRotation()
+    {
+        inAnimation = true;
     }
 }

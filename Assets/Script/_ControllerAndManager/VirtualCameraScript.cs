@@ -56,6 +56,13 @@ public class VirtualCameraScript : MonoBehaviour
     public GameObject cameraPlugBoardBLight;
     public CinemachineVirtualCamera cameraPlugBoardL;
     public GameObject cameraPlugBoardLLight;
+    public CinemachineVirtualCamera cameraPowerInteractable;
+    public CinemachineVirtualCamera cameraExtraBulbInteractable;
+    public CinemachineVirtualCamera cameraGreenGlassInteractable;
+    public CinemachineVirtualCamera cameraInstructionInteractable;
+    public CinemachineVirtualCamera cameraExtraPlugInteractable;
+
+
 
 
 
@@ -125,6 +132,13 @@ public class VirtualCameraScript : MonoBehaviour
         cameraPlugBoardA.Priority = CAMERA_DEACTIVE;
         cameraPlugBoardB.Priority = CAMERA_DEACTIVE;
         cameraPlugBoardL.Priority = CAMERA_DEACTIVE;
+
+        cameraPowerInteractable.Priority = CAMERA_DEACTIVE;
+        cameraExtraBulbInteractable.Priority = CAMERA_DEACTIVE;
+        cameraGreenGlassInteractable.Priority = CAMERA_DEACTIVE;
+        cameraInstructionInteractable.Priority = CAMERA_DEACTIVE;
+        cameraExtraPlugInteractable.Priority = CAMERA_DEACTIVE;
+
         // DeactivateAllActions();
     }
 
@@ -352,5 +366,31 @@ public class VirtualCameraScript : MonoBehaviour
         DeactiveAllCamera();
         cameraThirdRotor.Priority = CAMERA_ACTIVE;
         cameraThirdRotorLight.SetActive(true);
+    }
+
+    public void ActivateCameraPowerInteractable()
+    {
+        DeactiveAllCamera();
+        cameraPowerInteractable.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraExtraBulbInteractable()
+    {
+        DeactiveAllCamera();
+        cameraExtraBulbInteractable.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraGreenGlassInteractable()
+    {
+        DeactiveAllCamera();
+        cameraGreenGlassInteractable.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraInstructionInteractable()
+    {
+        DeactiveAllCamera();
+        cameraInstructionInteractable.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraExtraPlugInteractable()
+    {
+        DeactiveAllCamera();
+        cameraExtraPlugInteractable.Priority = CAMERA_ACTIVE;
     }
 }

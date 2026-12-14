@@ -20,6 +20,9 @@ public class SoundEffectManagerScript : MonoBehaviour
     public AudioClip waterDropletSound;
     public float waterDropletSoundVolume;
 
+    [Header("Starting Position")]
+    public Transform[] startingPosition;
+
     private List<AudioSource> activeLoops = new List<AudioSource>();
 
     private void Awake()
@@ -35,11 +38,18 @@ public class SoundEffectManagerScript : MonoBehaviour
 
     void Start()
     {
-        PlayLoopingClip(windSound1, windSound1Volume, false);
-        PlayLoopingClip(windSound2, windSound2Volume, false);
-        PlayLoopingClip(whiteNoise, whiteNoiseVolume, false);
-        PlayLoopingClip(footStepNoise, footStepNoiseVolume, false);
-        PlayLoopingClip(waterDropletSound, waterDropletSoundVolume, false);
+        PlayLoopingClip(windSound1, windSound1Volume, false, GetRandomTransform());
+        PlayLoopingClip(windSound2, windSound2Volume, false, GetRandomTransform());
+        PlayLoopingClip(whiteNoise, whiteNoiseVolume, false, GetRandomTransform());
+        PlayLoopingClip(footStepNoise, footStepNoiseVolume, false, GetRandomTransform());
+        PlayLoopingClip(waterDropletSound, waterDropletSoundVolume, false, GetRandomTransform());
+    }
+
+    public Transform GetRandomTransform()
+    {
+        print($"startingPosition.Length = {startingPosition.Length}");
+        int index = Random.Range(0, startingPosition.Length);
+        return startingPosition[index];
     }
 
     public void PlaySoundFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
@@ -70,8 +80,8 @@ public class SoundEffectManagerScript : MonoBehaviour
         float clipLength = audioSource.clip.length;
 
         Destroy(audioSource.gameObject, clipLength);
-}
-    public AudioSource PlayLoopingClip(AudioClip audioClip, float volume, bool stopExistingLoops = true)
+    }
+    public AudioSource PlayLoopingClip(AudioClip audioClip, float volume, bool stopExistingLoops, Transform noisePosition)
     {
         if (stopExistingLoops)
         {

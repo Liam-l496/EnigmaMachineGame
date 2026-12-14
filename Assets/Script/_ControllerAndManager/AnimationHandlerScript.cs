@@ -20,13 +20,15 @@ public class AnimationHandlerScript : MonoBehaviour
 
     [Header("Box Wooden")]
     [SerializeField] Animator animatorBoxWooden;
-    [SerializeField] BoxCollider colliderBoxWoodenLid;
+    [SerializeField] BoxCollider colliderBoxWoodenLidBig;
+    [SerializeField] BoxCollider colliderBoxWoodenLidSmall;
     [SerializeField] BoxCollider colliderPlugBoardFlap;
 
     [SerializeField] AudioClip WoodenLidOpeningAudio;
     [SerializeField] AudioClip WoodenLidClosingAudio;
     private int openWoodenBoxHash;
     private int plugBoardLidOpenHash;
+    [SerializeField] PlugBoardController plugBoardController;
 
     [Header("Black Cover Flap")]
     [SerializeField] Animator animatorBlackFlapCover;
@@ -64,6 +66,11 @@ public class AnimationHandlerScript : MonoBehaviour
     [SerializeField] BoxCollider colliderKeyBoardHolder;
     // private int hashActuatorBar;
 
+    [Header("Story Mode Variable")]
+    public bool storyMode = false;
+    public bool mainMenu = false;
+    public bool ExtraDetail = false;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -95,10 +102,13 @@ public class AnimationHandlerScript : MonoBehaviour
 
     void Update()
     {
-        // UpdateColliderWoodenBox();
-        // UpdateColliderBlackCoverFlap();
-        // UpdateColliderReflector();
-        // UpdateColliderBatteryBox();
+        if (!storyMode && !mainMenu && !ExtraDetail) {
+            UpdateColliderWoodenBox();
+            UpdateColliderBlackCoverFlap();
+            UpdateColliderReflector();
+            UpdateColliderBatteryBox();
+            print("UPDATING COLLISION");
+        }
 
         if (brain == null) return;
 
@@ -151,7 +161,26 @@ public class AnimationHandlerScript : MonoBehaviour
         {
             virtualCamera.ActivateCameraOverall();
             SoundEffectManagerScript.Instance.PlaySoundFXClip(WoodenLidClosingAudio, transform, 1f);
+            plugBoardController.DeleteLastPlug();
         }
+        EnigmaMachineInteractableControllerScript.Instance.EnableSpareBulb(virtualCamera.cameraPlugBoard.Priority <= virtualCamera.cameraOverall.Priority);
+    }
+
+    public void UpdatePlugBoardCamera()
+    {
+        if (!animatorBoxWooden.GetBool(plugBoardLidOpenHash))
+        {
+            UpdatePlugBoardState();
+        }
+        else if (virtualCamera.cameraPlugBoard.Priority <= virtualCamera.cameraOverall.Priority)
+        {
+            virtualCamera.ActivateCameraPlugBoard();
+        }
+        else
+        {
+            virtualCamera.ActivateCameraOverall();
+        }
+        EnigmaMachineInteractableControllerScript.Instance.EnableSpareBulb(virtualCamera.cameraPlugBoard.Priority <= virtualCamera.cameraOverall.Priority);
     }
 
     public bool ReturnPlugBoardState()
@@ -161,8 +190,13 @@ public class AnimationHandlerScript : MonoBehaviour
 
     private void UpdateColliderWoodenBox()
     {
-        colliderPlugBoardFlap.enabled = animatorBoxWooden.GetBool(openWoodenBoxHash);
-        colliderBoxWoodenLid.enabled = !animatorBoxWooden.GetBool(plugBoardLidOpenHash) && !animatorBlackFlapCover.GetBool(hashBlackFlapCover);
+        bool cannotReactWithLid = !animatorBoxWooden.GetBool(plugBoardLidOpenHash) && !animatorBlackFlapCover.GetBool(hashBlackFlapCover);
+        colliderBoxWoodenLidBig.enabled = cannotReactWithLid && !animatorBoxWooden.GetBool(openWoodenBoxHash);
+        colliderBoxWoodenLidSmall.enabled = cannotReactWithLid && animatorBoxWooden.GetBool(openWoodenBoxHash);
+
+        colliderPlugBoardFlap.enabled = animatorBoxWooden.GetBool(openWoodenBoxHash) && plugBoardController.CanCloseLid();
+
+        
     }
 
     /// <summary>
@@ -177,6 +211,7 @@ public class AnimationHandlerScript : MonoBehaviour
             virtualCamera.ActivateCameraBlackCoverFlap();
             SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound, transform, 1f);
             SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound2, transform, 1f);
+            ExtraDetailScript.Instance.UpdateLidState(false);
 
         }
         else
@@ -185,6 +220,7 @@ public class AnimationHandlerScript : MonoBehaviour
             virtualCamera.ActivateCameraOverall();
             SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapClosingSound, transform, 1f);
             SoundEffectManagerScript.Instance.PlaySoundFXClip(blackFlapOpeningSound2, transform, 1f);
+            ExtraDetailScript.Instance.UpdateLidState(true);
         }
     }
 
@@ -218,10 +254,13 @@ public class AnimationHandlerScript : MonoBehaviour
     }
     private void UpdateColliderBlackCoverFlap()
     {
-        colliderBlackFlapCover.enabled = !(animatorBlackFlapCover.GetBool(hashPowerLever) || animatorBlackFlapCover.GetBool(hashWindowFlap))
+        // colliderBlackFlapCover.enabled = !(animatorBlackFlapCover.GetBool(hashPowerLever) || animatorBlackFlapCover.GetBool(hashWindowFlap))
+        //                                 && animatorReflector.GetBool(hashReflectorHolding)
+        //                                 && !animatorBatteryBox.GetBool(hashBatteryLidOpen);
+        colliderBlackFlapCover.enabled = !animatorBlackFlapCover.GetBool(hashWindowFlap)
                                         && animatorReflector.GetBool(hashReflectorHolding)
                                         && !animatorBatteryBox.GetBool(hashBatteryLidOpen);
-        colliderPowerLever.enabled = !animatorBlackFlapCover.GetBool(hashBlackFlapCover);
+        // colliderPowerLever.enabled = !animatorBlackFlapCover.GetBool(hashBlackFlapCover);
         colliderWindowFlap.enabled = !animatorBlackFlapCover.GetBool(hashBlackFlapCover);
     }
 
@@ -290,6 +329,18 @@ public class AnimationHandlerScript : MonoBehaviour
         if (virtualCamera.cameraLampBoard.Priority <= virtualCamera.cameraBlackCoverFlap.Priority)
         {
             virtualCamera.ActivateCameraLampBoard();
+        }
+        else
+        {
+            virtualCamera.ActivateCameraBlackCoverFlap();
+        }
+    }
+
+    public void UpdateLookInsideState()
+    {
+        if (virtualCamera.cameraPowerToSwitchLeft.Priority <= virtualCamera.cameraBlackCoverFlap.Priority)
+        {
+            virtualCamera.ActivateCameraPowerToSwitchLeft();
         }
         else
         {

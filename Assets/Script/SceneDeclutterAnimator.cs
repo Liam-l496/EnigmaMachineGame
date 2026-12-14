@@ -91,6 +91,33 @@ public class SceneDeclutterAnimator : MonoBehaviour
         AnimateDown(transforms);
     }
 
+    public void AnimateUp(GameObject objects)
+    {
+        if (objects == null)
+            return;
+
+        List<Transform> transforms = new List<Transform>
+        {
+            objects.transform
+        };
+
+
+        AnimateUp(transforms);
+    }
+
+    public void AnimateDown(GameObject objects)
+    {
+        if (objects == null)
+            return;
+
+        List<Transform> transforms = new List<Transform>
+        {
+            objects.transform
+        };
+
+        AnimateDown(transforms);
+    }
+
     // --------------------------------------------------
     // FIND OBJECTS THAT CAN BE ANIMATED
     // --------------------------------------------------
@@ -169,6 +196,32 @@ public class SceneDeclutterAnimator : MonoBehaviour
         StartCoroutine(AnimateSequence(animatableObjects, moveUp));
     }
 
+    // private IEnumerator AnimateSequence(
+    //     List<Transform> objects,
+    //     bool moveUp)
+    // {
+    //     activeSequenceCount++;
+
+    //     foreach (Transform obj in objects)
+    //     {
+    //         if (obj == null)
+    //             continue;
+
+    //         if (!originalPositions.ContainsKey(obj))
+    //         {
+    //             originalPositions[obj] = useLocalPosition
+    //                 ? obj.localPosition
+    //                 : obj.position;
+    //         }
+
+    //         if (moveUp && !obj.gameObject.activeSelf)
+    //             obj.gameObject.SetActive(true);
+
+    //         Vector3 originalPosition = originalPositions[obj];
+
+    //         Vector3 targetPosition = moveUp
+    //             ? originalPosition + Vector3.up * moveDistance
+    //             : originalPosition;
     private IEnumerator AnimateSequence(
         List<Transform> objects,
         bool moveUp)
@@ -182,12 +235,16 @@ public class SceneDeclutterAnimator : MonoBehaviour
 
             if (!originalPositions.ContainsKey(obj))
             {
-                originalPositions[obj] = useLocalPosition
+                Vector3 current = useLocalPosition
                     ? obj.localPosition
                     : obj.position;
+
+                originalPositions[obj] = moveUp
+                    ? current
+                    : current - Vector3.up * moveDistance;
             }
 
-            if (moveUp && !obj.gameObject.activeSelf)
+            if (!obj.gameObject.activeSelf)
                 obj.gameObject.SetActive(true);
 
             Vector3 originalPosition = originalPositions[obj];
@@ -195,6 +252,7 @@ public class SceneDeclutterAnimator : MonoBehaviour
             Vector3 targetPosition = moveUp
                 ? originalPosition + Vector3.up * moveDistance
                 : originalPosition;
+
 
             // Check whether this object is already animating.
             if (activeAnimations.TryGetValue(

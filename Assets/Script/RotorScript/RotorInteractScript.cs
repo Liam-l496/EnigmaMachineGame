@@ -96,9 +96,70 @@ public class RotorInteractScript: MonoBehaviour
         colliderInnerTube.enabled = false;
     }
 
+    // void Update()
+    // {
+    //     // EnableCables();
+    //     if (inAnimationLeft || inAnimationRight)
+    //     {
+    //         SetPosition();
+    //         if (inAnimationLeft) inAnimationLeft = Animation(transformLeft, endPositionLeft, currentVelocityLeft);
+    //         if (inAnimationRight) inAnimationRight = Animation(transformRight, endPositionRight, currentVelocityRight);
+    //         justFinishedAnimation = !(inAnimationLeft || inAnimationRight);
+    //         return;
+    //     }
+    //     if (justFinishedAnimation)
+    //     {
+    //         if (!open)
+    //         {
+    //             cableAssigner.ChangeAllRopesEnabled(false);
+    //         }
+    //         justFinishedAnimation = false;
+    //     }
+
+    //     if (!interactable.isSelected) return;
+
+    //     print($"OPENING ROTOR: {interactable.isSelected}");
+
+    //     if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
+    //     {
+    //         Vector2 currentMousePos = Input.mousePosition;
+    //         // Only allow interaction when the mouse is not too far away
+    //         if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance)
+    //         {
+    //             clickPermitted = true;
+    //         }
+    //         mouseClickPosition = null;
+    //     }
+
+    //     if (Input.GetMouseButtonDown(0))
+    //     {
+    //         mouseClickPosition = Input.mousePosition;
+    //     }
+
+    //     else if (PlayerPickUpScript.Instance.anotherInteractableClicked)
+    //     {
+    //         bool checkParent = CheckParent( PlayerPickUpScript.Instance.anotherInteractableClicked);
+    //         print($"BEFORE UPDATING SAME OBJECT CLICKED: {PlayerPickUpScript.Instance.sameObjectClicked} INTERACTABLE {PlayerPickUpScript.Instance.anotherInteractableClicked} __ {PlayerPickUpScript.Instance.anotherInteractableClicked.name}");
+    //         PlayerPickUpScript.Instance.sameObjectClicked = checkParent;
+
+    //         // RotorInteractScript rotorInteractScript = CheckAnotherObject();
+    //         if (!checkParent) 
+    //         {
+    //             PlayerPickUpScript.Instance.wrongObjectClicked = true;
+    //             return;
+    //         }
+    //         if (clickPermitted) {
+    //             UpdateOpenState();
+    //             PlayerPickUpScript.Instance.anotherInteractableClicked = null;
+    //             PlayerPickUpScript.Instance.somethingElseClicked = false;
+    //             clickPermitted = false;
+    //         }
+    //     }   
+    // }
+
+
     void Update()
     {
-        // EnableCables();
         if (inAnimationLeft || inAnimationRight)
         {
             SetPosition();
@@ -107,6 +168,7 @@ public class RotorInteractScript: MonoBehaviour
             justFinishedAnimation = !(inAnimationLeft || inAnimationRight);
             return;
         }
+
         if (justFinishedAnimation)
         {
             if (!open)
@@ -116,14 +178,20 @@ public class RotorInteractScript: MonoBehaviour
             justFinishedAnimation = false;
         }
 
-        if (!interactable.isSelected || StoryModeLock) return;
+        if (!interactable.isSelected) return;
 
-        print($"OPENING ROTOR: {interactable.isSelected}");
+       // 1. Record where the click started
+        if (Input.GetMouseButtonDown(0))
+        {
+            mouseClickPosition = Input.mousePosition;
+            clickPermitted = false;
+            PlayerPickUpScript.Instance.sameObjectClicked = false; // Reset on every new click
+        }
 
+        // 2. Check if the release counts as a click (not a rotation drag)
         if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
         {
             Vector2 currentMousePos = Input.mousePosition;
-            // Only allow interaction when the mouse is not too far away
             if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance)
             {
                 clickPermitted = true;
@@ -131,33 +199,49 @@ public class RotorInteractScript: MonoBehaviour
             mouseClickPosition = null;
         }
 
-        if (Input.GetMouseButtonDown(0))
+        // 3. Evaluate the clicked child interactable
+        if (PlayerPickUpScript.Instance.anotherInteractableClicked != null)
         {
-            mouseClickPosition = Input.mousePosition;
-        }
+            Interactable clickedObj = PlayerPickUpScript.Instance.anotherInteractableClicked;
+            bool isRotorChild = clickedObj.transform.IsChildOf(this.transform);
 
-        if (PlayerPickUpScript.Instance.sameObjectClicked)
-        {
-            UpdateOpenState();
-            PlayerPickUpScript.Instance.sameObjectClicked = false;
-        }
-
-        else if (PlayerPickUpScript.Instance.anotherInteractableClicked)
-        {
-            bool checkParent = CheckParent( PlayerPickUpScript.Instance.anotherInteractableClicked);
-            // RotorInteractScript rotorInteractScript = CheckAnotherObject();
-            if (!checkParent) 
+            if (!isRotorChild)
             {
-                PlayerPickUpScript.Instance.wrongObjectClicked = true;
+                if (StoryModeLock)
+                {
+                    PlayerPickUpScript.Instance.sameObjectClicked = false;
+                    PlayerPickUpScript.Instance.anotherInteractableClicked = null;
+                    PlayerPickUpScript.Instance.somethingElseClicked = false;
+                }
+                else
+                {
+                    print("ROTOR OBJECT PUT DOWN");
+                    PlayerPickUpScript.Instance.sameObjectClicked = false;
+                    PlayerPickUpScript.Instance.wrongObjectClicked = true;
+                    clickPermitted = false;
+                    mouseClickPosition = null;
+                }
                 return;
             }
-            if (clickPermitted) {
-                UpdateOpenState();
+
+            // Clicked one of the rotor's child colliders -> block dialogue advance immediately on MouseDown
+            PlayerPickUpScript.Instance.sameObjectClicked = true;
+            PlayerPickUpScript.Instance.wrongObjectClicked = false;
+
+            // On MouseUp, consume the click even if StoryModeLock prevents opening/closing
+            if (clickPermitted)
+            {
+                if (!StoryModeLock)
+                {
+                    UpdateOpenState();
+                }
                 PlayerPickUpScript.Instance.anotherInteractableClicked = null;
+                PlayerPickUpScript.Instance.somethingElseClicked = false;
                 clickPermitted = false;
             }
-        }   
+        }
     }
+
 
     void LateUpdate()
     {
@@ -182,6 +266,7 @@ public class RotorInteractScript: MonoBehaviour
             colliderRight.enabled = false;
             colliderInnerTube.enabled = false;
             colliderOriginal.enabled = true;
+            PlayerPickUpScript.Instance.sameObjectClicked = false;
             // colliderSwapping.enabled = true;
             // cables.SetActive(false);
         }
