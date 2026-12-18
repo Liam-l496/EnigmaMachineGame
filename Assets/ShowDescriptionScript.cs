@@ -6,6 +6,8 @@ using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
 using TMPro;
 
+using System.Linq;
+
 public class ShowDescriptionScript : MonoBehaviour
 {
     public static ShowDescriptionScript Instance;
@@ -28,6 +30,32 @@ public class ShowDescriptionScript : MonoBehaviour
         public int maxCount;           // Number of random variations available (e.g., 5 picks from 0..4)
         public InfoBoxConfig[] boxes;  // Directly holds the boxes for this object
     }
+
+    // aaaa
+
+    private Dictionary<String, int> objectCounterMax = new Dictionary<string, int>();
+
+    private Dictionary<String, String> convertObjectName = new Dictionary<string, string>
+    {
+        {"rotor1", "Rotor"},
+        {"rotor2", "Rotor"},
+        {"rotor3", "Rotor"},
+        {"rotor4", "Rotor"},
+        {"rotor5", "Rotor"},
+        {"bulb", "Bulb"},
+        {"keysheet", "Key Sheet"},
+        {"PowerInteractable", "Power Knob"},
+        {"GreenGlass", "Zellonplatte"},
+        {"Instruction", "Instruction Sheet"},
+        {"ExtraPlug", "Plug Board"},
+        {"KeySwitchBottom", "Key Switch"},
+        {"KeySwitchMiddle", "Key Switch"},
+        {"KeySwitchTop", "Key Switch"},
+        {"BackWall", "Ratchet and Pawl"},
+        {"Reflector", "Reflector"}
+    };
+
+    private Dictionary<string, List<int>> objectDescriptionCounter = new Dictionary<string, List<int>>();
 
     [Header("Database Setup (Editable in Inspector)")]
     [SerializeField] private List<ObjectEntry> objectEntries = new List<ObjectEntry>();
@@ -76,18 +104,8 @@ public class ShowDescriptionScript : MonoBehaviour
         }
     }
 
-    // private void UpdateHideButton(bool newState)
-    // {
-    //     print($"NEW SHOW DESCRIPTION NEW STATE BEFORE = {newState}");
-    //     if (PlayerPickUpScript.Instance.heldObject != null || ExtraDetailScript.Instance.CurrentInteracting != null)
-    //     {
-    //         print($"DESCRIPTION {PlayerPickUpScript.Instance.heldObject}|| {ExtraDetailScript.Instance.CurrentInteracting} __");
-    //         newState = true;
-    //     }
-
-    //     print($"NEW SHOW DESCRIPTION NEW STATE AFTER = {newState}");
-    //     HideButton.SetActive(newState);
-    // }
+    [Header("Story Mode Active")]
+    public bool storyModeActive = false;
 
     private void UpdateHideButton(bool newState)
     {
@@ -132,6 +150,10 @@ public class ShowDescriptionScript : MonoBehaviour
             if (!objectDescription.ContainsKey(entry.objectName))
             {
                 objectDescription.Add(entry.objectName, entry);
+                if (convertObjectName.ContainsKey(entry.objectName)) {
+                    objectDescriptionCounter[convertObjectName[entry.objectName]] = new List<int>();
+                    objectCounterMax[convertObjectName[entry.objectName]] = entry.maxCount;
+                }
             }
         }
 
@@ -160,6 +182,10 @@ public class ShowDescriptionScript : MonoBehaviour
         if (activeSequenceCoroutine != null)
         {
             StopCoroutine(activeSequenceCoroutine);
+        }
+        if (storyModeActive)
+        {
+            return;
         }
         ShowHideButton = true;
         if (!ShowDescription) return;
@@ -190,6 +216,8 @@ public class ShowDescriptionScript : MonoBehaviour
 
             translatedDescriptions[i] = handle.Result;
         }
+
+        PrintDictionary();
 
         if (activeBoxes.Count > 0 && containerCanvasGroup != null && containerCanvasGroup.alpha > 0f)
         {
@@ -273,6 +301,10 @@ public class ShowDescriptionScript : MonoBehaviour
         {
             StopCoroutine(activeSequenceCoroutine);
         }
+        if (storyModeActive)
+        {
+            return;
+        }
         print("Hiding Sheet");
         ShowHideButton = false;
         UpdateHideButton(false); 
@@ -348,14 +380,84 @@ public class ShowDescriptionScript : MonoBehaviour
     private string ReturnRandomText(string objectName, string starterText, int maxCount)
     {
         int randomNumber = ReturnRandomUnseenValue(objectName, maxCount);
+        AddToCounterList(objectName, randomNumber);
         return starterText + randomNumber;
     }
 
     public void UpdateHideText()
     {
+        if (storyModeActive)
+        {
+            return;
+        }
         ShowDescription = !ShowDescription;
         print($"NEW SHOW DESCRIPTION = {_showDescription}");
     }
 
+    private void AddToCounterList(string objectName, int newValue)
+    {
+        if (convertObjectName.ContainsKey(objectName))
+        {
+            objectName = convertObjectName[objectName];
+        }
+        if (!objectDescriptionCounter.ContainsKey(objectName)) return;
+
+        if (!objectDescriptionCounter[objectName].Contains(newValue))
+        {
+            objectDescriptionCounter[objectName].Add(newValue);
+        }
+    }
+
+    private void PrintDictionary()
+    {
+        if (objectDescriptionCounter == null || objectDescriptionCounter.Count == 0)
+        {
+            Debug.Log("objectDescriptionCounter is empty.");
+            return;
+        }
+
+        var formattedEntries = objectDescriptionCounter.Select(kvp => 
+            $"<b>{kvp.Key}</b>: [{string.Join(", ", kvp.Value)}]");
+
+        Debug.Log($"<b>Object Description Counter:</b>\n{string.Join("\n", formattedEntries)}");
+    }
+
+
+    public Dictionary<String, int> GetObjectCounterMax()
+    {
+        return objectCounterMax;
+    }
+
+    public Dictionary<String, List<int>> GetObjectDescriptionCounter()
+    {
+        return objectDescriptionCounter;
+    }
+    // aaaa
+
+
+     private void OnEnable()
+    {
+        DialogueManagerScript.StoryModeActive += UpdateClickableState;
+    }
+
+    private void OnDisable()
+    {
+        DialogueManagerScript.StoryModeActive -= UpdateClickableState;
+    }
+
+    private void UpdateClickableState(bool newState)
+    {
+        storyModeActive = newState;
+        // if (storyModeActive)
+        // {
+        //     DeactivateEverything();
+        //     EnigmaMachineInteractableControllerScript.Instance.DisableAllInteractable();
+        // }
+        // else
+        // {
+        //     ActivateEverything();
+        //     EnigmaMachineInteractableControllerScript.Instance.EnableAllInteractable();
+        // }
+    }
 
 }

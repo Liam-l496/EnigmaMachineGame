@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine.AI;
 using System.IO.Pipes;
 using System;
+using UnityEngine.EventSystems;
 
 public class RotorInteractScript: MonoBehaviour
 {
@@ -96,68 +97,6 @@ public class RotorInteractScript: MonoBehaviour
         colliderInnerTube.enabled = false;
     }
 
-    // void Update()
-    // {
-    //     // EnableCables();
-    //     if (inAnimationLeft || inAnimationRight)
-    //     {
-    //         SetPosition();
-    //         if (inAnimationLeft) inAnimationLeft = Animation(transformLeft, endPositionLeft, currentVelocityLeft);
-    //         if (inAnimationRight) inAnimationRight = Animation(transformRight, endPositionRight, currentVelocityRight);
-    //         justFinishedAnimation = !(inAnimationLeft || inAnimationRight);
-    //         return;
-    //     }
-    //     if (justFinishedAnimation)
-    //     {
-    //         if (!open)
-    //         {
-    //             cableAssigner.ChangeAllRopesEnabled(false);
-    //         }
-    //         justFinishedAnimation = false;
-    //     }
-
-    //     if (!interactable.isSelected) return;
-
-    //     print($"OPENING ROTOR: {interactable.isSelected}");
-
-    //     if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
-    //     {
-    //         Vector2 currentMousePos = Input.mousePosition;
-    //         // Only allow interaction when the mouse is not too far away
-    //         if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance)
-    //         {
-    //             clickPermitted = true;
-    //         }
-    //         mouseClickPosition = null;
-    //     }
-
-    //     if (Input.GetMouseButtonDown(0))
-    //     {
-    //         mouseClickPosition = Input.mousePosition;
-    //     }
-
-    //     else if (PlayerPickUpScript.Instance.anotherInteractableClicked)
-    //     {
-    //         bool checkParent = CheckParent( PlayerPickUpScript.Instance.anotherInteractableClicked);
-    //         print($"BEFORE UPDATING SAME OBJECT CLICKED: {PlayerPickUpScript.Instance.sameObjectClicked} INTERACTABLE {PlayerPickUpScript.Instance.anotherInteractableClicked} __ {PlayerPickUpScript.Instance.anotherInteractableClicked.name}");
-    //         PlayerPickUpScript.Instance.sameObjectClicked = checkParent;
-
-    //         // RotorInteractScript rotorInteractScript = CheckAnotherObject();
-    //         if (!checkParent) 
-    //         {
-    //             PlayerPickUpScript.Instance.wrongObjectClicked = true;
-    //             return;
-    //         }
-    //         if (clickPermitted) {
-    //             UpdateOpenState();
-    //             PlayerPickUpScript.Instance.anotherInteractableClicked = null;
-    //             PlayerPickUpScript.Instance.somethingElseClicked = false;
-    //             clickPermitted = false;
-    //         }
-    //     }   
-    // }
-
-
     void Update()
     {
         if (inAnimationLeft || inAnimationRight)
@@ -192,7 +131,7 @@ public class RotorInteractScript: MonoBehaviour
         if (Input.GetMouseButtonUp(0) && mouseClickPosition != null)
         {
             Vector2 currentMousePos = Input.mousePosition;
-            if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance)
+            if (Vector2.Distance(mouseClickPosition.Value, currentMousePos) < maxDragDistance && !(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
             {
                 clickPermitted = true;
             }

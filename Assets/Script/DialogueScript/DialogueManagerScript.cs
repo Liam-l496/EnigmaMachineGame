@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.ShaderKeywordFilter;
@@ -6,6 +7,11 @@ using UnityEngine.Localization.Settings;
 
 public class DialogueManagerScript : MonoBehaviour
 {
+
+    public static DialogueManagerScript Instance;
+
+    public static event Action<bool> StoryModeActive;
+
     [Header("Starting Dialogue")]
     public string startingDialogueKey = "P01_INTRO_001";
 
@@ -30,6 +36,18 @@ public class DialogueManagerScript : MonoBehaviour
     public AudioClip[] ManDialogueArray;
     public float volume = 0.5f;
 
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
     void Start()
     {
         dialogueTextScript = GetComponent<DialogueTextScript>();
@@ -38,6 +56,11 @@ public class DialogueManagerScript : MonoBehaviour
         // Tell the event manager which dialogue to start with.
         eventManager.SetNextDialogue(startingDialogueKey);
         newDialogue = true;
+        StoryModeActive?.Invoke(true);
+    }
+    public void StoryModeFinish()
+    {
+        StoryModeActive?.Invoke(false);
     }
 
     void LateUpdate()

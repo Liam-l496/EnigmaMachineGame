@@ -1,16 +1,23 @@
 using UnityEngine;
 using Cinemachine;
 using UnityEditor.AssetImporters;
+using Unity.VisualScripting;
+using UnityEngine.Rendering.Universal;
 
 public class VirtualCameraScript : MonoBehaviour
 {
+    public static VirtualCameraScript Instance;
+
+    private CinemachineVirtualCamera cameraExternal;
+
     [Header("Camera Object")]
     public CinemachineVirtualCamera cameraStarting;
     public CinemachineVirtualCamera cameraOverall;
     public CinemachineVirtualCamera cameraRotorWindow;
     public CinemachineVirtualCamera cameraBlackCoverFlap;
     public CinemachineVirtualCamera cameraBlackCoverFlapHigh;
-    public CinemachineVirtualCamera cameraLeftSide;
+    public CinemachineVirtualCamera cameraLeftSideOrthographic;
+    public CinemachineVirtualCamera cameraLeftSidePerspective;
     public CinemachineVirtualCamera cameraPlugBoard;
     public CinemachineVirtualCamera cameraKeyBoard;
     public CinemachineVirtualCamera cameraRotor;
@@ -61,10 +68,25 @@ public class VirtualCameraScript : MonoBehaviour
     public CinemachineVirtualCamera cameraGreenGlassInteractable;
     public CinemachineVirtualCamera cameraInstructionInteractable;
     public CinemachineVirtualCamera cameraExtraPlugInteractable;
+    public CinemachineVirtualCamera cameraReflectorInteractable;
 
+    public CinemachineVirtualCamera cameraZoomInKeyBase;
+    public CinemachineVirtualCamera cameraPivotSupport;
+    public CinemachineVirtualCamera cameraSpareRotor;
+    public CinemachineVirtualCamera cameraRotorWindowLeft;
 
-
-
+    public CinemachineVirtualCamera cameraRightCable;
+    public GameObject cameraRightCableLight;
+    public GameObject cameraRightCableLight2;
+    public CinemachineVirtualCamera cameraInputWheel;
+    public CinemachineVirtualCamera cameraLBulbLow;
+    public CinemachineVirtualCamera cameraLBulbMiddle;
+    public CinemachineVirtualCamera cameraLBulbTop;
+    public CinemachineVirtualCamera cameraReflectorLeft;
+    public CinemachineVirtualCamera cameraBulbWireLeft;
+    public CinemachineVirtualCamera cameraBulbTesting;
+    public CinemachineVirtualCamera cameraBin;
+    public CinemachineVirtualCamera cameraSpareBulb;
 
 
     
@@ -77,6 +99,18 @@ public class VirtualCameraScript : MonoBehaviour
     // public static bool BlackCoverFlapUpEnabled = false;
 
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
 
     void Start()
     {
@@ -85,12 +119,19 @@ public class VirtualCameraScript : MonoBehaviour
 
     private void DeactiveAllCamera()
     {
+        if (cameraExternal)
+        {
+            cameraExternal.Priority = CAMERA_DEACTIVE;
+            cameraExternal = null;
+        }
+
         cameraStarting.Priority = CAMERA_DEACTIVE;
         cameraOverall.Priority = CAMERA_DEACTIVE;
         cameraRotorWindow.Priority = CAMERA_DEACTIVE;
         cameraBlackCoverFlap.Priority = CAMERA_DEACTIVE;
         cameraBlackCoverFlapHigh.Priority = CAMERA_DEACTIVE;
-        cameraLeftSide.Priority = CAMERA_DEACTIVE;
+        cameraLeftSideOrthographic.Priority = CAMERA_DEACTIVE;
+        cameraLeftSidePerspective.Priority = CAMERA_DEACTIVE;
         cameraPlugBoard.Priority = CAMERA_DEACTIVE;
         cameraKeyBoard.Priority = CAMERA_DEACTIVE;
         cameraRotor.Priority = CAMERA_DEACTIVE;
@@ -138,9 +179,34 @@ public class VirtualCameraScript : MonoBehaviour
         cameraGreenGlassInteractable.Priority = CAMERA_DEACTIVE;
         cameraInstructionInteractable.Priority = CAMERA_DEACTIVE;
         cameraExtraPlugInteractable.Priority = CAMERA_DEACTIVE;
+        cameraReflectorInteractable.Priority = CAMERA_DEACTIVE;
+        
+        cameraZoomInKeyBase.Priority = CAMERA_DEACTIVE;
+        cameraSpareRotor.Priority = CAMERA_DEACTIVE;
+        cameraRotorWindowLeft.Priority = CAMERA_DEACTIVE;
+
+        cameraRightCable.Priority = CAMERA_DEACTIVE;
+        cameraInputWheel.Priority = CAMERA_DEACTIVE;
+        cameraLBulbLow.Priority = CAMERA_DEACTIVE;
+        cameraLBulbMiddle.Priority = CAMERA_DEACTIVE;
+        cameraLBulbTop.Priority = CAMERA_DEACTIVE;
+        cameraReflectorLeft.Priority = CAMERA_DEACTIVE;
+        cameraBulbWireLeft.Priority = CAMERA_DEACTIVE;
+        cameraBulbTesting.Priority = CAMERA_DEACTIVE;
+        cameraBin.Priority = CAMERA_DEACTIVE;
+        cameraSpareBulb.Priority = CAMERA_DEACTIVE;
+
 
         // DeactivateAllActions();
     }
+
+    public void ActivateCameraExternal(CinemachineVirtualCamera newExternalCamera)
+    {
+        DeactiveAllCamera();
+        cameraExternal = newExternalCamera;
+        cameraExternal.Priority = CAMERA_ACTIVE;
+    }
+
 
     public void ActivateCameraStarting()
     {
@@ -172,10 +238,17 @@ public class VirtualCameraScript : MonoBehaviour
         cameraBlackCoverFlapHigh.Priority = CAMERA_ACTIVE;
     }
 
-    public void ActivateCameraLeftSide()
+    public void ActivateCameraLeftSide(bool orthographic=false)
     {
         DeactiveAllCamera();
-        cameraLeftSide.Priority = CAMERA_ACTIVE;
+        if (orthographic)
+        {
+            cameraLeftSideOrthographic.Priority = CAMERA_ACTIVE;    
+        }
+        else
+        {
+            cameraLeftSidePerspective.Priority = CAMERA_ACTIVE;   
+        }
     }
 
     public void ActivateActuatorBarLight(bool newState)
@@ -392,5 +465,91 @@ public class VirtualCameraScript : MonoBehaviour
     {
         DeactiveAllCamera();
         cameraExtraPlugInteractable.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraReflectorInteractable()
+    {
+        DeactiveAllCamera();
+        cameraReflectorInteractable.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraZoomInKeyBase()
+    {
+        DeactiveAllCamera();
+        cameraZoomInKeyBase.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraPivotSupport()
+    {
+        DeactiveAllCamera();
+        cameraPivotSupport.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraSpareRotor()
+    {
+        DeactiveAllCamera();
+        cameraSpareRotor.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraRotorWindowLeft()
+    {
+        DeactiveAllCamera();
+        cameraRotorWindowLeft.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraRightCable()
+    {
+        DeactiveAllCamera();
+        cameraRightCable.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraRightCableLight(bool setActive)
+    {
+        cameraRightCableLight.SetActive(setActive);
+        cameraRightCableLight2.SetActive(setActive);
+    }
+    public void ActivateCameraInputWheel()
+    {
+        DeactiveAllCamera();
+        cameraInputWheel.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraLBulbLow()
+    {
+        DeactiveAllCamera();
+        cameraLBulbLow.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraLBulbMiddle()
+    {
+        DeactiveAllCamera();
+        cameraLBulbMiddle.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraLBulbTop()
+    {
+        DeactiveAllCamera();
+        cameraLBulbTop.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraReflectorLeft()
+    {
+        DeactiveAllCamera();
+        cameraReflectorLeft.Priority = CAMERA_ACTIVE;
+    }
+
+    public void ActivateCameraBulbWireLeft()
+    {
+        DeactiveAllCamera();
+        cameraBulbWireLeft.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraBulbTesting()
+    {
+        DeactiveAllCamera();
+        cameraBulbTesting.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraBin()
+    {
+        DeactiveAllCamera();
+        cameraBin.Priority = CAMERA_ACTIVE;
+    }
+    public void ActivateCameraSpareBulb()
+    {
+        DeactiveAllCamera();
+        cameraSpareBulb.Priority = CAMERA_ACTIVE;
     }
 }

@@ -38,6 +38,9 @@ public class RotorMasterScript : MonoBehaviour
     public float smoothTime = 0.5f;
     public float smoothTimeRotation = 0.5f;
     
+    [Header("Story Mode Variable")]
+    public bool storyModeActive = false;
+    
 
     void Start()
     {
@@ -184,7 +187,7 @@ public class RotorMasterScript : MonoBehaviour
             rotorSwappingScript.RotorSwappingAnimationState(reflectorHolding);
             rotorNameText.enabled = true;
             rotorScript.enabled = false;
-            EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(false, false);
+            if (!storyModeActive) EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(false, false);
         }
         else
         {
@@ -193,7 +196,7 @@ public class RotorMasterScript : MonoBehaviour
             rotorInteractScript.enabled = true;
             rotorNameText.enabled = false;
             rotorScript.enabled = true;
-            EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(true, true);
+            if (!storyModeActive) EnigmaMachineInteractableControllerScript.Instance.EnablePlugBoardPlate(true, true);
         }
     }
 
@@ -243,6 +246,8 @@ public class RotorMasterScript : MonoBehaviour
         AnimationHandlerScript.ReflectorHolding += UpdateReflectorHoldingState;
         AnimationHandlerScript.WindowFlapUp += UpdateWindowFlapUpState;
         AnimationHandlerScript.OnBlendStateChanged -= InTransitionAnimation;
+        DialogueManagerScript.StoryModeActive += UpdateClickableState;
+
     }
 
     private void OnDisable()
@@ -251,5 +256,12 @@ public class RotorMasterScript : MonoBehaviour
         AnimationHandlerScript.ReflectorHolding -= UpdateReflectorHoldingState;
         AnimationHandlerScript.WindowFlapUp -= UpdateWindowFlapUpState;
         AnimationHandlerScript.OnBlendStateChanged -= InTransitionAnimation;
+        DialogueManagerScript.StoryModeActive -= UpdateClickableState;
+
+    }
+
+    private void UpdateClickableState(bool newState)
+    {
+        storyModeActive = newState;
     }
 }

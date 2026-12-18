@@ -66,14 +66,14 @@ public class WarSoundScript : MonoBehaviour
         
     }
 
-    public void PlayScreamSound1()
+    public void PlayScreamSound1(float volume=0.35f)
     {
-        SoundEffectManagerScript.Instance.PlayLoopingClip(screamSound1, 0.35f, false, SoundEffectManagerScript.Instance.GetRandomTransform());
+        SoundEffectManagerScript.Instance.PlayLoopingClip(screamSound1, volume, false, SoundEffectManagerScript.Instance.GetRandomTransform());
     }
 
-    public void PlayScreamSound2()
+    public void PlayScreamSound2(float volume=0.25f)
     {
-        SoundEffectManagerScript.Instance.PlayLoopingClip(screamSound2, 0.25f, false, SoundEffectManagerScript.Instance.GetRandomTransform());
+        SoundEffectManagerScript.Instance.PlayLoopingClip(screamSound2, volume, false, SoundEffectManagerScript.Instance.GetRandomTransform());
     }
 
     public void PlaySirenSound()

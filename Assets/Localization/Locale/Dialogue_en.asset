@@ -110,13 +110,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440579
-    m_Localized: See that notch on the outer alphabet ring? That is the <i>Ringstellung</i>
-      - it dictates when the neighboring wheel turns over.
+    m_Localized: One letter comes in and a completely different letter comes out.
     m_Metadata:
       m_Items: []
   - m_Id: 360516348440580
-    m_Localized: Return the <i>Walze</i> to the spindle. Rejoice. We are nowhere
-      near finished, <i>Rekrut</i>.
+    m_Localized: See that notch on the outer alphabet ring?
     m_Metadata:
       m_Items: []
   - m_Id: 361163781206016
@@ -220,26 +218,25 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 785299796029446
+    m_Localized: Put the sheet down carefully. You can't work with your face stuffed
+      with paper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785299796029447
     m_Localized: 'Since your intellect clearly needs hand-holding, listen carefully,
       <i>Dummkopf</i>:'
     m_Metadata:
       m_Items: []
-  - m_Id: 785299796029447
+  - m_Id: 785299796029448
     m_Localized: Those spare <i>Walzen</i> on the desk are not sitting there as ornaments!
     m_Metadata:
       m_Items: []
-  - m_Id: 785299796029448
+  - m_Id: 785299796029449
     m_Localized: 'Check the <i>Walzenlage</i> column and slot the right wheels in! '
     m_Metadata:
       m_Items: []
-  - m_Id: 785299796029449
-    m_Localized: And make sure that every <i>Walze</i> is indexed to its exact starting
-      letter as well.
-    m_Metadata:
-      m_Items: []
   - m_Id: 785299800223744
-    m_Localized: Why are you standing idle?! Unlatch the lid and execute the order
-      - <i>vorwarts</i>!
+    m_Localized: You'll need to open this window to change the <i>Walze</i> index.
     m_Metadata:
       m_Items: []
   - m_Id: 785299800223745
@@ -429,53 +426,49 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511058
+    m_Localized: As I've said, the middle connector connects to the plug board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511059
+    m_Localized: Watch as the current is guided to the plug board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135929559511060
     m_Localized: The current drives straight into the <i>Steckerbrett</i> - specifically
       into socket A.
     m_Metadata:
       m_Items: []
-  - m_Id: 1135929559511059
+  - m_Id: 1135929559511061
     m_Localized: See the diamond shaped contact? Because the plug for A is driven
       in, that contact is forced back.
     m_Metadata:
       m_Items: []
-  - m_Id: 1135929559511060
+  - m_Id: 1135929559511062
     m_Localized: Instead of passing straight through the bridge, the current reroutes
       down the patch cable!
     m_Metadata:
       m_Items: []
-  - m_Id: 1135929559511061
-    m_Localized: The cable also reverses the vertical path, shifting the signal from
-      the upper jack to the lower jack.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1135929559511062
-    m_Localized: Upper socket links to the key switch; lower socket feeds the wheels.
-      Next, the current enters the <i>Walzen</i> - stay sharp!
-    m_Metadata:
-      m_Items: []
   - m_Id: 1135929559511063
-    m_Localized: The entry wheel sits on the far right. Every signal enters and exits
-      through that exact ring.
+    m_Localized: The entry wheel sits on the far right. No encryption happens here.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511064
-    m_Localized: The current is scrambled through the <i>Walzen</i> and meet the
-      reflector. At each point, the letter is encrypted to a different letter.
+    m_Localized: Every signal enters and exits through that exact ring to get encrypted
+      by the rotors.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511065
-    m_Localized: Remember the <i>Umkehrwalze</i>? Because current can never exit
-      the same contact it entered, the returning letter is guaranteed to be different.
+    m_Localized: The current is scrambled through the <i>Walzen</i>. At each point,
+      the letter is encrypted to a different letter.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511066
-    m_Localized: That right-hand entry wheel stays permanently wired back to the
-      <i>Steckerbrett</i>.
+    m_Localized: At the end, the current meets the reflector.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511067
-    m_Localized: Straight back into the <i>Steckerbrett</i> - where a second layer
-      of scrambling awaits.
+    m_Localized: The reflector reverses current direction. The current passes back
+      through all 3 rotors in the opposite direction.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511068
@@ -489,7 +482,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511070
-    m_Localized: We are nearly at the end. Follow the wire back to the key switch.
+    m_Localized: We're finished with all the encryption steps.
     m_Metadata:
       m_Items: []
   - m_Id: 1135929559511071
@@ -694,12 +687,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1447388617273344
-    m_Localized: Hold your fingers! Before striking a single key, complete the <i>Steckerbrett</i>.
+    m_Localized: Hold your fingers! Don't strike the key yet.
     m_Metadata:
       m_Items: []
   - m_Id: 1447388705353728
-    m_Localized: 'You have only patched one pair - today''s orders require two more.
-      Patch these two pairs immediately: GO and TW.'
+    m_Localized: You must complete the plugboard.
     m_Metadata:
       m_Items: []
   - m_Id: 1576721876938752
@@ -1281,49 +1273,45 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721349
-    m_Localized: Only a <i>new</i> keystroke forces the actuator bar downward.
+    m_Localized: The actuator bar acts like a see-saw. It tilts each time a key is
+      pressed.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721350
-    m_Localized: Actuator Bar? That heavy metal plate beneath the levers. Must I
-      highlight it for you?
+    m_Localized: And the reason for the tilting? The pivot support.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721351
-    m_Localized: <i>Ruhe</i>! Enough questions - do not dare interrupt me again!
+    m_Localized: It allows the actuator bar to pivot on this point to tilt.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721352
-    m_Localized: Press and hold A. Watch the lever drive that actuator bar down.
+    m_Localized: Here's the catch. Only a <i>new</i> keystroke forces the actuator
+      bar downward.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721353
-    m_Localized: Do you grasp why I emphasized <i>new</i>? Keep <i>A</i> held down
-      and press <i>Q</i> as well.
+    m_Localized: Actuator Bar? It's the heavy metal plate beneath the everything.
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721354
-    m_Localized: <i>Siehst du</i>? Because <i>A</i> already pins the actuator bar
-      to the floor, <i>Q</i> cannot push it any further!
+    m_Localized: Must I highlight it for you?
     m_Metadata:
       m_Items: []
   - m_Id: 4482791217721355
-    m_Localized: Release the keys - <i>sofort</i>! Focus your eyes on the <i>Walzen</i>.
+    m_Localized: <i>Ruhe</i>! Enough questions - do not dare interrupt me again!
     m_Metadata:
       m_Items: []
   - m_Id: 4488161017360384
-    m_Localized: Engage whatever brain cells you possess and watch the wheels as
-      I hold down A and Q.
+    m_Localized: Press A. Watch the lever drive that actuator bar down.
     m_Metadata:
       m_Items: []
   - m_Id: 4488161017360385
-    m_Localized: The wheels advance strictly on a <i>new</i> stroke - only the first
-      press moves the mechanism!
+    m_Localized: The key forces down the actuator bar.
     m_Metadata:
       m_Items: []
   - m_Id: 4492188924932096
-    m_Localized: Enough on the actuator bar. Move on - we still have a long march
-      ahead, <i>vorwarts</i>!
+    m_Localized: I'm sure you missed it so press and hold A again.
     m_Metadata:
       m_Items: []
   - m_Id: 4844346632298506
@@ -1377,8 +1365,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5168520034770968
-    m_Localized: The middle plate is pushed down. Now quick. That battery will not
-      wait for a slow learner.
+    m_Localized: The key pushes down the middle plate.
     m_Metadata:
       m_Items: []
   - m_Id: 5219785255149583
@@ -1406,7 +1393,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145665
-    m_Localized: Unlatch the rotor window - <i>sofort</i>!
+    m_Localized: Now halt before you unlatch the rotor window and cluelessly fiddle
+      with the rotors.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145666
@@ -1415,13 +1403,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145667
-    m_Localized: Each number corresponds directly to a letter of the alphabet in
-      strict sequential order - 01 for A, 26 for Z.
+    m_Localized: Look at the instruction sheet.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145668
-    m_Localized: UOM dictates the initial wheel alignment. Dial the sender's three-letter
-      message key into the rotor window.
+    m_Localized: Our German Engineers have tried their hardest to make the enigma
+      as idiot proof as possible.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145676
@@ -1434,8 +1421,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145678
-    m_Localized: It's faster for me to bark the number than wait for a <i>Dummkopf</i>
-      to count on his fingers. Dial the remaining two positions!
+    m_Localized: Focus on the keys while I read them out. Letting you multi-task
+      will surely end horribly.
     m_Metadata:
       m_Items: []
   - m_Id: 5444781244145679
@@ -1462,12 +1449,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067472
-    m_Localized: Seat a fresh spare bulb into that socket, or the lampboard stays
-      dead!
+    m_Localized: The spare bulbs are racked on the right. I must alert the garrison!
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067473
-    m_Localized: The spare bulbs are racked on the right. I must alert the garrison!
+    m_Localized: Seat a fresh spare bulb into that socket, or the lampboard stays
+      dead!
     m_Metadata:
       m_Items: []
   - m_Id: 5475654354067474
@@ -2053,29 +2040,6 @@ MonoBehaviour:
       for conversion mistakes."
     m_Metadata:
       m_Items: []
-  - m_Id: 10304952919384079
-    m_Localized: That's your last question. Get on with decoding.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10304952919384078
-    m_Localized: When all the settings are identical, if A give P, then P must give
-      A.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10304952919384077
-    m_Localized: Think about the path. If pressing A goes to P, then the path for
-      P is just the reverse from A to P.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10304952919384076
-    m_Localized: Burn this into your skull. The Enigma is completely symmetric.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10304952919384075
-    m_Localized: Another question? Are you now wondering why the same encrypting
-      machine decrypts the message?
-    m_Metadata:
-      m_Items: []
   - m_Id: 10304952919384095
     m_Localized: "<b><u>Military Plugboard Development</u></b><br>\uFFFD The German
       Army's Enigma I featured a configurable front plugboard (<i>Steckerbrett</i>),
@@ -2251,6 +2215,771 @@ MonoBehaviour:
       the disconnected cable.<br>\uFFFD The open end prevented the electrical circuit
       from completing its normal path through the rotors and reflector.<br>\uFFFD
       Consequently, no corresponding lamp would illuminate when A was pressed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003585
+    m_Localized: "<b><u>26-Key German QWERTZ Layout</u></b><br>\uFFFD The Enigma
+      I used 26 circular letter keys arranged in three staggered rows following the
+      German QWERTZ keyboard layout.<br>\uFFFD The keyboard contained no spacebar,
+      shift key, numbers or punctuation keys, so operators followed special conventions
+      when writing messages.<br>\uFFFD The three rows were arranged as QWERTZUIO,
+      ASDFGHJK and PYXCVBNML, with no fourth row required."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003586
+    m_Localized: "<b><u>Finger-Powered Keyboard Operation</u></b><br>\uFFFD The operator's
+      finger supplied the mechanical force needed to advance the Enigma's rotors
+      without an electric motor.<br>\uFFFD Each keypress operated the stepping mechanism
+      before completing the electrical encryption circuit.<br>\uFFFD This meant the
+      machine could mechanically advance its rotors without electrical power, although
+      it could not illuminate the ciphertext lamps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003587
+    m_Localized: "<b><u>No Spacebar, Numbers or Punctuation</u></b><br>\uFFFD The
+      Enigma keyboard contained only 26 letters, requiring operators to follow special
+      message-formatting conventions.<br>\uFFFD The letter X was commonly used as
+      a separator or full-stop substitute, while numbers were written out in words.<br>\uFFFD
+      Predictable keyboard sequences such as QWE and ASD could be chosen as message
+      keys, creating exploitable patterns known as cillies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003588
+    m_Localized: "<b><u>Straight Alphabetical Keyboard Wiring</u></b><br>\uFFFD The
+      military Enigma I connected its 26 keyboard circuits to the entry wheel (<i>Eintrittswalze</i>)
+      in straight alphabetical order.<br>\uFFFD Commercial models such as the Enigma
+      D used different keyboard-to-entry-wheel wiring arrangements corresponding
+      to their QWERTZ keyboard layout.<br>\uFFFD Marian Rejewski and the Polish Cipher
+      Bureau reconstructed the military Enigma's wiring in 1932 using mathematical
+      methods and intelligence supplied by France."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003589
+    m_Localized: "<b><u>Step-Before-Encryption Operation</u></b><br>\uFFFD Pressing
+      a key mechanically advanced the appropriate rotors before the electrical encryption
+      circuit was completed.<br>\uFFFD The stepping mechanism ensured that the electrical
+      signal passed through the new rotor positions rather than the previous ones.<br>\uFFFD
+      This meant that every encrypted letter used the rotor arrangement established
+      by its own keypress."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003590
+    m_Localized: "<b><u>One-Way Rotor Advancement</u></b><br>\uFFFD The Enigma's
+      stepping mechanism advanced the rotors in one direction during normal keyboard
+      operation.<br>\uFFFD There was no backspace key or ordinary mechanism for reversing
+      an accidental rotor advancement.<br>\uFFFD The 1937 operating manual instructed
+      operators to record the rotor window positions approximately every 50 letters
+      to help recover from typing mistakes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003591
+    m_Localized: "<b><u>Electrical Contact Construction</u></b><br>\uFFFD Each of
+      the 26 keyboard keys operated an electrical contact assembly containing conductive
+      metal contact elements.<br>\uFFFD These metal contacts were mounted on electrically
+      insulating supports to prevent unwanted connections with the machine's metal
+      chassis.<br>\uFFFD The type of alloy and insulator material are not defined
+      yet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003592
+    m_Localized: "<b><u>Key-Switch Electrical Connections</u></b><br>\uFFFD Each
+      key operated a changeover contact arrangement that switched between its battery-input
+      and lamp-return functions.<br>\uFFFD When a key was depressed, its contacts
+      connected the corresponding input circuit to the battery supply through the
+      brightness selector.<br>\uFFFD When released, its contacts restored the corresponding
+      lamp connection, allowing returning electrical current to illuminate the ciphertext
+      bulb."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003593
+    m_Localized: "<b><u>Copper Wiring and Electrical Connections</u></b><br>\uFFFD
+      Insulated electrical conductors connected the keyboard contacts to the battery
+      supply, plugboard and corresponding lamp circuits.<br>\uFFFD The battery supplied
+      electrical current through the pressed key's input connection and into the
+      encryption circuit.<br>\uFFFD The returning electrical signal passed through
+      the output contact arrangement to illuminate the appropriate lampboard letter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003594
+    m_Localized: "<b><u>Battery-Powered Encryption Circuit</u></b><br>\uFFFD The
+      Enigma's battery supplied the electricity required to operate its electrical
+      encryption circuit and illuminate its lamps.<br>\uFFFD The battery did not
+      power the rotor-stepping mechanism, which relied entirely on the operator's
+      finger pressure.<br>\uFFFD This separation allowed the mechanical rotor mechanism
+      to advance independently of the machine's electrical supply."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003595
+    m_Localized: "<b><u>Prevention of Self-Encryption</u></b><br>\uFFFD Depressing
+      a key disconnected its own lamp-return connection through the key-switch arrangement.<br>\uFFFD
+      The reflector independently prevented electrical current from returning to
+      the same letter position during encryption.<br>\uFFFD Together, these electrical
+      properties ensured that the pressed plaintext letter could not illuminate its
+      own corresponding ciphertext lamp."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003596
+    m_Localized: "<b><u>Electrical Contact Maintenance</u></b><br>\uFFFD The 1937
+      German operating manual instructed operators to keep oil away from the keyboard
+      contacts, lamp contacts and plugboard contacts.<br>\uFFFD Oil was permitted
+      on selected mechanical bearings but could contaminate electrical contact surfaces
+      and interfere with reliable operation.<br>\uFFFD Operators were instructed
+      to repeatedly press and release keys to help clean their contacts before switching
+      on the machine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885768003597
+    m_Localized: "<b><u>Electrical Contact Troubleshooting</u></b><br>\uFFFD Dust,
+      contamination and damaged contacts could interrupt the electrical circuit and
+      prevent the correct lamp from illuminating.<br>\uFFFD The 1937 operating manual
+      included instructions for inspecting and cleaning electrical contacts when
+      the machine developed faults.<br>\uFFFD More substantial repairs were restricted
+      to authorised military workshops rather than ordinary operators."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197888
+    m_Localized: "<b><u>Two-Key Lamp-Testing Procedure</u></b><br>\uFFFD The 1937
+      operating manual documented a procedure for testing the lamp circuits using
+      two simultaneously held keys.<br>\uFFFD Holding Q, then pressing W and releasing
+      Q, could illuminate the Q lamp, while holding W, then pressing E and releasing
+      W, could illuminate the E lamp.<br>\uFFFD This procedure allowed operators
+      to check lamp operation and associated electrical connections without needing
+      to reset the rotor positions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197889
+    m_Localized: "<b><u>Simultaneous Keypress Interference</u></b><br>\uFFFD Holding
+      down a key disconnected its corresponding lamp-return connection while its
+      battery-input connection was active.<br>\uFFFD Pressing another key before
+      releasing the first could therefore interfere with the normal electrical return
+      path.<br>\uFFFD The operating instructions required individual keypresses to
+      be completed and released before the next letter was entered."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197890
+    m_Localized: "<b><u>Holding a key down for too long</u></b><br>\uFFFD The 1937
+      manual says the operator must press a key fully until its lamp illuminates,
+      then release it completely before pressing the next key.<br>\uFFFD Holding
+      a key down does not repeatedly advance the rotors; it prevents the next key
+      from being pressed correctly until the first is released.<br>\uFFFD Interestingly,
+      the manual actually instructs operators to hold one key down while rapidly
+      pressing and releasing the others during contact cleaning, specifically to
+      avoid unnecessary rotor movement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197891
+    m_Localized: "<b><u>Mistakes an inexperienced operator could make (1)</u></b><br>\uFFFD
+      Pressing the wrong key: Typing an incorrect letter changes the rotor position
+      and makes the rest of the ciphertext incorrect.<br>\uFFFD Skipping a letter:
+      Forgetting to encrypt a letter causes the machine and written message to become
+      out of sync.<br>\uFFFD Double-typing a letter: Accidentally pressing a key
+      twice advances the rotors an extra time and changes the encryption."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197892
+    m_Localized: "<b><u>Mistakes an inexperienced operator could make (2)</u></b><br>\uFFFD
+      Pressing too lightly: A key had to travel fully down to activate the mechanism
+      and illuminate its corresponding encrypted letter.<br>\uFFFD Releasing too
+      early: If the operator did not allow the key to spring fully back, the next
+      key could not be pressed in the correct sequence.<br>\uFFFD Pressing two keys
+      together: This could interfere with the electrical contacts and prevent the
+      expected lamp from illuminating."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10508885772197893
+    m_Localized: "<b><u>Careless handling and maintenance mistakes</u></b><br>\uFFFD
+      Touching the contacts: The manual specifically warns operators not to touch
+      the electrical contacts with their hands.<br>\uFFFD Getting oil on the contacts:
+      Key and lamp contacts had to be kept free of oil because contamination could
+      cause electrical faults.<br>\uFFFD Ignoring dirty contacts: The manual instructs
+      operators to press and release the keys firmly several times to clean the contacts
+      if they become dirty or oxidised."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080517
+    m_Localized: "<b><u>The Ratchet-and-Pawl Stepping Mechanism</u></b><br>\uFFFD
+      The Enigma I used a mechanical ratchet-and-pawl mechanism to advance its three
+      movable rotors whenever an operator pressed a keyboard key.<br>\uFFFD Each
+      rotor advanced in discrete increments of 1/26 of a revolution, equivalent to
+      approximately 13.85 degrees.<br>\uFFFD The mechanical stepping occurred before
+      the electrical circuit completed, ensuring that every letter was encrypted
+      using the newly advanced rotor positions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080518
+    m_Localized: "<b><u>The Three Stepping Pawls (<i>Schaltklinken</i>)</u></b><br>\uFFFD
+      The Enigma I used three spring-loaded stepping pawls mounted beneath the rotor
+      assembly and connected to the keyboard's mechanical stepping mechanism.<br>\uFFFD
+      All three pawls moved together whenever a key was pressed, although their engagement
+      with the rotor ratchets depended on the positions of the turnover notches.<br>\uFFFD
+      The pawls allowed the machine to advance its rotors automatically without requiring
+      operators to turn them manually between letters."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080519
+    m_Localized: "<b><u>The Asymmetrical Stepping Pawl Design</u></b><br>\uFFFD The
+      rightmost stepping pawl was narrower than the other two because it engaged
+      the rightmost rotor's ratchet directly.<br>\uFFFD The middle and leftmost pawls
+      were wider so that each could interact with the ratchet of one rotor and the
+      notched ring of its neighbouring rotor.<br>\uFFFD This asymmetrical arrangement
+      allowed the machine to determine automatically when the middle and leftmost
+      rotors should advance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080520
+    m_Localized: "<b><u>Shoulder-Guided Pawl Engagement</u></b><br>\uFFFD The wider
+      stepping pawls normally rested against the smooth shoulders of the neighbouring
+      rotors' alphabet rings.<br>\uFFFD When a turnover notch aligned with a pawl,
+      spring tension allowed it to drop into the notch and engage the ratchet of
+      the rotor immediately to its left.<br>\uFFFD This arrangement ensured that
+      the middle and leftmost rotors advanced only when their neighbouring rotors
+      reached the appropriate turnover positions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080521
+    m_Localized: "<b><u>The Five Standard Army and Air Force Rotor Notches</u></b><br>\uFFFD
+      The five standard Enigma I rotors (I-V) each contained one turnover notch positioned
+      at a different letter on their adjustable alphabet rings.<br>\uFFFD One turnover
+      position was Q, meaning the adjacent rotor only moves when R is shown on the
+      rotor window.<br>\uFFFD These different notch positions meant that the five
+      rotors caused neighbouring rotors to advance at different points during their
+      revolutions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080522
+    m_Localized: "<b><u>The Adjustable Alphabet Ring (<i>Buchstabenring</i>)</u></b><br>\uFFFD
+      Each standard military Enigma rotor had an adjustable outer alphabet ring that
+      could be rotated relative to its internal electrical wiring.<br>\uFFFD Operators
+      could select one of 26 ring settings (<i>Ringstellung</i>) before using the
+      machine.<br>\uFFFD Because the turnover notch was attached to this ring, changing
+      its setting also changed the relationship between the visible rotor position
+      and the internal electrical wiring."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080523
+    m_Localized: "<b><u>The Leftmost Rotor's Unused Turnover Notch</u></b><br>\uFFFD
+      Every standard Enigma I rotor carried a turnover notch, regardless of which
+      of the three rotor positions it occupied.<br>\uFFFD The leftmost rotor's notch
+      could not advance another rotor because the stationary reflector (<i>Umkehrwalze</i>)
+      was positioned immediately to its left.<br>\uFFFD Consequently, the leftmost
+      rotor's ring setting affected electrical encryption but did not affect the
+      mechanical stepping sequence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080524
+    m_Localized: "<b><u>The Hidden Double-Step of the Right-Hand Rotor</u></b><br>\uFFFD
+      The wide middle pawl could interact with the turnover notch on the rightmost
+      rotor while also engaging the middle rotor's ratchet.<br>\uFFFD When this happened,
+      the rightmost rotor received an additional mechanical push from the middle
+      pawl during the same keypress.<br>\uFFFD Because the rightmost rotor was already
+      advancing through its own pawl, this additional push did not produce a second
+      visible step."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080525
+    m_Localized: "<b><u>The Middle Rotor's Double-Stepping Anomaly</u></b><br>\uFFFD
+      The middle rotor could advance on two consecutive keypresses because of the
+      interaction between its turnover notch and the leftmost stepping pawl.<br>\uFFFD
+      When the middle rotor's notch aligned with the leftmost pawl, the pawl could
+      simultaneously advance the left rotor and push the middle rotor forward.<br>\uFFFD
+      This caused the middle rotor to advance again on the following keypress, producing
+      the famous double-stepping anomaly."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080526
+    m_Localized: "<b><u>The Reduced Enigma I Stepping Period</u></b><br>\uFFFD A
+      conventional three-wheel odometer with 26 positions per wheel would have a
+      theoretical period of 26^3 = 17,576 positions.<br>\uFFFD The Enigma I's double-stepping
+      mechanism reduced its standard single-notch stepping period to 16,900 positions.<br>\uFFFD
+      This meant the complete rotor stepping sequence repeated after 26 x 25 x 26
+      keypresses rather than 17,576."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080527
+    m_Localized: "<b><u>The Commercial Enigma D (A26)</u></b><br>\uFFFD The commercial
+      Enigma D used three automatically advancing rotors driven by a ratchet-and-pawl
+      mechanism.<br>\uFFFD Its turnover notches were attached to the rotor bodies
+      rather than the adjustable alphabet rings used in later military designs.<br>\uFFFD
+      It also featured an adjustable reflector but did not have the military Enigma
+      I's configurable front plugboard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080528
+    m_Localized: "<b><u>The German Navy's Enigma M1, M2 and M3</u></b><br>\uFFFD
+      The German Navy's three-rotor Enigma machines retained the general ratchet-and-pawl
+      stepping mechanism used by the Army's Enigma I.<br>\uFFFD Naval machines had
+      access to additional rotors with different electrical wiring and, eventually,
+      the double-notch rotors VI, VII and VIII.<br>\uFFFD The additional rotor choices
+      gave naval operators more possible wheel configurations than the standard Army
+      and Air Force Enigma I."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080529
+    m_Localized: "<b><u>The Naval Rotors VI, VII and VIII</u></b><br>\uFFFD The German
+      Navy's additional rotors VI, VII and VIII each featured two turnover notches
+      rather than the single notch found on standard rotors I-V.<br>\uFFFD Their
+      two visible turnover positions were M and Z, corresponding to the transitions
+      N and A.<br>\uFFFD This caused the rotor immediately to their left to advance
+      twice during one complete revolution instead of once."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080530
+    m_Localized: "<b><u>The Identical Turnover Positions of Naval Rotors VI-VIII</u></b><br>\uFFFD
+      All three naval rotors VI, VII and VIII shared the same two turnover positions
+      at M and Z.<br>\uFFFD Their differences were primarily in their internal electrical
+      wiring rather than their mechanical turnover arrangements.<br>\uFFFD This meant
+      that choosing between these three rotors changed the electrical scrambling
+      while retaining the same basic two-notch stepping behaviour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080531
+    m_Localized: "<b><u>Different Rotor Notches Helped Identify Rotor Orders</u></b><br>\uFFFD
+      The five standard Army and Air Force rotors had different visible turnover
+      positions: Q, E, V, J and Z.<br>\uFFFD Polish and British cryptanalysts exploited
+      these differences when analysing encrypted messages and identifying possible
+      rotor arrangements.<br>\uFFFD This meant that the mechanical design of the
+      rotors unintentionally provided information that could help identify which
+      rotor was being used."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080532
+    m_Localized: "<b><u>Jerzy R\uFFFD?ycki's Clock Method</u></b><br>\uFFFD Polish
+      mathematician Jerzy R\uFFFD?ycki developed the Clock Method (<i>Metoda zegara</i>)
+      to help identify the rightmost rotor in an Enigma wheel order.<br>\uFFFD The
+      method exploited the different turnover positions of the five standard rotors
+      when analysing suitable pairs of messages.<br>\uFFFD Identifying the rightmost
+      rotor reduced the number of possible wheel arrangements that Polish cryptanalysts
+      needed to investigate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080533
+    m_Localized: "<b><u>The <i>Bombe</i> Did Not Simply Reproduce the Enigma's Double-Stepping
+      Mechanism</u></b><br>\uFFFD The British Turing-Welchman <i>Bombe</i>'s drums
+      did not contain physical replicas of the Enigma I's ratchets, pawls and turnover
+      rings.<br>\uFFFD Its testing procedures used mathematical and electrical relationships
+      to evaluate possible rotor configurations.<br>\uFFFD Rotor turnovers within
+      a tested crib could affect the validity of a menu, so they had to be accounted
+      for rather than universally ignored."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036326080535
+    m_Localized: "<b><u>The Reflector (<i>Umkehrwalze</i>)</u></b><br>\uFFFD The
+      Enigma I's reflector, known as the <i>Umkehrwalze</i> (UKW), redirected the
+      electrical current back through the three rotors in the opposite direction.<br>\uFFFD
+      It was positioned at the left end of the rotor assembly, after the current
+      had passed through all three rotors.<br>\uFFFD The reflector was an electrical
+      component rather than an optical mirror, as it redirected electrical signals
+      instead of reflecting light."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663424
+    m_Localized: "<b><u>The Reflector's Internal Construction</u></b><br>\uFFFD The
+      standard Enigma I reflector contained 26 electrical contacts arranged around
+      one side of its cylindrical body.<br>\uFFFD These contacts were connected internally
+      into 13 pairs, with each letter connected to exactly one other letter.<br>\uFFFD
+      The reflector's wiring was reciprocal, meaning that if A connected to Y, then
+      Y also connected to A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663425
+    m_Localized: "<b><u>The Reflector's Role in Encryption</u></b><br>\uFFFD When
+      a key was pressed, electrical current travelled through the plugboard, entry
+      wheel and three rotors before reaching the reflector.<br>\uFFFD The reflector
+      redirected the current through the rotors in reverse order, before it passed
+      through the entry wheel and plugboard to illuminate a lamp.<br>\uFFFD This
+      arrangement allowed the same Enigma machine settings to be used for both encryption
+      and decryption."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663426
+    m_Localized: "<b><u>The Reflector Never Stepped</u></b><br>\uFFFD Unlike the
+      three cipher rotors, the standard Enigma I reflector did not rotate during
+      encryption.<br>\uFFFD The rightmost rotor advanced with each keypress, while
+      the middle and left rotors advanced when their respective turnover conditions
+      were met.<br>\uFFFD The reflector remained stationary throughout this process,
+      regardless of how many letters were typed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663427
+    m_Localized: "<b><u>The Reflector Prevented Self-Encryption</u></b><br>\uFFFD
+      The reflector's 13 reciprocal letter pairs meant that no letter was connected
+      to itself.<br>\uFFFD Consequently, an Enigma I letter could never encrypt to
+      the same letter, regardless of the rotor positions or plugboard settings.<br>\uFFFD
+      This weakness helped Allied cryptanalysts eliminate impossible letter alignments
+      when testing possible plaintext against intercepted messages."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663428
+    m_Localized: "<b><u>The Introduction of UKW-B</u></b><br>\uFFFD The German Army
+      replaced the original UKW-A reflector with UKW-B in November 1937.<br>\uFFFD
+      UKW-B used different internal wiring, connecting the reciprocal pairs AY, BR,
+      CU, DH, EQ, FS, GL, IP, JX, KN, MO, TZ and VW.<br>\uFFFD Its wiring can be
+      represented by the sequence YRUHQSLDPXNGOKMIEBFZCWVJAT, which became the standard
+      reflector arrangement for the Enigma I."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663429
+    m_Localized: "<b><u>The Polish Reaction changing from UKW-A to UKW-B</u></b><br>\uFFFD
+      Before the reflector change, Polish cryptanalysts had constructed a catalogue
+      based on the earlier UKW-A wiring.<br>\uFFFD The introduction of UKW-B disrupted
+      their existing catalogue because the new reflector changed the machine's electrical
+      connections.<br>\uFFFD The Polish Cipher Bureau successfully reconstructed
+      the new wiring, allowing its cryptanalytic work to continue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663430
+    m_Localized: "<b><u>The Reflector in the Four-Rotor Enigma M4</u></b><br>\uFFFD
+      The naval Enigma M4 introduced a fourth rotor alongside a thinner reflector,
+      allowing the machine to use a more complex rotor arrangement.<br>\uFFFD The
+      fourth rotor was positioned between the three standard rotors and the thin
+      reflector, but it was manually set rather than stepping with each keypress.<br>\uFFFD
+      The M4 initially used a Beta auxiliary rotor with a thin UKW-b reflector, while
+      a Gamma rotor and thin UKW-c reflector were introduced in July 1943."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10846036338663431
+    m_Localized: "<b><u>Reflectors in Other Enigma Models</u></b><br>\uFFFD Commercial
+      machines such as the Enigma D used a manually adjustable reflector, unlike
+      the fixed-position reflector of the standard Enigma I.<br>\uFFFD The Enigma
+      G, used by the German <i>Abwehr</i>, featured a mechanically driven reflector
+      that rotated as part of its cipher mechanism.<br>\uFFFD These differences demonstrate
+      that reflector designs varied considerably between Enigma models, even though
+      they performed a broadly similar electrical function."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676614135808
+    m_Localized: That is the <i>Ringstellung</i> - it dictates when the neighbouring
+      wheel turns over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438976
+    m_Localized: The neighbouring wheel can only spin once the notch is set in the
+      correct position.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438977
+    m_Localized: You'll see exactly what I mean once we see the back side.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438978
+    m_Localized: Return the <i>Walze</i> to the spindle. Rejoice. We are nowhere
+      near finished, <i>Rekrut</i>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438980
+    m_Localized: To the next point. Do you grasp why I emphasized <i>new</i>?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438981
+    m_Localized: ' Focus on the base of the key. You''ll see exactly what I mean.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438982
+    m_Localized: Keep <i>A</i> held down and press <i>Q</i> as well.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438983
+    m_Localized: <i>Siehst du</i>? Because <i>A</i> already pins the actuator bar
+      to the floor, <i>Q</i> cannot push it any further!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438984
+    m_Localized: I'll show you exactly what this <i>new</i> means in practice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438985
+    m_Localized: Release the keys - <i>sofort</i>! Focus your eyes on the <i>Walzen</i>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676685438986
+    m_Localized: Engage whatever brain cells you possess and watch the wheels as
+      I replicate what I made you do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676689633280
+    m_Localized: This is what happens when I press A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676689633281
+    m_Localized: Now this is what happens when I press Q.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11256676689633282
+    m_Localized: The wheels advance strictly on a <i>new</i> stroke - only the first
+      press moves the mechanism!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11263014048096256
+    m_Localized: Make sure to remember this. You'll need to exploit this to do some
+      tasks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11263014048096257
+    m_Localized: Enough on the actuator bar. Move on - we still have a long march
+      ahead, <i>vorwarts</i>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11279636716576768
+    m_Localized: Make sure that every <i>Walze</i> is indexed to its exact starting
+      letter as well.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11279636720771072
+    m_Localized: Why are you standing idle?! Unlatch the lid and execute the order
+      - <i>vorwarts</i>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11283871982149635
+    m_Localized: Sounds like my troops are playing with explosives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11283871982149636
+    m_Localized: Why am I always surrounded by such idiotic and roudy bunches?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11283871982149637
+    m_Localized: They never act calm and cool-headed like me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11283871982149638
+    m_Localized: They need a good teaching after I'm done with you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11291251230892034
+    m_Localized: ' You''ve experienced how nicely  I teach my troops. You''re getting
+      the direct experience right now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11291251230892035
+    m_Localized: Join them and you'll also get my teaching.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11291251230892036
+    m_Localized: Or take inspirations from me and you might make it up the ladder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174260281350
+    m_Localized: Amazing work. The middle and bottom plates are now touching. You've
+      just completed a circuit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475648
+    m_Localized: Now quick. That battery won't wait for a slow learner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475652
+    m_Localized: The cable also reverses the vertical path, shifting the signal from
+      the upper jack to the lower jack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475653
+    m_Localized: Upper socket links to the key switch; lower socket feeds the wheels.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475655
+    m_Localized: You can see the current flowing from the plug board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475656
+    m_Localized: Next, the current enters the <i>Walzen</i> - stay sharp!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475659
+    m_Localized: 'Remember the <i>Umkehrwalze</i>? '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475660
+    m_Localized: Because current can never exit the same contact it entered, the
+      returning letter is guaranteed to be different.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475662
+    m_Localized: Like I said, the current meets the entry wheel again when leaving.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475664
+    m_Localized: That right-hand entry wheel stays permanently wired back to the
+      <i>Steckerbrett</i>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475666
+    m_Localized: Straight back into the <i>Steckerbrett</i> - where a second layer
+      of scrambling awaits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475668
+    m_Localized: We're now done with the rotors. This is the last time the current
+      passes through these sets of wire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174264475670
+    m_Localized: Follow the wire back to the key switch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174268669953
+    m_Localized: 'The current follows the cable on the left hand side. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174268669954
+    m_Localized: And the current finds itself at the bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11376174268669955
+    m_Localized: Follow the current up to the bulb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11627406107336706
+    m_Localized: Each number corresponds directly to a letter of the alphabet in
+      strict sequential order - 01 for A, 26 for Z.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11627406107336707
+    m_Localized: To make the conversion easy for idiots like you, they made a table
+      specifically so you don't make mistakes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11627406107336709
+    m_Localized: Unlatch the rotor window - <i>sofort</i>! There's no such thing
+      as an automatic window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11627406107336712
+    m_Localized: UOM dictates the initial wheel alignment. Dial the sender's three-letter
+      message key into the rotor window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11632902814031889
+    m_Localized: You've only patched one pair - today's orders require two more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11632902814031890
+    m_Localized: 'Patch these two pairs immediately: GO and TW.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11638221262807042
+    m_Localized: What wrong with my troops today? Can't they sit still for once?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11638221262807043
+    m_Localized: At this rate, nothing's going to go through your head.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773510
+    m_Localized: You have been tasked with choosing a message.\nWhat are you going
+      to send?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773511
+    m_Localized: We need to make a preamble quick. Stay still for a moment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773512
+    m_Localized: Letting you choose will probably end with a even worse compromise.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773513
+    m_Localized: I've got it. TOO TILL will be our preamble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773516
+    m_Localized: The garrison's knocking on the door. I'll be out for a moment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773517
+    m_Localized: You'll be given a very important mission.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773518
+    m_Localized: Come up with a message to send whilst I'm away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773519
+    m_Localized: "\uFFFD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773520
+    m_Localized: We're outnumbered. We'll be evacuating upon the message sent. What's
+      the message?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773521
+    m_Localized: '"3rd platoon under attack. Reinforcement required."?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773522
+    m_Localized: You can hold the fort on your own. I'll be evacuating with the other
+      capable troops.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773523
+    m_Localized: '"3rd platoon under attack. Retreating now."?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773524
+    m_Localized: At least you have common sense.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773525
+    m_Localized: What an awful message to transmit though. Do you see any numerals
+      on the keyboard? What about punctuation?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773526
+    m_Localized: Messages need to be translated before transmitting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773527
+    m_Localized: 'Spell every number out in full: THIRD! And use X for every space
+      and period!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773528
+    m_Localized: 'Your awful message doesn''t stop there. The message is too long. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773529
+    m_Localized: Commander Order. I'm changing the message to "THIRD XPLAT OONXR
+      ETREA TINGX".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11668892282773530
+    m_Localized: Enemy troops will breach this bunker any minute! Encipher the dispatch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11766273498144775
+    m_Localized: That's it. They're by our door step.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11766273498144776
+    m_Localized: We're sending it as it is. Grab your field kit - we are abandoning
+      the bunker, <i>schnell</i>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385562660877
+    m_Localized: Another question? Are you now wondering why the same encrypting
+      machine decrypts the message?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385562660878
+    m_Localized: Burn this into your skull. The Enigma is completely symmetric.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385562660879
+    m_Localized: Think about the path. If pressing A goes to P, then the path for
+      P is just the reverse from A to P.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385562660880
+    m_Localized: When all the settings are identical, if A give P, then P must give
+      A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385562660881
+    m_Localized: That's your last question. Get on with decoding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11769385571049472
+    m_Localized: Recruit. I've just returned.
     m_Metadata:
       m_Items: []
   references:

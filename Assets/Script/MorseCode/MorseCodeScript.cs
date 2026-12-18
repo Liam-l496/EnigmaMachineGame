@@ -20,6 +20,7 @@ public class MorseCodeScript : MonoBehaviour
     [Header("Story Mode Variables")]
     public bool finished = false;
     public bool mistake = false;
+    public bool correct = false;
 
     private string[] morseCodes =
     {
@@ -69,6 +70,7 @@ public class MorseCodeScript : MonoBehaviour
         {
             morseCodeQuestionText[correctAnswerIndex].text = character.ToString();
             correctAnswerIndex++;
+            correct = true;
         }
         else
         {

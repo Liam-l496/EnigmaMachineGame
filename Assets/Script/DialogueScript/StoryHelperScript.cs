@@ -39,6 +39,10 @@ public class StoryHelperScript : MonoBehaviour
     public GameObject BulbsMid;
     public GameObject BulbsBot;
 
+    [Header("Instruction Board")]
+    public GameObject InstructionBoard;
+    public GameObject InstructionBoardTable;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -328,5 +332,38 @@ public class StoryHelperScript : MonoBehaviour
         }
     }
 
+
+
+    public void HelperInstructionBoard(bool activateHelper=true, bool pulse=true)
+    {
+        if (!CheckStoryHelperEnabled() || !activateHelper) {
+            DisableOutline(InstructionBoard);
+            return;
+        }
+        else if (pulse)
+        {
+            EnablePulsing(InstructionBoard);
+        }
+        else if (!pulse)
+        {
+            EnableOutline(InstructionBoard);
+        }
+    }
+
+    public void HelperInstructionBoardTable(bool activateHelper=true, bool pulse=true)
+    {
+        if (!CheckStoryHelperEnabled() || !activateHelper) {
+            DisableOutline(InstructionBoardTable);
+            return;
+        }
+        else if (pulse)
+        {
+            EnablePulsing(InstructionBoardTable);
+        }
+        else if (!pulse)
+        {
+            EnableOutline(InstructionBoardTable);
+        }
+    }
 
 }

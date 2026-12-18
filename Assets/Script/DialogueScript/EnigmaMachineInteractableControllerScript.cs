@@ -381,6 +381,7 @@ public class EnigmaMachineInteractableControllerScript : MonoBehaviour
         plug1.UpdatePlugInteractable(plug1state);
         plug2.UpdatePlugInteractable(plug2state);
         plug3.UpdatePlugInteractable(plug3state);
+        print($"000 UPDATING PLUG BOARD CABLE STATE {plug1state} , {plug2state} , {plug3state}");
     }
 
     public void LowerPlugCable(bool plug1state, bool plug2state, bool plug3state)

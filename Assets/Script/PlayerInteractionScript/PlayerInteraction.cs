@@ -30,6 +30,7 @@ public class PlayerInteraction : MonoBehaviour
     public bool storyModeLock = false;
     public bool rotatingObject = false;
     public bool clickedOnButton = false;
+    public bool storyModeActive = true;
     
     private void Awake()
     {
@@ -73,13 +74,15 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         // If mouse held down and object picked up, then rotate
-        if (Input.GetMouseButton(0) && playerPickUpScript.heldObject != null)
+        if (Input.GetMouseButton(0) && playerPickUpScript.heldObject != null && !PauseMenuScript.Instance.paused)
         {
+            print($"-  Rotating Object {PauseMenuScript.Instance.paused}");
             playerPickUpScript.RotateObject();
             rotatingObject = true;
         }
         else
         {
+            print($"-  Rotating Object {PauseMenuScript.Instance.paused}");
             rotatingObject = false;
         }
 
@@ -102,7 +105,7 @@ public class PlayerInteraction : MonoBehaviour
         // No mouse input, then return
         if (!mouseClick) return;
 
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject() && !storyModeActive)
         {
             print("CLICKED ON BUTTON");
             return;
@@ -202,6 +205,22 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         return null;
+    }
+
+
+    private void OnEnable()
+    {
+        DialogueManagerScript.StoryModeActive += UpdateClickableState;
+    }
+
+    private void OnDisable()
+    {
+        DialogueManagerScript.StoryModeActive -= UpdateClickableState;
+    }
+
+    private void UpdateClickableState(bool newState)
+    {
+        storyModeActive = newState;
     }
 
 }
